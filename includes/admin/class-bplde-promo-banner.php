@@ -7,9 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 if ( ! class_exists( __NAMESPACE__ . '\BPLDE_PromoBanner' ) ) {
 
     class BPLDE_PromoBanner {
+        // Dates, discount and link come from Deal, so the banner ends with the sale.
         const DISMISSED_KEY   = 'bplde_promo_banner_dismissed_v5';
-        const EXPIRATION_DATE = '2026-12-05 23:59:59';
-        const COUPON_URL      = 'https://bplugins.com/products/document-embedder/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026';
         private static $rendered = false;
 
         public function __construct() {
@@ -86,15 +85,6 @@ if ( ! class_exists( __NAMESPACE__ . '\BPLDE_PromoBanner' ) ) {
         }
 
         /**
-         * Check if current date is past December 5, 2026
-         */
-        private function is_expired(): bool {
-            $expiry_timestamp = strtotime( self::EXPIRATION_DATE );
-            $current_time     = time();
-            return ( $current_time > $expiry_timestamp );
-        }
-
-        /**
          * Check if current user has permanently dismissed the banner
          */
         private function is_dismissed(): bool {
@@ -112,9 +102,17 @@ if ( ! class_exists( __NAMESPACE__ . '\BPLDE_PromoBanner' ) ) {
                 return true;
             }
             
-            if ( $this->is_expired() ) {
+            // Sale over, or the site already has Pro
+            if ( ! Deal::isActive() ) {
                 return true;
             }
+
+            // The sale page itself needs no banner pointing at it
+            $screen = get_current_screen();
+            if ( $screen && false !== strpos( $screen->id, Deal::SLUG ) ) {
+                return true;
+            }
+
             if ( $this->is_dismissed() ) {
                 return true;
             }
@@ -388,7 +386,7 @@ if ( ! class_exists( __NAMESPACE__ . '\BPLDE_PromoBanner' ) ) {
 
             self::$rendered = true;
 
-            $coupon_url = esc_url( self::COUPON_URL );
+            $deal_url = esc_url( Deal::url() );
             $icon_url   = 'https://ps.w.org/document-emberdder/assets/icon-128x128.png?rev=3477721';
             ?>
             <!-- Document Embedder Promo Banner (Standalone container, immune to .notice suppression) -->
@@ -404,29 +402,35 @@ if ( ! class_exists( __NAMESPACE__ . '\BPLDE_PromoBanner' ) ) {
                 <div class="bplde-content-zone">
                     <div class="bplde-text-stack">
                         <div class="bplde-headline">
-                            <span><?php esc_html_e( "Document Embedder's Biggest Black Friday Sale is Live!", 'pdf-poster' ); ?></span>
-                            <span class="bplde-discount-chip"><?php esc_html_e( 'Save up to 45%', 'pdf-poster' ); ?></span>
+                            <span><?php esc_html_e( "Document Embedder's Biggest Black Friday Sale is Live!", 'document-emberdder' ); ?></span>
+                            <span class="bplde-discount-chip"><?php
+                                /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                                echo esc_html( sprintf( __( 'Save %s', 'document-emberdder' ), Deal::offText() ) );
+                            ?></span>
                         </div>
-                        <p style="margin-top: 0;">Get up to 45% OFF and unlock powerful document management, protection, and customization features at our biggest sale of the year!</p> 
+                        <p style="margin-top: 0;"><?php
+                            /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                            echo esc_html( sprintf( __( 'Get %s OFF and unlock powerful document management, protection, and customization features at our biggest sale of the year!', 'document-emberdder' ), Deal::offText() ) );
+                        ?></p>
                         <div class="bplde-feature-chips">
-                                  <span><strong class="check-icon">✓</strong> <?php esc_html_e('Collect Email Before Download', 'pdf-poster'); ?></span>
-                                  <span><strong class="check-icon">✓</strong> <?php esc_html_e('Document Protection', 'pdf-poster'); ?></span>
-                                  <span><strong class="check-icon">✓</strong> <?php esc_html_e('Advanced Document Customization', 'pdf-poster'); ?></span>
-                                  <span><strong class="check-icon">✓</strong> <?php esc_html_e('Document Library Template (Table & Folder View)', 'pdf-poster'); ?></span>
+                                  <span><strong class="check-icon">✓</strong> <?php esc_html_e('Collect Email Before Download', 'document-emberdder'); ?></span>
+                                  <span><strong class="check-icon">✓</strong> <?php esc_html_e('Document Protection', 'document-emberdder'); ?></span>
+                                  <span><strong class="check-icon">✓</strong> <?php esc_html_e('Advanced Document Customization', 'document-emberdder'); ?></span>
+                                  <span><strong class="check-icon">✓</strong> <?php esc_html_e('Document Library Template (Table & Folder View)', 'document-emberdder'); ?></span>
                         </div>
                     </div>
 
                     <!-- CTA Button -->
-                    <a href="<?php echo $coupon_url; ?>" target="_blank" rel="noopener noreferrer" class="bplde-btn-cta">
-                        <?php esc_html_e( 'Grab The Deal Now →', 'pdf-poster' ); ?>
+                    <a href="<?php echo $deal_url; ?>" class="bplde-btn-cta">
+                        <?php esc_html_e( 'Grab The Deal Now →', 'document-emberdder' ); ?>
                     </a>
                 </div>
 
                 <!-- Dismiss Button -->
                 <button id="bplde-banner-close"
                         class="bplde-banner-dismiss-btn"
-                        title="<?php esc_attr_e( 'Dismiss', 'pdf-poster' ); ?>"
-                        aria-label="<?php esc_attr_e( 'Dismiss banner', 'pdf-poster' ); ?>">
+                        title="<?php esc_attr_e( 'Dismiss', 'document-emberdder' ); ?>"
+                        aria-label="<?php esc_attr_e( 'Dismiss banner', 'document-emberdder' ); ?>">
                     &times;
                 </button>
 
@@ -438,17 +442,20 @@ if ( ! class_exists( __NAMESPACE__ . '\BPLDE_PromoBanner' ) ) {
         /*  Plugin Action Links on plugins.php                                */
         /* ------------------------------------------------------------------ */
         public function add_plugin_action_link( array $actions ): array {
-            if ( $this->is_expired() ) {
+            if ( ! Deal::isActive() ) {
                 return $actions;
             }
 
-            $offer_link = sprintf(
-                '<a href="%s" target="_blank" rel="noopener noreferrer" style="color: #ff7a00; font-weight: 700;">%s</a>',
-                esc_url( self::COUPON_URL ),
-                esc_html__( 'Save up to 45% - Biggest Black Friday Sale', 'pdf-poster' )
+            $actions['bfcm-deal'] = sprintf(
+                '<a href="%s" style="%s">%s</a>',
+                esc_url( Deal::url() ),
+                'color: #dc2626; font-weight: 700;',
+                sprintf(
+                    /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                    __( 'Get Pro Now and Save %s in this BFCM!', 'document-emberdder' ),
+                    Deal::offText()
+                )
             );
-
-            $actions['special_offer'] = $offer_link;
 
             return $actions;
         }

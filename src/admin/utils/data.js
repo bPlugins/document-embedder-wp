@@ -1,3 +1,6 @@
+import { __, sprintf } from '@wordpress/i18n';
+import { facebookIcon } from '../../../../bpl-tools/Admin/utils/icons';
+
 const slug = 'document-emberdder';
 const webSlug = 'document-embedder';
 
@@ -66,7 +69,41 @@ export const dashboardInfo = (info) => {
       public_key: 'pk_f769b99599446975f5e64d7a6ffbc',
     },
     licenseActiveNonce,
+    helpItems: [
+      {
+        title: 'Need any Assistance?',
+        description: 'Our Expert Support Team is always ready to help you out promptly.',
+        link: 'https://bplugins.com/support',
+        linkText: 'Contact Support'
+      },
+      {
+        titleIcon: facebookIcon,
+        title: 'Join Our Community',
+        description: 'Get tutorials, plugin updates, feature announcements, and support from other WordPress users.',
+        link: 'https://facebook.com/groups/1828495198556137',
+        linkText: 'Join Now →'
+      },
+      {
+        title: 'Request a Feature',
+        description: 'Have an idea that would make this plugin even better? Let us know — we love hearing from you.',
+        link: "https://bplugins.com/products/document-emberdder/roadmap-and-ideas/",
+        linkText: 'Submit Request →'
+      },
+      {
+        title: 'Loving This Plugin? ⭐',
+        description: "We're a small team pouring our heart into this plugin — your honest review keeps us going and helps others discover it. It only takes 30 seconds.",
+        link: `https://wordpress.org/support/plugin/${slug}/reviews/#new-post`,
+        linkText: 'Leave a Review'
+      }
+    ],
     changelogs: [
+      {
+        version: "2.5.3 - 2 December 2026",
+        list: [
+          "**New:** Black Friday Special Submenu: 45% off every Document Embedder Pro plan until 7 December.",
+          "**Update:** Feature request link."
+        ]
+      },
       {
         version: "2.5.1 - 8 November 2026",
         list: [
@@ -294,6 +331,55 @@ export const dashboardInfo = (info) => {
     }
   }
 }
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BPLDE\Admin\Deal).
+export const dealPageInfo = (info) => {
+  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+  const { media, freemius } = dashboardInfo({ version });
+  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+  return {
+    name: 'Document Embedder',
+    version,
+    media,
+    freemius,
+    deal: {
+      endTime,
+      discount,
+      upTo,
+      coupon,
+      label: __('Black Friday · Cyber Monday', 'document-emberdder'),
+      licenses: [1, 3, null],
+      featured: 'unlimited',
+      hero: {
+        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock email-gated downloads, cloud embeds, document protection and more.', 'document-emberdder')
+      },
+      spotlight: {
+        licenses: 1,
+        cycle: 'lifetime',
+        // The Pro features people buy for, most wanted first. Kept in step with proFeatures above.
+        items: [
+          { title: __('Turn every download into a lead', 'document-emberdder'), description: __('Ask for an email before the file downloads, then export your leads as CSV in one click.', 'document-emberdder') },
+          { title: __('Stop people copying your documents', 'document-emberdder'), description: __('Block printing, text copying and right-click, and keep the real file link hidden.', 'document-emberdder') },
+          { title: __('Embed from Google Drive, Dropbox and Box', 'document-emberdder'), description: __('Connect your account and pick cloud files right from the block, with no re-uploading.', 'document-emberdder') },
+          { title: __('See who reads what, and for how long', 'document-emberdder'), description: __('Full Insights history with date ranges, top documents and pages, a daily chart and CSV export.', 'document-emberdder') },
+          { title: __('Flipbooks that feel like the real thing', 'document-emberdder'), description: __('Add a hard cover, page flip sound and auto play to your 3D flipbooks.', 'document-emberdder') },
+          { title: __('Show documents only to the right people', 'document-emberdder'), description: __('Limit any document to logged-in users or the user roles you choose.', 'document-emberdder') }
+        ]
+      },
+      pricingUrl: `https://bplugins.com/products/${webSlug}/pricing/?${utm}`,
+      supportUrl: 'https://bplugins.com/support/',
+      dashboardUrl,
+      terms: sprintf(
+        /* translators: %s: Last day of the sale. */
+        __('Sale ends %s. Prices are in USD.', 'document-emberdder'),
+        endDate
+      )
+    }
+  };
+};
 
 export const demoInfo = {
   allInOneLabel: 'See All Demos',

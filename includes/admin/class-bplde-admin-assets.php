@@ -80,8 +80,8 @@ if (!class_exists('BPLDE_Admin_Assets')) {
                 wp_localize_script('bplde-preview', 'bpldePreview', \BPLDE_Preview::script_data());
             }
 
-            // 2. Enqueue Admin Dashboard Page
-            if ($hook === 'ppt_viewer_page_bplde-dashboard') {
+            // 2. Enqueue Admin Dashboard Page, and the sale page (\BPLDE\Admin\Deal), which mounts from the same script
+            if ($hook === 'ppt_viewer_page_bplde-dashboard' || $hook === 'ppt_viewer_page_' . \BPLDE\Admin\Deal::SLUG) {
                 if (file_exists(BPLDE_PLUGIN_PATH . 'build/admin-dashboard.asset.php')) {
                     $asset_file = include BPLDE_PLUGIN_PATH . 'build/admin-dashboard.asset.php';
                     $deps = array_merge($asset_file['dependencies'], ['wp-util']);
@@ -89,6 +89,7 @@ if (!class_exists('BPLDE_Admin_Assets')) {
                     $deps = ['wp-util'];
                 }
                 wp_enqueue_script('bplde-dashboard', BPLDE_PLUGIN_DIR . 'build/admin-dashboard.js', $deps, BPLDE_VER, true);
+                wp_set_script_translations('bplde-dashboard', 'document-emberdder', BPLDE_PLUGIN_PATH . 'languages');
                 wp_enqueue_style('bplde-dashboard', BPLDE_PLUGIN_DIR . 'build/admin-dashboard.css', array(), BPLDE_VER);
             }
 
