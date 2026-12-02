@@ -1,14 +1,39 @@
 import { createRoot } from 'react-dom/client';
 
+import DealPage from '../../../bpl-tools/Admin/DealPage';
+
 import './admin.scss';
 import App from './Components/App';
-import { dashboardInfo } from './utils/data';
+import { dashboardInfo, dealPageInfo } from './utils/data';
+
+// Reads the JSON printed on the container, renders into it, then removes the attribute
+const mount = (id, render) => {
+  const el = document.getElementById(id);
+
+  // Freemius opt-in/licence screens render on these pages in place of the container
+  if (!el) {
+    return;
+  }
+
+  let info = {};
+  try {
+    const raw = el.dataset.info;
+    if (raw && raw !== 'undefined' && raw !== '') {
+      info = JSON.parse(raw);
+    }
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.warn('Document Embedder: Invalid data JSON', e);
+  }
+
+  createRoot(el).render(render(info));
+
+  el.removeAttribute('data-info');
+};
 
 document.addEventListener('DOMContentLoaded', () => {
-  const dashboardEl = document.getElementById('bpldeDashboard');
-  const info = JSON.parse(dashboardEl.dataset.info);
+  mount('bpldeDashboard', info => <App {...dashboardInfo(info)} />);
 
-  createRoot(dashboardEl).render(<App {...dashboardInfo(info)} />);
-
-  dashboardEl.removeAttribute('data-info');
+  // The sale page, shown under its own submenu while a sale runs
+  mount('bpldeDeal', info => <DealPage {...dealPageInfo(info)} />);
 });

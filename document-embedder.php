@@ -3,7 +3,7 @@
  * Plugin Name: Document Embedder – Embed PDFs, Word, Excel, and Other Files 
  * Plugin URI:  http://documentembedder.com/
  * Description: Embed Any document easily in wordpress such as word, excel, powerpoint, pdf and more
- * Version:     2.5.2
+ * Version:     2.5.3
  * Author:      bPlugins
  * Author URI:  https://bplugins.com/
  * License:     GPLv2 or later
@@ -19,7 +19,7 @@ if (function_exists('de_fs')) {
     de_fs()->set_basename(true, __FILE__);
 } else {
     /* Some Set-up */
-    define('BPLDE_VER', '2.5.2');
+    define('BPLDE_VER', '2.5.3');
     define('BPLDE_PRO_IMPORT', '1.0.0');
     define('BPLDE_PLUGIN_DIR', plugin_dir_url(__FILE__));
     define('BPLDE_PLUGIN_PATH', plugin_dir_path(__FILE__));
@@ -68,6 +68,9 @@ if (function_exists('de_fs')) {
     } else {
         require_once BPLDE_PLUGIN_PATH . 'includes/class-bplde-init.php';
     }
+
+    // The current sale. Loaded before the promo banner, which reads its dates and links.
+    require_once BPLDE_PLUGIN_PATH . 'includes/admin/Deal.php';
 
     if (file_exists(BPLDE_PLUGIN_PATH . 'includes/admin/class-bplde-promo-banner.php')) {
         require_once BPLDE_PLUGIN_PATH . 'includes/admin/class-bplde-promo-banner.php';

@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Document Embedder – Embed PDFs, Word, Excel, and Other Files 2.5.0\n"
+"Project-Id-Version: Document Embedder – Embed PDFs, Word, Excel, and Other Files 2.5.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/document-emberdder\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-27T04:24:44+00:00\n"
+"POT-Creation-Date: 2026-12-02T04:47:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: document-emberdder\n"
@@ -843,6 +843,56 @@ msgstr ""
 msgid "You are not allowed to preview this document."
 msgstr ""
 
+#: includes/admin/class-bplde-promo-banner.php:405
+msgid "Document Embedder's Biggest Black Friday Sale is Live!"
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: includes/admin/class-bplde-promo-banner.php:408
+#, php-format
+msgid "Save %s"
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: includes/admin/class-bplde-promo-banner.php:413
+#, php-format
+msgid "Get %s OFF and unlock powerful document management, protection, and customization features at our biggest sale of the year!"
+msgstr ""
+
+#: includes/admin/class-bplde-promo-banner.php:416
+msgid "Collect Email Before Download"
+msgstr ""
+
+#: includes/admin/class-bplde-promo-banner.php:417
+msgid "Document Protection"
+msgstr ""
+
+#: includes/admin/class-bplde-promo-banner.php:418
+msgid "Advanced Document Customization"
+msgstr ""
+
+#: includes/admin/class-bplde-promo-banner.php:419
+msgid "Document Library Template (Table & Folder View)"
+msgstr ""
+
+#: includes/admin/class-bplde-promo-banner.php:425
+msgid "Grab The Deal Now →"
+msgstr ""
+
+#: includes/admin/class-bplde-promo-banner.php:432
+msgid "Dismiss"
+msgstr ""
+
+#: includes/admin/class-bplde-promo-banner.php:433
+msgid "Dismiss banner"
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: includes/admin/class-bplde-promo-banner.php:455
+#, php-format
+msgid "Get Pro Now and Save %s in this BFCM!"
+msgstr ""
+
 #: includes/admin/class-bplde-settings-free.php:35
 #: includes/admin/class-bplde-settings-free.php:40
 msgid "Settings"
@@ -1083,6 +1133,38 @@ msgstr ""
 #: includes/admin/class-bplde-source-picker.php:200
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:135
 msgid "Or embed from URL"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: includes/admin/Deal.php:96
+#, php-format
+msgid "up to %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: includes/admin/Deal.php:98
+#, php-format
+msgid "%d%%"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: includes/admin/Deal.php:125
+#, php-format
+msgid "UP TO %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: includes/admin/Deal.php:127
+#, php-format
+msgid "%d%% OFF"
+msgstr ""
+
+#: includes/admin/Deal.php:131
+msgid "Black Friday Deal"
+msgstr ""
+
+#: includes/admin/Deal.php:132
+msgid "Black Friday"
 msgstr ""
 
 #: includes/class-bplde-init.php:52
@@ -2180,6 +2262,68 @@ msgstr ""
 
 #: src/admin/insights/components/Tiles.js:49
 msgid "Per view"
+msgstr ""
+
+#: src/admin/utils/data.js:318
+msgid "Black Friday · Cyber Monday"
+msgstr ""
+
+#: src/admin/utils/data.js:322
+msgid "You are on the free version. Upgrade at our lowest price of the year and unlock email-gated downloads, cloud embeds, document protection and more."
+msgstr ""
+
+#: src/admin/utils/data.js:329
+msgid "Collect visitor email before the download"
+msgstr ""
+
+#: src/admin/utils/data.js:329
+msgid "Turn downloads into leads, then export the list as CSV in one click."
+msgstr ""
+
+#: src/admin/utils/data.js:330
+msgid "Embed files from Google Drive and Dropbox"
+msgstr ""
+
+#: src/admin/utils/data.js:330
+msgid "Pick cloud files right from the block, with no re-uploading."
+msgstr ""
+
+#: src/admin/utils/data.js:331
+msgid "Display documents role wise for viewers"
+msgstr ""
+
+#: src/admin/utils/data.js:331
+msgid "Show a document only to logged-in users or the roles you choose."
+msgstr ""
+
+#: src/admin/utils/data.js:332
+msgid "Hide the real file link from your users"
+msgstr ""
+
+#: src/admin/utils/data.js:332
+msgid "Keep the file address out of the page so it cannot be copied."
+msgstr ""
+
+#: src/admin/utils/data.js:333
+msgid "Add notes, highlight and links to any page"
+msgstr ""
+
+#: src/admin/utils/data.js:333
+msgid "Place annotations and clickable links on top of any page."
+msgstr ""
+
+#: src/admin/utils/data.js:334
+msgid "Open your documents in a popup lightbox"
+msgstr ""
+
+#: src/admin/utils/data.js:334
+msgid "Open from a button or image without leaving the page."
+msgstr ""
+
+#. translators: %s: Last day of the sale.
+#: src/admin/utils/data.js:342
+#, js-format
+msgid "Sale ends %s. Prices are in USD."
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/AccessControl.js:27
