@@ -31,6 +31,15 @@ if ( ! class_exists( 'BPLDE_Document_Library' ) ) {
                 return '<p>Document Library not found.</p>';
             }
 
+            // Draft, private, trashed or password-protected: no file URLs unless this visitor may read it.
+            $access = BPLDE_Functions::library_access( $id );
+            if ( 'password' === $access ) {
+                return get_the_password_form( $post );
+            }
+            if ( 'allow' !== $access ) {
+                return '';
+            }
+
             $block = [
                 'blockName'    => 'bpldl/document-library', 
                 'attrs'        => [
