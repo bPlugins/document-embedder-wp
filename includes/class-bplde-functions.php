@@ -152,6 +152,46 @@ class BPLDE_Functions {
     }
 
     /**
+     * Whether the current visitor may see a Document Library's files.
+     *
+     * Published libraries (the only status the library editor ever saves) stay
+     * visible to everyone, as before. Drafts, pending, scheduled and private
+     * libraries are shown only to users WordPress itself would let read that post,
+     * a trashed library to nobody, and a password-protected one only once its
+     * password has been entered.
+     *
+     * @param int $post_id Library post ID.
+     * @return string 'allow', 'password' or 'deny'.
+     */
+    public static function library_access( $post_id ) {
+        $post = get_post( (int) $post_id );
+
+        if ( ! $post || 'document_library' !== $post->post_type ) {
+            return 'deny';
+        }
+
+        if ( 'trash' === $post->post_status ) {
+            $access = 'deny';
+        } elseif ( 'publish' === $post->post_status || current_user_can( 'read_post', $post->ID ) ) {
+            $access = post_password_required( $post ) ? 'password' : 'allow';
+        } else {
+            $access = 'deny';
+        }
+
+        /**
+         * Filters whether a Document Library may be shown to the current visitor.
+         *
+         * Escape hatch for sites that deliberately embed an unpublished library.
+         *
+         * @param string   $access 'allow', 'password' or 'deny'.
+         * @param \WP_Post $post   The library post.
+         */
+        $access = apply_filters( 'bplde_library_access', $access, $post );
+
+        return in_array( $access, [ 'allow', 'password' ], true ) ? $access : 'deny';
+    }
+
+    /**
      * Placeholder for the List layout, shaped like what loads in so the page
      * doesn't jump when the script takes over.
      *

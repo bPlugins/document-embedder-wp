@@ -33,6 +33,13 @@ if (!class_exists('Shortcode')) {
 
         public function doc($atts)
         {
+            // [doc] with no attributes passes '' and no id: fall back to the current post,
+            // which is what the missing index resolved to before, minus the notice.
+            $atts = is_array($atts) ? $atts : [];
+            if (!isset($atts['id'])) {
+                $atts['id'] = get_the_ID();
+            }
+
             $post_type = get_post_type($atts['id']);
 
             if ($post_type != 'ppt_viewer') {
@@ -50,7 +57,9 @@ if (!class_exists('Shortcode')) {
                     return $this->html($atts['id'], $atts);
 
                 case 'private':
-                    if (current_user_can('read_private_posts')) {
+                    // ppt_viewer is capability_type 'page': read_post maps to read_private_pages
+                    // (and lets the document's own author see it), as core does for private pages.
+                    if (current_user_can('read_post', $post_id)) {
                         return $this->html($atts['id'], $atts);
                     }
                     return '';
