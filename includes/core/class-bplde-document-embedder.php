@@ -72,7 +72,7 @@ if (!class_exists('BPLDE_Document_Embedder')) {
             }
 
             if (!class_exists('CSF')) {
-                require_once BPLDE_PLUGIN_PATH . 'vendor/Codestar/framework.php';
+                require_once BPLDE_PLUGIN_PATH . 'vendor/codestar-framework/codestar-framework.php';
             }
 
             class_exists('\BPLDE_Settings_Free');
