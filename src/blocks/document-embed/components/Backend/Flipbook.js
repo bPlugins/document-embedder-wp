@@ -72,7 +72,7 @@ const Flipbook = ({ attributes, setAttributes }) => {
       <PremiumPanel
         title={__("More Flipbook Controls", "document-emberdder")}
         description={__("Upgrade to PRO to fine-tune how the flipbook turns its pages.", "document-emberdder")}
-        pricingUrl={window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=document-emberdder-pricing") : ""}
+        pricingUrl={window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=bplde-dashboard#/pricing") : ""}
       >
         <ul style={{ paddingLeft: "20px", marginTop: "10px", marginBottom: "15px", listStyleType: "disc", fontSize: "13px", color: "#555" }}>
           <li>{__("Hard Cover", "document-emberdder")}</li>

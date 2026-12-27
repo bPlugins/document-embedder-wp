@@ -33,7 +33,7 @@ const SecurityRestriction = () => {
       <PremiumPanel
         title={__("Security & Restrictions", "document-emberdder")}
         description={__("Upgrade to PRO to protect your documents by disabling external popouts and customizing loading screens.", "document-emberdder")}
-        pricingUrl={window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=document-emberdder-pricing") : ""}
+        pricingUrl={window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=bplde-dashboard#/pricing") : ""}
       >
         <ul style={{ paddingLeft: "20px", marginTop: "10px", marginBottom: "15px", listStyleType: "disc", fontSize: "13px", color: "#555" }}>
           <li>{__("Disable Popout (Google Drive Viewer)", "document-emberdder")}</li>

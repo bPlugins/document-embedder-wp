@@ -291,8 +291,10 @@ if (!class_exists('BPLDE_Preview')) {
 
             // Unsaved metabox values, merged over the saved ones so a field that is not in the
             // DOM keeps its stored value.
-            // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified above, sanitized by self::sanitize_draft().
-            $draft = self::sanitize_draft(isset($_POST['ppv']) ? wp_unslash($_POST['ppv']) : []);
+            // Read once as text and once as URLs: sanitize_text_field() would strip %20 from links.
+            $text  = isset($_POST['ppv']) ? map_deep(wp_unslash($_POST['ppv']), 'sanitize_text_field') : [];
+            $urls  = isset($_POST['ppv']) ? map_deep(wp_unslash($_POST['ppv']), 'esc_url_raw') : [];
+            $draft = self::build_draft($text, $urls);
             $saved = get_post_meta($post_id, 'ppv', true);
             $saved = is_array($saved) ? $saved : [];
             $merged = array_merge($saved, $draft);
@@ -324,6 +326,7 @@ if (!class_exists('BPLDE_Preview')) {
             remove_filter('get_post_metadata', $shim, 10);
 
             self::suppress_admin_bar();
+            add_action('wp_enqueue_scripts', [__CLASS__, 'enqueue_document_assets'], 1000);
 
             nocache_headers();
             header('Content-Type: text/html; charset=' . get_option('blog_charset'));
@@ -334,10 +337,6 @@ if (!class_exists('BPLDE_Preview')) {
                 <meta name="viewport" content="width=device-width, initial-scale=1">
                 <meta name="robots" content="noindex,nofollow">
                 <?php wp_head(); ?>
-                <style>
-                    html, body { margin: 0; padding: 0; background: #fff; }
-                    body.bplde-preview-document { overflow-x: hidden; }
-                </style>
             </head>
             <body class="bplde-preview-document">
                 <?php
@@ -345,30 +344,38 @@ if (!class_exists('BPLDE_Preview')) {
                 echo $html;
                 ?>
                 <?php wp_footer(); ?>
-                <script>
-                    /* Report the rendered height so the editor can size the iframe to its content. */
-                    (function () {
-                        var origin = <?php echo wp_json_encode(self::preview_origin()); ?>;
-                        var last = 0;
-                        var send = function () {
-                            var height = Math.ceil(document.documentElement.scrollHeight);
-                            if (!height || Math.abs(height - last) < 4) { return; }
-                            last = height;
-                            try {
-                                window.parent.postMessage({ type: 'bplde-preview-height', height: height }, origin);
-                            } catch (e) {}
-                        };
-                        window.addEventListener('load', send);
-                        [200, 800, 2000, 4000].forEach(function (delay) { setTimeout(send, delay); });
-                        if (window.ResizeObserver) {
-                            new window.ResizeObserver(send).observe(document.body);
-                        }
-                    })();
-                </script>
             </body>
             </html>
             <?php
             exit;
+        }
+
+        private static function register_document_style() {
+            $path = BPLDE_PLUGIN_PATH . 'assets/css/preview-document.css';
+
+            wp_register_style(
+                'bplde-preview-document',
+                BPLDE_PLUGIN_DIR . 'assets/css/preview-document.css',
+                [],
+                file_exists($path) ? (string) filemtime($path) : BPLDE_VER
+            );
+        }
+
+        /** Styles for the page inside the preview iframe, and the script that reports its height. */
+        public static function enqueue_document_assets() {
+            self::register_document_style();
+            wp_enqueue_style('bplde-preview-document');
+
+            $path = BPLDE_PLUGIN_PATH . 'assets/js/preview-document.js';
+
+            wp_enqueue_script(
+                'bplde-preview-document',
+                BPLDE_PLUGIN_DIR . 'assets/js/preview-document.js',
+                [],
+                file_exists($path) ? (string) filemtime($path) : BPLDE_VER,
+                true
+            );
+            wp_localize_script('bplde-preview-document', 'bpldePreviewDocument', ['origin' => self::preview_origin()]);
         }
 
         /**
@@ -425,37 +432,38 @@ if (!class_exists('BPLDE_Preview')) {
         }
 
         /**
-         * Recursively sanitize the posted draft.
+         * Recursively build the draft from the two sanitized copies of the posted fields:
+         * URL_KEYS come from $urls, everything else from $text. Malformed keys are dropped.
          */
-        private static function sanitize_draft($draft) {
-            if (!is_array($draft)) {
+        private static function build_draft($text, $urls) {
+            if (!is_array($text)) {
                 return [];
             }
 
-            $clean = [];
+            $draft = [];
 
-            foreach ($draft as $key => $value) {
+            foreach ($text as $key => $value) {
                 if (is_string($key) && !preg_match('/^[A-Za-z0-9_-]+$/', $key)) {
                     continue;
                 }
 
                 if (is_array($value)) {
-                    $clean[$key] = self::sanitize_draft($value);
+                    $draft[$key] = self::build_draft($value, $urls[$key]);
                     continue;
                 }
 
-                $clean[$key] = in_array($key, self::URL_KEYS, true)
-                    ? esc_url_raw((string) $value)
-                    : sanitize_text_field((string) $value);
+                $draft[$key] = in_array($key, self::URL_KEYS, true) ? $urls[$key] : $value;
             }
 
-            return $clean;
+            return $draft;
         }
 
         /**
          * A readable message inside the iframe rather than a bare wp_die().
          */
         private static function render_notice($message) {
+            self::register_document_style();
+
             nocache_headers();
             status_header(403);
             header('Content-Type: text/html; charset=' . get_option('blog_charset'));
@@ -464,13 +472,9 @@ if (!class_exists('BPLDE_Preview')) {
             <head>
                 <meta charset="<?php bloginfo('charset'); ?>">
                 <meta name="robots" content="noindex,nofollow">
-                <style>
-                    body { margin: 0; font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-                           color: #4b5563; background: #fff; display: flex; align-items: center;
-                           justify-content: center; min-height: 220px; padding: 24px; text-align: center; }
-                </style>
+                <?php wp_print_styles('bplde-preview-document'); ?>
             </head>
-            <body><p><?php echo esc_html($message); ?></p></body>
+            <body class="bplde-preview-notice"><p><?php echo esc_html($message); ?></p></body>
             </html>
             <?php
             exit;

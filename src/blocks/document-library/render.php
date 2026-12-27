@@ -10,6 +10,19 @@ $bplde_form_data = null;
 if ( ! empty( $attributes['selectedPostId'] ) ) {
     $post_id = (int) $attributes['selectedPostId'];
 
+    // Draft, private, trashed or password-protected libraries keep their file URLs
+    // out of the page unless this visitor may read them.
+    if ( get_post_type( $post_id ) === 'document_library' ) {
+        $bplde_library_access = BPLDE_Functions::library_access( $post_id );
+        if ( 'password' === $bplde_library_access ) {
+            echo get_the_password_form( $post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WP core form markup
+            return;
+        }
+        if ( 'allow' !== $bplde_library_access ) {
+            return;
+        }
+    }
+
     if ( get_post_type( $post_id ) === 'document_library' ) {
         $bplde_form_data = get_post_meta( $post_id, 'bplde_settings', true );
         if ( empty( $bplde_form_data ) || ! is_array( $bplde_form_data ) ) {

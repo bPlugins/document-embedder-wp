@@ -1,11 +1,9 @@
-import React, { Fragment, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { __ as wpTranslate } from "@wordpress/i18n";
 import "../../style.scss";
 
-const exampleFile = "http://localhost/freemius/wp-content/uploads/2022/02/temp.pdf";
-
-function PDFJSViewer({ __ = wpTranslate, attributes = {}, source = window.pdfp?.placeholder || exampleFile, className = "", isBackend = false, onGViewError, onLoad }) {
-  const { hrScroll = false, title = "" } = attributes;
+function PDFJSViewer({ __ = wpTranslate, attributes = {}, source = "", className = "", isBackend = false, onGViewError, onLoad }) {
+  const { title = "" } = attributes;
   const [isLoaded, setIsLoaded] = useState(false);
   const [pdfError, setPdfError] = useState(null);
 
@@ -108,28 +106,18 @@ function PDFJSViewer({ __ = wpTranslate, attributes = {}, source = window.pdfp?.
   );
 
   return (
-    <>
-      {source.includes("dropbox.com") ? (
-        <div className="dropbox-embed-sdfsdfsdf" style={{ border: "2px solid #ddd" }}>
-          <p>{__("Preview is not available for dropbox", "document-emberdder")}</p>
-        </div>
+    <div className={`iframe_wrapper ${className}`} style={{ width: "100%", height: "100%", position: "relative" }}>
+      {isBackend && <div className="pdfp-embed-overlay"></div>}
+      <div className="pdfp_frame_overlay"></div>
+      {pdfError ? (
+        renderError(pdfError)
       ) : (
-        <Fragment>
-          <div className={`iframe_wrapper ${className} ${hrScroll ? "pdfp_horizontal_scroll" : ""}`} style={{ width: "100%", height: "100%", position: "relative" }}>
-            {isBackend && <div className="pdfp-embed-overlay"></div>}
-            <div className="pdfp_frame_overlay"></div>
-            {pdfError ? (
-              renderError(pdfError)
-            ) : (
-              <iframe className="pdfp_iframe" src={source} title={title} onLoad={handleLoad} allowFullScreen allow="fullscreen" style={{ width: "100%", height: "100%", border: "none", display: "block" }}></iframe>
-            )}
-            <span className="close" onClick={exitFullScreen} style={{ display: "none" }}>
-              &times;
-            </span>
-          </div>
-        </Fragment>
+        <iframe className="pdfp_iframe" src={source} title={title} onLoad={handleLoad} allowFullScreen allow="fullscreen" style={{ width: "100%", height: "100%", border: "none", display: "block" }}></iframe>
       )}
-    </>
+      <span className="close" onClick={exitFullScreen} style={{ display: "none" }}>
+        &times;
+      </span>
+    </div>
   );
 }
 

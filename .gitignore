@@ -3,7 +3,7 @@ node_modules/
 # The bundled libraries are tracked so CI (and anyone cloning) can build the release zip.
 /vendor/*
 !/vendor/freemius/
-!/vendor/Codestar/
+!/vendor/codestar-framework/
 document-emberdder.zip
 todo.txt
 .DS_Store

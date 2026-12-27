@@ -21,68 +21,62 @@ if (!class_exists('BPLDE\Model\LeadsQuery')) {
          */
         const ANONYMOUS_EMAIL = 'anonymous@direct.download';
 
-        private static function table()
-        {
-            global $wpdb;
-
-            return $wpdb->prefix . 'docembedder_leads';
-        }
-
         /**
-         * WHERE fragment and its values. Days are the site's calendar days, because downloaded_at is
-         * written with current_time('mysql'); a range is [from 00:00, day after to 00:00).
+         * Values for the WHERE clause every query below spells out literally:
          *
-         * @param array $filters real_only, document_id, document_ids, from, to, search
-         * @return array{0:string,1:array}
+         *     WHERE ( %d = 0 OR email <> %s )
+         *       AND ( %d = 0 OR document_id = %d )
+         *       AND ( %d = 0 OR ( downloaded_at >= %s AND downloaded_at < %s ) )
+         *       AND ( %s = '' OR email LIKE %s OR name LIKE %s )
+         *
+         * Each group starts with a switch: 0 (or '') turns that filter off, so one fixed query
+         * string serves every combination and nothing but placeholders goes into prepare().
+         * Days are the site's calendar days, because downloaded_at is written with
+         * current_time('mysql'); a range is [from 00:00, day after to 00:00).
+         *
+         * @param array $filters real_only, document_id, from, to, search
+         * @return array Named values; each query passes them in the order of the placeholders above.
          */
-        private static function where(array $filters)
+        private static function where_values(array $filters)
         {
             global $wpdb;
 
-            $sql    = ' WHERE 1=1';
-            $values = [];
+            $real_only   = !empty($filters['real_only']) ? 1 : 0;
+            $document_id = !empty($filters['document_id']) ? (int) $filters['document_id'] : 0;
+            $has_range   = !empty($filters['from']) && !empty($filters['to']) ? 1 : 0;
+            $from        = $has_range ? $filters['from'] . ' 00:00:00' : '';
+            $to          = $has_range ? gmdate('Y-m-d', strtotime($filters['to']) + DAY_IN_SECONDS) . ' 00:00:00' : '';
+            $search      = isset($filters['search']) ? (string) $filters['search'] : '';
+            $like        = $search !== '' ? '%' . $wpdb->esc_like($search) . '%' : '';
 
-            if (!empty($filters['real_only'])) {
-                $sql     .= ' AND email <> %s';
-                $values[] = self::ANONYMOUS_EMAIL;
-            }
-            if (!empty($filters['document_id'])) {
-                $sql     .= ' AND document_id = %d';
-                $values[] = (int) $filters['document_id'];
-            }
-            if (isset($filters['document_ids'])) {
-                $ids      = array_map('intval', (array) $filters['document_ids']);
-                $sql     .= ' AND document_id IN (' . implode(',', array_fill(0, count($ids), '%d')) . ')';
-                $values   = array_merge($values, $ids);
-            }
-            if (!empty($filters['from']) && !empty($filters['to'])) {
-                $sql     .= ' AND downloaded_at >= %s AND downloaded_at < %s';
-                $values[] = $filters['from'] . ' 00:00:00';
-                $values[] = gmdate('Y-m-d', strtotime($filters['to']) + DAY_IN_SECONDS) . ' 00:00:00';
-            }
-            if (isset($filters['search']) && $filters['search'] !== '') {
-                $like     = '%' . $wpdb->esc_like($filters['search']) . '%';
-                $sql     .= ' AND (email LIKE %s OR name LIKE %s)';
-                $values[] = $like;
-                $values[] = $like;
-            }
-
-            return [$sql, $values];
+            return [
+                'real_only'   => $real_only,
+                'anonymous'   => self::ANONYMOUS_EMAIL,
+                'has_doc'     => $document_id ? 1 : 0,
+                'document_id' => $document_id,
+                'has_range'   => $has_range,
+                'from'        => $from,
+                'to'          => $to,
+                'search'      => $search,
+                'like'        => $like,
+            ];
         }
 
         public static function count(array $filters)
         {
             global $wpdb;
 
-            list($where, $values) = self::where($filters);
-            $sql = 'SELECT COUNT(*) FROM ' . self::table() . $where;
+            $w = self::where_values($filters);
 
-            if ($values) {
-                $sql = $wpdb->prepare($sql, ...$values); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- placeholders built in where()
-            }
-
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom table, prepared above
-            return (int) $wpdb->get_var($sql);
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table, read-only report
+            return (int) $wpdb->get_var($wpdb->prepare(
+                "SELECT COUNT(*) FROM {$wpdb->prefix}docembedder_leads
+                 WHERE ( %d = 0 OR email <> %s )
+                   AND ( %d = 0 OR document_id = %d )
+                   AND ( %d = 0 OR ( downloaded_at >= %s AND downloaded_at < %s ) )
+                   AND ( %s = '' OR email LIKE %s OR name LIKE %s )",
+                $w['real_only'], $w['anonymous'], $w['has_doc'], $w['document_id'], $w['has_range'], $w['from'], $w['to'], $w['search'], $w['like'], $w['like']
+            ));
         }
 
         /**
@@ -99,11 +93,22 @@ if (!class_exists('BPLDE\Model\LeadsQuery')) {
                 return [];
             }
 
-            $filters['document_ids'] = $ids;
-            list($where, $values)    = self::where($filters);
+            $w = self::where_values($filters);
 
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- custom table, placeholders built in where()
-            $rows = $wpdb->get_results($wpdb->prepare('SELECT document_id, COUNT(*) AS total FROM ' . self::table() . $where . ' GROUP BY document_id', ...$values));
+            // One %d per id, built inside the call so the query holds only placeholders. The sniff
+            // cannot count a variable-length IN list, hence ReplacementsWrongNumber (a warning).
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- custom table, read-only report
+            $rows = $wpdb->get_results($wpdb->prepare(
+                "SELECT document_id, COUNT(*) AS total FROM {$wpdb->prefix}docembedder_leads
+                 WHERE ( %d = 0 OR email <> %s )
+                   AND ( %d = 0 OR document_id = %d )
+                   AND ( %d = 0 OR ( downloaded_at >= %s AND downloaded_at < %s ) )
+                   AND ( %s = '' OR email LIKE %s OR name LIKE %s )
+                   AND document_id IN (" . implode(',', array_fill(0, count($ids), '%d')) . ')
+                 GROUP BY document_id',
+                $w['real_only'], $w['anonymous'], $w['has_doc'], $w['document_id'], $w['has_range'], $w['from'], $w['to'], $w['search'], $w['like'], $w['like'],
+                ...$ids
+            ));
 
             $out = array_fill_keys($ids, 0);
             foreach ((array) $rows as $row) {
@@ -125,17 +130,33 @@ if (!class_exists('BPLDE\Model\LeadsQuery')) {
             global $wpdb;
 
             $filters['real_only'] = true;
-            list($where, $values) = self::where($filters);
-            $direction            = $order === 'oldest' ? 'ASC' : 'DESC';
+            $w                    = self::where_values($filters);
+            $limit                = (int) $limit;
+            $offset               = (int) $offset;
 
-            $values[] = (int) $limit;
-            $values[] = (int) $offset;
+            // Two literal queries rather than an interpolated direction, so the SQL string stays fixed.
+            if ($order === 'oldest') {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table, read-only report
+                return (array) $wpdb->get_results($wpdb->prepare(
+                    "SELECT id, name, email, document_id, document_title, downloaded_at FROM {$wpdb->prefix}docembedder_leads
+                     WHERE ( %d = 0 OR email <> %s )
+                       AND ( %d = 0 OR document_id = %d )
+                       AND ( %d = 0 OR ( downloaded_at >= %s AND downloaded_at < %s ) )
+                       AND ( %s = '' OR email LIKE %s OR name LIKE %s )
+                     ORDER BY downloaded_at ASC, id ASC LIMIT %d OFFSET %d",
+                    $w['real_only'], $w['anonymous'], $w['has_doc'], $w['document_id'], $w['has_range'], $w['from'], $w['to'], $w['search'], $w['like'], $w['like'], $limit, $offset
+                ), ARRAY_A);
+            }
 
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom table, placeholders built in where(), direction is a literal
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table, read-only report
             return (array) $wpdb->get_results($wpdb->prepare(
-                'SELECT id, name, email, document_id, document_title, downloaded_at FROM ' . self::table() . $where
-                    . " ORDER BY downloaded_at {$direction}, id {$direction} LIMIT %d OFFSET %d",
-                ...$values
+                "SELECT id, name, email, document_id, document_title, downloaded_at FROM {$wpdb->prefix}docembedder_leads
+                 WHERE ( %d = 0 OR email <> %s )
+                   AND ( %d = 0 OR document_id = %d )
+                   AND ( %d = 0 OR ( downloaded_at >= %s AND downloaded_at < %s ) )
+                   AND ( %s = '' OR email LIKE %s OR name LIKE %s )
+                 ORDER BY downloaded_at DESC, id DESC LIMIT %d OFFSET %d",
+                $w['real_only'], $w['anonymous'], $w['has_doc'], $w['document_id'], $w['has_range'], $w['from'], $w['to'], $w['search'], $w['like'], $w['like'], $limit, $offset
             ), ARRAY_A);
         }
     }

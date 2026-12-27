@@ -1,10 +1,8 @@
 import { createRoot } from 'react-dom/client';
 
-import DealPage from '../../../bpl-tools/Admin/DealPage';
-
 import './admin.scss';
 import App from './Components/App';
-import { dashboardInfo, dealPageInfo } from './utils/data';
+import { dashboardInfo } from './utils/data';
 
 // Reads the JSON printed on the container, renders into it, then removes the attribute
 const mount = (id, render) => {
@@ -33,7 +31,4 @@ const mount = (id, render) => {
 
 document.addEventListener('DOMContentLoaded', () => {
   mount('bpldeDashboard', info => <App {...dashboardInfo(info)} />);
-
-  // The sale page, shown under its own submenu while a sale runs
-  mount('bpldeDeal', info => <DealPage {...dealPageInfo(info)} />);
 });

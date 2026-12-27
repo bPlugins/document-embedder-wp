@@ -9,8 +9,6 @@ const Color = ({
   value = "#ffffff",
   onChange = () => {},
   isHeader = false,
-  isPremium = true,
-  openProModal = () => {},
   title = "Color Settings",
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -36,18 +34,10 @@ const Color = ({
   }, []);
 
   const handleOpen = () => {
-    if (!isPremium) {
-      openProModal();
-      return;
-    }
     setIsOpen(!isOpen);
   };
 
   const handleColorChange = (newColor) => {
-    if (!isPremium) {
-      openProModal();
-      return;
-    }
     onChange(newColor.hex);
   };
 
@@ -59,14 +49,13 @@ const Color = ({
   return (
     <div className={`bplvf-color-control ${isHeader ? "header" : ""}`}>
       {isHeader ? (
-        <SectionTitle title={title} icon={<ColorIcon />} isPremium={isPremium} />
+        <SectionTitle title={title} icon={<ColorIcon />} />
       ) : (
         <label className="field-label">{label}</label>
       )}
 
       <div
         className="color-input-group"
-        style={{ opacity: isPremium ? 1 : 0.4 }}
       >
         <div className="color-picker" onClick={handleOpen} ref={previewRef}>
           <div

@@ -1,10 +1,16 @@
 import { PanelBody, __experimentalUnitControl as UnitControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import { compose } from "@wordpress/compose";
-import { withSelect } from "@wordpress/data";
+import { useState } from "@wordpress/element";
+import { useSelect } from "@wordpress/data";
 import { Label, Device } from "../../../../../../bpl-tools/Components";
 
-const DisplayDimension = ({ attributes, setAttributes, device }) => {
+const DisplayDimension = ({ attributes, setAttributes }) => {
+  // The Widgets screen does not load core/editor, so the device is kept here instead.
+  const editorDevice = useSelect((select) => select("core/editor")?.getDeviceType?.()?.toLowerCase(), []);
+  const [localDevice, setLocalDevice] = useState("desktop");
+  const device = editorDevice || localDevice;
+  const deviceProps = editorDevice ? {} : { device, setDevice: (next) => setLocalDevice(next.toLowerCase()) };
+
   const { displayDimensions, align } = attributes;
   const isAligned = align === "wide" || align === "full";
   const { width = {}, height = {} } = displayDimensions;
@@ -55,7 +61,7 @@ const DisplayDimension = ({ attributes, setAttributes, device }) => {
       initialOpen={false}
     >
       <UnitControl
-        label={<Label className="gap5">{__("Width", "document-emberdder")}  <Device /></Label>}
+        label={<Label className="gap5">{__("Width", "document-emberdder")}  <Device {...deviceProps} /></Label>}
         labelPosition="top"
         className="mt10"
         onChange={(value) => updateDimension("width", device, value)}
@@ -71,7 +77,7 @@ const DisplayDimension = ({ attributes, setAttributes, device }) => {
       />
 
       <UnitControl
-        label={<Label className="gap5">{__("Height", "document-emberdder")}  <Device /></Label>}
+        label={<Label className="gap5">{__("Height", "document-emberdder")}  <Device {...deviceProps} /></Label>}
         labelPosition="top"
         className="mt10"
         onChange={(value) => updateDimension("height", device, value)}
@@ -88,12 +94,4 @@ const DisplayDimension = ({ attributes, setAttributes, device }) => {
   );
 };
 
-export default compose(
-  withSelect((select) => {
-    const { getDeviceType } = select('core/editor');
-
-    return {
-      device: getDeviceType()?.toLowerCase() || 'desktop',
-    };
-  }),
-)(DisplayDimension);
+export default DisplayDimension;

@@ -33,6 +33,13 @@ if (!class_exists('Shortcode')) {
 
         public function doc($atts)
         {
+            // [doc] with no attributes passes '' and no id: fall back to the current post,
+            // which is what the missing index resolved to before, minus the notice.
+            $atts = is_array($atts) ? $atts : [];
+            if (!isset($atts['id'])) {
+                $atts['id'] = get_the_ID();
+            }
+
             $post_type = get_post_type($atts['id']);
 
             if ($post_type != 'ppt_viewer') {
@@ -50,7 +57,9 @@ if (!class_exists('Shortcode')) {
                     return $this->html($atts['id'], $atts);
 
                 case 'private':
-                    if (current_user_can('read_private_posts')) {
+                    // ppt_viewer is capability_type 'page': read_post maps to read_private_pages
+                    // (and lets the document's own author see it), as core does for private pages.
+                    if (current_user_can('read_post', $post_id)) {
                         return $this->html($atts['id'], $atts);
                     }
                     return '';
@@ -85,34 +94,12 @@ if (!class_exists('Shortcode')) {
                 'download' => Functions::meta($id, 'download', '0'),
                 'downloadButtonText' => Functions::meta($id, 'downloadButtonText', Functions::meta($id, '_de_download_label', 'Download')),
                 '_de_download_position' => Functions::meta($id, '_de_download_position', 'toolbar'),
-                '_de_toolbar_theme' => Functions::meta($id, '_de_toolbar_theme', 'dark'),
-                '_de_toolbar_bg_color' => Functions::meta($id, '_de_toolbar_bg_color', '#343434'),
-                '_de_toolbar_text_color' => Functions::meta($id, '_de_toolbar_text_color', '#ffffff'),
                 '_de_download_behavior' => Functions::meta($id, '_de_download_behavior', 'download'),
                 '_de_download_filename' => Functions::meta($id, '_de_download_filename', ''),
                 '_de_download_show_count' => Functions::meta($id, '_de_download_show_count', '0'),
                 '_de_download_limit' => Functions::meta($id, '_de_download_limit', '0'),
                 'viewer' => Functions::meta($id, 'viewer', 'default'),
-                'enableFullscreen' => Functions::meta($id, 'enableFullscreen', false),
-                'onDemandRendering' => Functions::meta($id, 'onDemandRendering', false),
-                'fullscreenNewTab' => Functions::meta($id, 'fullscreenNewTab', false),
-                'readerMode' => Functions::meta($id, 'readerMode', false),
-                'toggleThumbnails' => Functions::meta($id, 'toggleThumbnails', false),
-                'sidebarOpen' => Functions::meta($id, 'sidebarOpen', false),
-                'loadLatestVersion' => Functions::meta($id, 'loadLatestVersion', false),
-                'hrScrollbar' => Functions::meta($id, 'hrScrollbar', false),
-                'initialPage' => Functions::meta($id, 'initialPage', 1),
-                'defaultZoom' => Functions::meta($id, 'defaultZoom', ''),
                 'gviewFallback' => Functions::meta($id, 'gviewFallback', true),
-                'lazyLoad' => Functions::meta($id, 'lazyLoad', false),
-                'lightbox_trigger_type' => Functions::meta($id, 'lightbox_trigger_type', 'button'),
-                'lightbox_trigger_selector' => Functions::meta($id, 'lightbox_trigger_selector', ''),
-                'lightbox_trigger_image' => self::extract_media_url(Functions::meta($id, 'lightbox_trigger_image', '')),
-                'lightbox_trigger_image_width' => Functions::meta($id, 'lightbox_trigger_image_width', '300px'),
-                'lightbox_trigger_image_height' => Functions::meta($id, 'lightbox_trigger_image_height', 'auto'),
-                'lightbox_trigger_image_radius' => Functions::meta($id, 'lightbox_trigger_image_radius', '8px'),
-                'lightbox_trigger_image_align' => Functions::meta($id, 'lightbox_trigger_image_align', 'left'),
-                'lightbox_trigger_image_fit' => Functions::meta($id, 'lightbox_trigger_image_fit', 'cover'),
                 'id' => $id
             ];
 
@@ -128,9 +115,6 @@ if (!class_exists('Shortcode')) {
                 'download_filename' => '_de_download_filename',
                 'download_limit' => '_de_download_limit',
                 'show_count' => '_de_download_show_count',
-                'toolbar_theme' => '_de_toolbar_theme',
-                'toolbar_bg_color' => '_de_toolbar_bg_color',
-                'toolbar_text_color' => '_de_toolbar_text_color',
             ];
             foreach ($override_map as $att_key => $data_key) {
                 if (isset($atts[$att_key])) {
@@ -158,18 +142,6 @@ if (!class_exists('Shortcode')) {
             return apply_filters('ppv_doc_data', $result, $id);
         }
 
-        /**
-         * Normalize a media field value to a plain URL string.
-         * CSF 'media' fields may store an array (url/id/…); the block editor stores a URL string.
-         */
-        public static function extract_media_url($value)
-        {
-            if (is_array($value)) {
-                return isset($value['url']) ? $value['url'] : '';
-            }
-            return $value ? $value : '';
-        }
-
         public static function get_block_attributes($data)
         {
             $parse_dim = function ($prop, $default, $type = 'width') {
@@ -192,12 +164,6 @@ if (!class_exists('Shortcode')) {
             $h_m = $parse_dim(isset($data['height_mobile']) ? $data['height_mobile'] : '', $h_t, 'height');
 
             $viewer = isset($data['viewer']) ? $data['viewer'] : 'default';
-            // Full-Screen and On-Demand Rendering are Custom-PDF-viewer-only features.
-            // Gate them server-side so they can never alter the Default (Google Drive) viewer path,
-            // even if the raw meta value is somehow truthy on a non-custom viewer.
-            $is_custom_viewer = ($viewer === 'custom');
-            $is_custom_or_flipbook_or_slider = in_array($viewer, ['custom', 'flipbook', 'slider'], true);
-            $truthy = ['1', 1, 'true', true, 'yes'];
 
             return [
                 'docId' => isset($data['id']) ? intval($data['id']) : 0,
@@ -207,24 +173,11 @@ if (!class_exists('Shortcode')) {
                     'doc' => isset($data['doc']) ? $data['doc'] : '',
                     'viewer' => $viewer,
                     'googleDrive' => isset($data['googleDrive']) && in_array($data['googleDrive'], ['1', 1, 'true', true, 'yes'], true),
-                    'enableFullscreen' => false,
-                    'onDemandRendering' => false,
-                    'fullscreenNewTab' => false,
-                    'readerMode' => false,
-                    'toggleThumbnails' => false,
-                    'sidebarOpen' => false,
-                    'loadLatestVersion' => false,
-                    'hrScrollbar' => false,
-                    'initialPage' => 1,
-                    'defaultZoom' => '',
                 ],
                 'toolbar' => [
                     'showName' => isset($data['showName']) && in_array($data['showName'], ['1', 1, 'true', true, 'yes'], true),
                     'download' => isset($data['download']) && in_array($data['download'], ['1', 1, 'true', true, 'yes'], true),
                     '_de_download_position' => isset($data['_de_download_position']) ? $data['_de_download_position'] : 'toolbar',
-                    'theme' => 'dark',
-                    'toolbar_bg_color' => '#343434',
-                    'toolbar_text_color' => '#ffffff',
                 ],
                 'displayDimensions' => [
                     'width' => [
@@ -238,38 +191,14 @@ if (!class_exists('Shortcode')) {
                         'mobile' => $h_m,
                     ]
                 ],
-                'securityRestrictions' => [
-                    'disablePopout' => false,
-                    'loading_icon' => false,
-                ],
                 'downloadManagement' => [
                     'downloadButtonText' => isset($data['downloadButtonText']) ? $data['downloadButtonText'] : 'Download',
                     '_de_download_behavior' => isset($data['_de_download_behavior']) ? $data['_de_download_behavior'] : 'download',
                     '_de_download_filename' => isset($data['_de_download_filename']) ? $data['_de_download_filename'] : '',
                     '_de_download_show_count' => isset($data['_de_download_show_count']) && in_array($data['_de_download_show_count'], ['1', 1, 'true', true, 'yes'], true),
                     '_de_download_limit' => isset($data['_de_download_limit']) ? intval($data['_de_download_limit']) : 0,
-                    '_de_download_access' => 'everyone',
-                    '_de_download_access_roles' => [],
-                    '_de_download_access_message' => 'Access Denied',
-                    '_de_email_gate' => false,
-                ],
-                'lightbox' => [
-                    'lightbox' => false,
-                    'lightbox_btn_text' => 'View Document',
-                    'lightbox_btn_color' => '#ffffff',
-                    'lightbox_btn_background' => '#333333',
-                    'lightbox_btn_size' => 'medium',
-                    'lightbox_trigger_type' => 'button',
-                    'lightbox_trigger_selector' => '',
-                    'lightbox_trigger_image' => '',
-                    'lightbox_trigger_image_width' => '300px',
-                    'lightbox_trigger_image_height' => 'auto',
-                    'lightbox_trigger_image_radius' => '8px',
-                    'lightbox_trigger_image_align' => 'left',
-                    'lightbox_trigger_image_fit' => 'cover',
                 ],
                 'performance' => [
-                    'lazyLoad' => false,
                     'gviewFallback' => true,
                 ]
             ];

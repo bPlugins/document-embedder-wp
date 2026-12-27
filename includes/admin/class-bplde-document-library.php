@@ -39,6 +39,8 @@ if (!class_exists('BPLDE_Document_Library_CPT')) {
 
         /**
          * Register Document Library CPT
+         *
+         * The post type name is kept: every saved library is stored under it.
          */
         public function register_cpt()
         {
@@ -91,31 +93,7 @@ if (!class_exists('BPLDE_Document_Library_CPT')) {
                 return;
             }
             ?>
-            <style>
-                #wpcontent,
-                #poststuff {
-                    padding: 0;
-                }
-
-                .wrap,
-                #post-body {
-                    margin: 0 !important;
-                }
-
-                .wp-heading-inline,
-                .postbox-container,
-                #screen-meta-links,
-                .page-title-action {
-                    display: none !important;
-                }
-
-                #poststuff h2 {
-                    font-size: 18px;
-                    padding: 0 !important;
-                    margin: 0 !important;
-                }
-            </style>
-            <div id="bpldeDocumentLibraryWrapper" data-post-id="<?php echo esc_attr($post->ID); ?>" data-is-premium="0">
+            <div id="bpldeDocumentLibraryWrapper" data-post-id="<?php echo esc_attr($post->ID); ?>">
             </div>
             <?php
         }

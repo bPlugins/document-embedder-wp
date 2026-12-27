@@ -34,7 +34,7 @@ const AccessControl = () => {
       <PremiumPanel
         title={__("Access & Security", "document-emberdder")}
         description={__("Upgrade to PRO to gate the viewer itself, so the file URL is never written into the page for visitors who are not allowed to see it.", "document-emberdder")}
-        pricingUrl={window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=document-emberdder-pricing") : ""}
+        pricingUrl={window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=bplde-dashboard#/pricing") : ""}
       >
         <ul style={{ paddingLeft: "20px", marginTop: "10px", marginBottom: "15px", listStyleType: "disc", fontSize: "13px", color: "#555" }}>
           <li>{__("View Access (Everyone, Logged In Users, or Specific Roles)", "document-emberdder")}</li>

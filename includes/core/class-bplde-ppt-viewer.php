@@ -26,11 +26,8 @@ if (!class_exists('PPTViewer')) {
                 add_filter("manage_edit-{$this->post_type}_sortable_columns", [$this, 'sortableColumns']);
                 add_filter('display_post_states', [$this, 'postStates'], 10, 2);
                 add_filter('post_row_actions', [$this, 'removeRowAction'], 10, 2);
-                add_action('admin_head-post.php', [$this, 'ppv_hide_publishing_actions']);
-                add_action('admin_head-post-new.php', [$this, 'ppv_hide_publishing_actions']);
                 add_filter('gettext', [$this, 'ppv_change_publish_button'], 10, 3);
                 add_filter('post_updated_messages', [$this, 'ppv_updated_messages']);
-                add_action('edit_form_after_title', [$this, 'shortcode_area'], 99);
             }
         }
 
@@ -249,71 +246,6 @@ if (!class_exists('PPTViewer')) {
             }
         }
 
-        public function shortcode_area() {
-            global $post;
-            if ($post->post_type !== $this->post_type) {
-                return;
-            }
-
-            // // The split layout shows the shortcode in its top bar instead.
-            // if (class_exists('BPLDE_Edit_Layout') && BPLDE_Edit_Layout::instance()->is_active()) {
-            //     return;
-            // }
-
-            $shortcode = "[doc id='" . esc_attr($post->ID) . "']";
-            ?>
-            <!-- <div class="bplde_shortcode_area_after_title">
-                <label><?php esc_html_e('Copy and paste this shortcode into your posts, pages and widget', 'document-emberdder'); ?></label>
-                <div class="shortcode_area">
-                    <button class="button button-bplugins button-large bplde_shortcode_copy_btn"
-                        data-clipboard-text="<?php echo esc_attr($shortcode); ?>"><?php echo esc_html($shortcode); ?></button>
-                    <svg class="bplde_shortcode_copy_btn" data-type="icon"
-                        data-clipboard-text="<?php echo esc_attr($shortcode); ?>" width="22px" height="22px"
-                        viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M8 4V16C8 17.1046 8.89543 18 10 18L18 18C19.1046 18 20 17.1046 20 16V7.24162C20 6.7034 19.7831 6.18789 19.3982 5.81161L16.0829 2.56999C15.7092 2.2046 15.2074 2 14.6847 2H10C8.89543 2 8 2.89543 8 4Z"
-                            stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M16 18V20C16 21.1046 15.1046 22 14 22H6C4.89543 22 4 21.1046 4 20V9C4 7.89543 4.89543 7 6 7H8"
-                            stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </div>
-            </div> -->
-
-            <script>
-                document.addEventListener('click', function (e) {
-                    var el = e.target.closest('.bplde_shortcode_copy_btn');
-                    if (!el) return;
-                    e.preventDefault();
-
-                    var text = el.dataset.clipboardText;
-
-                    if (navigator.clipboard) {
-                        navigator.clipboard.writeText(text);
-                    } else {
-                        var tempInput = document.createElement('input');
-                        tempInput.value = text;
-                        document.body.appendChild(tempInput);
-                        tempInput.select();
-                        document.execCommand('copy');
-                        document.body.removeChild(tempInput);
-                    }
-
-                    if (el.dataset.type === 'icon') {
-                        el.style.width = '18px';
-                        setTimeout(function () {
-                            el.style.width = '22px';
-                        }, 200);
-                    } else {
-                        el.textContent = 'Copied!';
-                        setTimeout(function () {
-                            el.textContent = text;
-                        }, 2000);
-                    }
-                });
-            </script>
-            <?php
-        }
-
         public function removeRowAction($row) {
             global $post;
             if ($post->post_type == 'ppt_viewer') {
@@ -321,13 +253,6 @@ if (!class_exists('PPTViewer')) {
                 unset($row['inline hide-if-no-js']);
             }
             return $row;
-        }
-
-        public function ppv_hide_publishing_actions() {
-            global $post;
-            if ($post && $post->post_type == $this->post_type) {
-                echo '<style type="text/css">#misc-publishing-actions,#minor-publishing-actions{display:none;}</style>';
-            }
         }
 
         public function ppv_change_publish_button($translation, $text, $domain) {

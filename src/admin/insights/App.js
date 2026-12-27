@@ -1,29 +1,14 @@
 import { useEffect, useState } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import { addQueryArgs } from "@wordpress/url";
-import { ArrowLeft, BarChart3, CalendarDays, Download, ExternalLink, Info, PencilLine, Users } from "lucide-react";
-import { dayLabel, docSubtitle, downloadCsv, loadDocument, loadOverview, loadToday, rangeQuery } from "./api";
-import Chart, { Legend } from "./components/Chart";
-import LockedHistory from "./components/LockedHistory";
+import { ArrowLeft, CalendarDays, ExternalLink, Info, PencilLine, Users } from "lucide-react";
+import { dayLabel, docSubtitle, loadToday } from "./api";
+import ProHistory from "./components/ProHistory";
 import DocumentPicker from "./components/DocumentPicker";
 import Funnel from "./components/Funnel";
 import DocumentSearch from "./components/DocumentSearch";
-import RangePicker from "./components/RangePicker";
-import { DocumentsTable, OriginsTable } from "./components/Tables";
+import { DocumentsTable } from "./components/Tables";
 import Tiles from "./components/Tiles";
-
-const PRESETS = ["today", "7", "30", "90"];
-const DAY = /^\d{4}-\d{2}-\d{2}$/;
-
-const initialRange = (isPro) => {
-  const params = new URLSearchParams(window.location.search);
-  const range = params.get("range");
-  if (!isPro) return { range: "today" };
-  if (range === "custom" && DAY.test(params.get("from") || "") && DAY.test(params.get("to") || "")) {
-    return { range, from: params.get("from"), to: params.get("to") };
-  }
-  return { range: PRESETS.includes(range) ? range : "30" };
-};
 
 const Card = ({ title, aside, children, className = "" }) => (
   <section className={`bplde-ins-card ${className}`}>
@@ -51,32 +36,6 @@ const Loading = () => (
   </div>
 );
 
-const Empty = ({ trackingEnabled, settingsUrl, excludedRoles = [] }) => (
-  <div className="bplde-ins-card bplde-ins-empty">
-    <BarChart3 size={28} aria-hidden="true" />
-    <h2>{__("Nothing recorded yet", "document-emberdder")}</h2>
-    <p>
-      {trackingEnabled
-        ? __("A view is counted once an embedded document has been at least half on screen for a second.", "document-emberdder")
-        : __("Insights is switched off, so nothing is being counted.", "document-emberdder")}
-    </p>
-    {trackingEnabled && excludedRoles.length > 0 && (
-      <p>
-        {sprintf(
-          /* translators: %s: comma-separated role names, e.g. "Administrator". */
-          __("Visits by logged-in %s users are not counted, so your own visits will not appear. Open a page with a document in a private window to see it here.", "document-emberdder"),
-          excludedRoles.join(", ")
-        )}
-      </p>
-    )}
-    {(!trackingEnabled || excludedRoles.length > 0) && (
-      <a className="bplde-ins-btn bplde-ins-btn--primary" href={settingsUrl}>
-        {trackingEnabled ? __("Change excluded roles", "document-emberdder") : __("Open settings", "document-emberdder")}
-      </a>
-    )}
-  </div>
-);
-
 const LeadsNote = () => (
   <p className="bplde-ins-note">
     <Info size={14} aria-hidden="true" />
@@ -85,30 +44,23 @@ const LeadsNote = () => (
 );
 
 const App = ({ info }) => {
-  const { isPro, doc, today, pageUrl, pricingUrl, settingsUrl, leadsUrl } = info;
-  const [range, setRange] = useState(() => initialRange(isPro));
+  const { doc, today, pageUrl, pricingUrl, settingsUrl, leadsUrl } = info;
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
-  const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
     let live = true;
     setData(null);
     setError("");
 
-    const request = !isPro ? loadToday(doc) : doc ? loadDocument(doc, range) : loadOverview(range);
-    request
+    loadToday(doc)
       .then((result) => live && setData(result))
       .catch((e) => live && setError(e?.message || __("Insights could not be loaded.", "document-emberdder")));
-
-    if (isPro) {
-      window.history.replaceState(null, "", addQueryArgs(pageUrl, { ...(doc ? { doc } : {}), ...rangeQuery(range) }));
-    }
 
     return () => {
       live = false;
     };
-  }, [isPro, doc, range, pageUrl]);
+  }, [doc]);
 
   // Download Leads can filter by one day but not by a range, so a link only narrows to the
   // date when Insights itself is showing a single day.
@@ -127,19 +79,12 @@ const App = ({ info }) => {
       : __("View this day's leads", "document-emberdder")
     : __("View all leads", "document-emberdder");
   const openDoc = (key) => {
-    window.location.href = key ? docUrl(key) : isPro ? addQueryArgs(pageUrl, rangeQuery(range)) : pageUrl;
+    window.location.href = key ? docUrl(key) : pageUrl;
   };
-  const docUrl = (key) => addQueryArgs(pageUrl, { doc: key, ...(isPro ? rangeQuery(range) : {}) });
+  const docUrl = (key) => addQueryArgs(pageUrl, { doc: key });
   const tracking = data ? data.trackingEnabled !== false : info.trackingEnabled;
   const title = data?.doc?.title || (doc ? __("Document", "document-emberdder") : __("Insights", "document-emberdder"));
   const hasHistory = Boolean(data?.firstDay);
-
-  const exportCsv = () => {
-    setExporting(true);
-    downloadCsv(range, doc)
-      .catch((e) => setError(e?.message || __("The export failed.", "document-emberdder")))
-      .finally(() => setExporting(false));
-  };
 
   return (
     <div className="bplde-ins">
@@ -175,12 +120,6 @@ const App = ({ info }) => {
             {__("Edit document", "document-emberdder")}
           </a>
         )}
-        {isPro && (
-          <button type="button" className="bplde-ins-btn bplde-ins-btn--primary" onClick={exportCsv} disabled={exporting || !hasHistory}>
-            <Download size={16} aria-hidden="true" />
-            {exporting ? __("Exporting…", "document-emberdder") : __("Export CSV", "document-emberdder")}
-          </button>
-        )}
       </div>
 
       {!tracking && (
@@ -192,7 +131,7 @@ const App = ({ info }) => {
 
       <div className="bplde-ins-toolbar">
         {doc ? (
-          <a className="bplde-ins-back" href={isPro ? addQueryArgs(pageUrl, rangeQuery(range)) : pageUrl}>
+          <a className="bplde-ins-back" href={pageUrl}>
             <ArrowLeft size={15} aria-hidden="true" />
             {__("All documents", "document-emberdder")}
           </a>
@@ -202,29 +141,23 @@ const App = ({ info }) => {
           </a>
         )}
 
-        {!isPro && (
-          <span className="bplde-ins-todayonly">
-            <CalendarDays size={15} aria-hidden="true" />
-            <strong>{__("Today only", "document-emberdder")}</strong>
-            {dayLabel(today, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
-          </span>
-        )}
+        <span className="bplde-ins-todayonly">
+          <CalendarDays size={15} aria-hidden="true" />
+          <strong>{__("Today only", "document-emberdder")}</strong>
+          {dayLabel(today, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
+        </span>
 
         {data && (
           <span className="bplde-ins-since">
             {!hasHistory
               ? __("Nothing recorded yet", "document-emberdder")
-              : isPro
+              : data.keepHistory
               ? sprintf(
-                  /* translators: %s: date tracking started. */
-                  __("Tracking since %s", "document-emberdder"),
+                  /* translators: %s: date counting began. */
+                  __("Counting since %s. Resets at midnight, site time.", "document-emberdder"),
                   dayLabel(data.firstDay)
                 )
-              : sprintf(
-                  /* translators: %s: date tracking started. */
-                  __("Earlier days are recorded since %s and shown in Pro.", "document-emberdder"),
-                  dayLabel(data.firstDay)
-                )}
+              : __("Resets at midnight, site time.", "document-emberdder")}
           </span>
         )}
 
@@ -233,7 +166,7 @@ const App = ({ info }) => {
         <DocumentSearch documents={info.documents} onSelect={openDoc} />
         <DocumentPicker documents={info.documents} value={doc} onSelect={openDoc} />
 
-        {isPro ? <RangePicker range={range} today={today} onChange={setRange} /> : <span className="bplde-ins-chip">{__("Today", "document-emberdder")}</span>}
+        <span className="bplde-ins-chip">{__("Today", "document-emberdder")}</span>
       </div>
 
       {error && (
@@ -248,49 +181,15 @@ const App = ({ info }) => {
         <>
           <Tiles summary={data.summary} leadsHref={leadsFor(doc ? data.doc : null)} leadsLabel={leadsLabel} />
 
-          {!isPro && (
-            <>
-              {data.documents?.length > 0 && (
-                <Card title={__("Today's documents", "document-emberdder")}>
-                  <DocumentsTable rows={data.documents} docUrl={docUrl} leadsUrl={leadsFor} caption={__("Today's documents", "document-emberdder")} />
-                </Card>
-              )}
-              <div className="bplde-ins-split">
-                <LockedHistory recorded={data.recorded} today={today} pricingUrl={pricingUrl} />
-                <Funnel summary={data.summary} period={__("Today", "document-emberdder")} />
-              </div>
-            </>
+          {data.documents?.length > 0 && (
+            <Card title={__("Today's documents", "document-emberdder")}>
+              <DocumentsTable rows={data.documents} docUrl={docUrl} leadsUrl={leadsFor} caption={__("Today's documents", "document-emberdder")} />
+            </Card>
           )}
-
-          {isPro && !hasHistory && <Empty trackingEnabled={tracking} settingsUrl={settingsUrl} excludedRoles={info.excludedRoles} />}
-
-          {isPro && hasHistory && (
-            <>
-              <Card title={__("Views, downloads and leads", "document-emberdder")} aside={<Legend />}>
-                <Chart points={data.series} />
-              </Card>
-
-              <div className={doc ? "bplde-ins-grid is-single" : "bplde-ins-grid"}>
-                {!doc && (
-                  <Card title={__("Top documents", "document-emberdder")} className="bplde-ins-grid__wide">
-                    {data.documents.length ? (
-                      <DocumentsTable rows={data.documents} docUrl={docUrl} leadsUrl={leadsFor} caption={__("Top documents", "document-emberdder")} />
-                    ) : (
-                      <p className="bplde-ins-none">{__("No document was viewed or downloaded in this range.", "document-emberdder")}</p>
-                    )}
-                  </Card>
-                )}
-
-                <Card title={__("Top host pages", "document-emberdder")}>
-                  {data.origins.length ? (
-                    <OriginsTable rows={data.origins} />
-                  ) : (
-                    <p className="bplde-ins-none">{__("No page views in this range.", "document-emberdder")}</p>
-                  )}
-                </Card>
-              </div>
-            </>
-          )}
+          <div className="bplde-ins-split">
+            <ProHistory keepHistory={data.keepHistory} settingsUrl={settingsUrl} pricingUrl={pricingUrl} />
+            <Funnel summary={data.summary} period={__("Today", "document-emberdder")} />
+          </div>
 
           <LeadsNote />
         </>

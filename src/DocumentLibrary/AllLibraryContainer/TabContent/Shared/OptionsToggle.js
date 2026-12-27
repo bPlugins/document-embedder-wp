@@ -2,14 +2,10 @@ import { ToggleIcon } from "../../../Utils/icons";
 import "./OptionsToggle.scss";
 
 const OptionToggle = ({ title,
-  icon = <ToggleIcon />, description, value, onChange, isPremium = true, openProModal }) => {
+  icon = <ToggleIcon />, description, value, onChange }) => {
   
 
   const handleToggle = (e) => {
-    if (!isPremium) {
-      openProModal();
-      return;
-    }
     onChange(e.target.checked);
   };
 

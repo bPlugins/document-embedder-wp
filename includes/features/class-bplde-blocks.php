@@ -24,26 +24,13 @@ if (!class_exists('BPLDE_Block')) {
                 wp_register_style('bplde-dflip-style', BPLDE_PLUGIN_DIR . 'assets/dflip/css/dflip.min.css', array(), BPLDE_VER);
             }
 
-            wp_register_script('ppv-blocks', BPLDE_PLUGIN_DIR . 'build/editor.js', array('wp-blocks', 'wp-i18n', 'wp-element', 'wp-editor', 'jquery'), BPLDE_VER, true);
-
-            global $wp_roles;
-            $roles = array();
-            if (!empty($wp_roles->roles)) {
-                foreach ($wp_roles->roles as $key => $role) {
-                    $roles[] = array(
-                        'value' => $key,
-                        'label' => translate_user_role($role['name'])
-                    );
-                }
-            }
+            wp_register_script('ppv-blocks', BPLDE_PLUGIN_DIR . 'build/editor.js', array('react', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-core-data', 'wp-data', 'wp-element', 'wp-i18n'), BPLDE_VER, true);
 
             wp_localize_script('ppv-blocks', 'ppvBlocks', [
                 'siteUrl' => site_url(),
                 'ajaxUrl' => admin_url('admin-ajax.php'),
                 'ppv_nonce' => wp_create_nonce('ppv_secret_nonce'),
-                'roles' => $roles,
                 'pluginUrl' => BPLDE_PLUGIN_DIR,
-                'isPremium' => false,
             ]);
 
             if ( ! \WP_Block_Type_Registry::get_instance()->is_registered( 'meta-box/document-embedder' ) ) {
@@ -51,6 +38,17 @@ if (!class_exists('BPLDE_Block')) {
             }
             register_block_type(BPLDE_PLUGIN_PATH . 'build/blocks/document-embed');
 
+            // The viewer builds an iframe src from this address, so it is passed with the script
+            // and not in the block's markup, where any post author could replace it.
+            wp_add_inline_script(
+                'bplde-document-embed-view-script',
+                'window.bpldeEmbed = ' . wp_json_encode(['pluginUrl' => BPLDE_PLUGIN_DIR]) . ';',
+                'before'
+            );
+
+            // The plugin's first document block. The name is saved inside existing posts, so it is kept
+            // for them: without it the editor calls those blocks unsupported. It is hidden from the
+            // inserter. New blocks use the bplde/ namespace.
             register_block_type('kahf-kit/kahf-banner-k27f', array(
                 'editor_script' => 'ppv-blocks',
                 'render_callback' => function ($attr, $content) {
@@ -64,25 +62,12 @@ if (!class_exists('BPLDE_Block')) {
         }
 
         public function bplde_block_assets() {
-            global $wp_roles;
-            $roles = array();
-            if (!empty($wp_roles->roles)) {
-                foreach ($wp_roles->roles as $key => $role) {
-                    $roles[] = array(
-                        'value' => $key,
-                        'label' => translate_user_role($role['name'])
-                    );
-                }
-            }
-
             $ppv_blocks_data = [
                 'siteUrl'     => site_url(),
                 'ajaxUrl'     => admin_url('admin-ajax.php'),
                 'ppv_nonce'   => wp_create_nonce('ppv_secret_nonce'),
-                'roles'       => $roles,
                 'pluginUrl'   => BPLDE_PLUGIN_DIR,
                 'settingsUrl' => admin_url('edit.php?post_type=ppt_viewer&page=settings'),
-                'isPremium'   => false,
                 // Where the block's Pro cards and badges link: the Help & Demos pricing page.
                 'pricingUrl'  => \BPLDE\Helper\Functions::pricing_url(),
                 // The block sidebar's Insights panel: numbers only for those who may open Insights.
@@ -91,6 +76,7 @@ if (!class_exists('BPLDE_Block')) {
                     'enabled'    => \BPLDE\Model\Insights::tracking_enabled(),
                     'url'        => admin_url('edit.php?post_type=ppt_viewer&page=bplde-insights'),
                     'pricingUrl' => \BPLDE\Helper\Functions::pricing_url(),
+                    'settingsUrl' => \BPLDE\Model\Insights::settings_url(),
                 ] : null,
             ];
 

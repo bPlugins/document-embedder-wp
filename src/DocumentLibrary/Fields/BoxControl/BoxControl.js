@@ -14,8 +14,6 @@ const BoxControl = ({
     left: "5px",
   },
   name = "BOX",
-  isPremium = true,
-  openProModal,
   onChange,
 }) => {
   const [padding, setPadding] = useState({
@@ -36,11 +34,6 @@ const BoxControl = ({
   }, [padding]);
 
   const handlePaddingChange = (side, val) => {
-    if (!isPremium) {
-      openProModal?.();
-      return;
-    }
-
     const numeric = Number(val);
     if (isNaN(numeric)) return;
 
@@ -55,12 +48,10 @@ const BoxControl = ({
       <SectionTitle
         title={title}
         icon={<BoxControlIcon />}
-        isPremium={isPremium}
       />
 
       <div
         className="bpl-boxControl__cross-layout"
-        style={{ opacity: isPremium ? 1 : 0.4 }}
       >
         <div className="bpl-boxControl__cross-grid">
           <div></div>

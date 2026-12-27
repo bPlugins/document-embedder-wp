@@ -8,15 +8,13 @@ import General from './TabContent/General';
  * strip rendered by the editor shell, so the active group arrives as a prop and
  * this component is only responsible for the panel body.
  */
-const SettingsPanel = ({ formData, isPremium, onFormDataUpdate, openProModal, activeSettings, template }) => {
+const SettingsPanel = ({ formData, onFormDataUpdate, activeSettings, template }) => {
   return (
     <div className="settings-panel">
       <div className="content-area">
         <General
           formData={formData}
           onFormDataUpdate={onFormDataUpdate}
-          isPremium={isPremium}
-          openProModal={openProModal}
           activeSettings={activeSettings}
           template={template}
         />

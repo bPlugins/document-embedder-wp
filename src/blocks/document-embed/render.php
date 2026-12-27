@@ -13,7 +13,10 @@ if (!defined('ABSPATH')) {
         $attributes['documentSource']['doc'] = \BPLDE\Helper\Functions::safe_doc_url($attributes['documentSource']['doc']);
     }
 
-    // Extract dimensions for placeholder styling
+    // Extract dimensions for placeholder styling. Checked first: they are printed in the style attribute below.
+    if (isset($attributes['displayDimensions']) && class_exists('\BPLDE\Helper\Functions')) {
+        $attributes['displayDimensions'] = \BPLDE\Helper\Functions::sanitize_dimensions($attributes['displayDimensions']);
+    }
     $displayDimensions = isset($attributes['displayDimensions']) ? $attributes['displayDimensions'] : [];
     $width = isset($displayDimensions['width']) ? $displayDimensions['width'] : [];
     $height = isset($displayDimensions['height']) ? $displayDimensions['height'] : [];
@@ -90,31 +93,28 @@ if (!defined('ABSPATH')) {
         wp_enqueue_script('bplde-dflip-script');
         wp_enqueue_style('bplde-dflip-style');
     }
-    ?>
-    <style>
-        #<?php echo esc_html($id); ?> {
-            <?php if (!$de_align) : ?>width: <?php echo esc_html($w_d); ?>;<?php endif; ?>
-            height: <?php echo esc_html($h_d); ?>;
-        }
-        @media (max-width: 991px) {
-            #<?php echo esc_html($id); ?> {
-                <?php if (!$de_align) : ?>width: <?php echo esc_html($w_t); ?>;<?php endif; ?>
-                height: <?php echo esc_html($h_t); ?>;
-            }
-        }
-        @media (max-width: 767px) {
-            #<?php echo esc_html($id); ?> {
-                <?php if (!$de_align) : ?>width: <?php echo esc_html($w_m); ?>;<?php endif; ?>
-                height: <?php echo esc_html($h_m); ?>;
-            }
-        }
-    </style>
 
-    <div class="bplde-document-embed-frontend<?php echo $de_align ? ' align' . esc_attr($de_align) : ''; ?>"
+    // The sizes go on the element as CSS variables; style.scss applies them per screen width.
+    $de_sizes = ['h' => $h_d, 'h-tablet' => $h_t, 'h-mobile' => $h_m];
+    if (!$de_align) {
+        $de_sizes += ['w' => $w_d, 'w-tablet' => $w_t, 'w-mobile' => $w_m];
+    }
+    $de_style = '';
+    foreach ($de_sizes as $de_name => $de_size) {
+        // On a variable, "initial" and "unset" would clear the variable itself. For a size they mean auto.
+        if (in_array(strtolower($de_size), ['initial', 'unset'], true)) {
+            $de_size = 'auto';
+        }
+        if ($de_size !== '') {
+            $de_style .= '--bplde-' . $de_name . ':' . $de_size . ';';
+        }
+    }
+    ?>
+    <div class="bplde-document-embed-frontend bplde-sized<?php echo $de_align ? ' align' . esc_attr($de_align) : ' bplde-sized-width'; ?>"
+         style="<?php echo esc_attr($de_style); ?>"
          id="<?php echo esc_attr($id); ?>"
          data-attributes="<?php echo esc_attr(wp_json_encode($attributes)); ?>"
          data-user="<?php echo esc_attr(wp_json_encode($user_data)); ?>"
-         data-plugin-url="<?php echo esc_url(BPLDE_PLUGIN_DIR); ?>"
          data-post-id="<?php echo esc_attr($post_id); ?>"<?php foreach ($de_insights as $de_attr => $de_value) { printf(' %s="%s"', esc_attr($de_attr), esc_attr($de_value)); } ?>>
         <div class="bplde-loading-placeholder" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px;">
             <p><?php esc_html_e('Loading Viewer...', 'document-emberdder'); ?></p>

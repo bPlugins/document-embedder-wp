@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { __ } from "@wordpress/i18n";
-import { ExternalLink } from "lucide-react";
 import { docSubtitle, duration, num, percent } from "../api";
 
 const DOC_COLUMNS = () => [
@@ -91,39 +90,3 @@ export const DocumentsTable = ({ rows, docUrl, leadsUrl, caption }) => {
     </div>
   );
 };
-
-export const OriginsTable = ({ rows }) => (
-  <div className="bplde-ins-scroll">
-    <table className="bplde-ins-table">
-      <caption className="screen-reader-text">{__("Top host pages", "document-emberdder")}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{__("Page", "document-emberdder")}</th>
-          <th scope="col" className="is-num">
-            {__("Views", "document-emberdder")}
-          </th>
-          <th scope="col" className="is-num">
-            {__("Documents", "document-emberdder")}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr key={row.id}>
-            <td>
-              <span className="bplde-ins-doclink">{row.title}</span>
-              {row.url && (
-                <a className="bplde-ins-docmeta bplde-ins-external" href={row.url} target="_blank" rel="noopener noreferrer">
-                  {__("View page", "document-emberdder")}
-                  <ExternalLink size={12} aria-hidden="true" />
-                </a>
-              )}
-            </td>
-            <td className="is-num">{num(row.views)}</td>
-            <td className="is-num">{num(row.docs)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-);

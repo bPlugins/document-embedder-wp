@@ -75,6 +75,7 @@ if (!class_exists('BPLDEDocumentEmbedder')) {
             dbDelta($sql);
 
             \BPLDE\Model\InsightsSchema::install();
+            \BPLDE\Model\Insights::keep_history_on_activation();
         }
 
         public static function deactivate() {

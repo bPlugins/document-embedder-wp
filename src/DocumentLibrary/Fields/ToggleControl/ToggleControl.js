@@ -4,17 +4,11 @@ import SectionTitle from "../../Components/Shared/Shared/SectionTitle";
 
 const ToggleControl = ({
   title = "Show Header",
-  isPremium = true,
   description,
   value,
   onChange,
-  openProModal,
 }) => {
   const handleToggle = (e) => {
-    if (!isPremium) {
-      openProModal();
-      return;
-    }
     onChange(e.target.checked);
   };
 
@@ -27,7 +21,6 @@ const ToggleControl = ({
         <SectionTitle
           title={title}
           icon={<ToggleIcon />}
-          isPremium={isPremium}
           isFull={false}
         />
         <div className="field-wrapper">
@@ -40,7 +33,6 @@ const ToggleControl = ({
           <label
             className="toggle-field"
             style={{
-              opacity: isPremium ? 1 : 0.4,
               marginTop: !description ? "0px" : "-7px",
             }}
           >

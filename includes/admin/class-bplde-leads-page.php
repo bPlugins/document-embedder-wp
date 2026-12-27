@@ -133,7 +133,7 @@ if ( ! class_exists( 'LeadsPage' ) ) {
                 $output = fopen( 'php://output', 'w' );
                 fputcsv( $output, ['ID', 'Name', 'Email', 'Document ID', 'Document Title', 'Downloaded At', 'IP Address'] );
 
-                foreach ( $leads as $lead ) {
+                foreach ( \BPLDE\Helper\Functions::readable_lead_ips( $leads ) as $lead ) {
                     fputcsv( $output, array_map( ['\BPLDE\Helper\Functions', 'escape_csv_field'], $lead ) );
                 }
 
@@ -205,6 +205,7 @@ if ( ! class_exists( 'LeadsPage' ) ) {
 
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- query built with prepare() clauses
             $leads = $wpdb->get_results( $wpdb->prepare( $sql, ...$query_params ), ARRAY_A );
+            $leads = \BPLDE\Helper\Functions::readable_lead_ips( $leads );
             $total_pages = ceil( $total_items / $per_page );
             
             // Export URL with safe CSRF nonce

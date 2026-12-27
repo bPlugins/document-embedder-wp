@@ -3,9 +3,8 @@ import "./BplProModal.scss";
 import bPlugins from "../../../../../assets/bPlugins.png";
 import { PluginIcon } from "../../../Utils/icons";
 
-// `message` and `highlight` let a caller explain which feature is locked; without
-// them the modal keeps its original wording about the upload limit.
-const BplProModal = ({ isProModalOpen, onClose, message = null, highlight = null }) => {
+// `message` and `highlight` say which Pro feature the user clicked.
+const BplProModal = ({ isProModalOpen, onClose, message, highlight }) => {
   if (!isProModalOpen) return null;
 
   return (
@@ -30,35 +29,29 @@ const BplProModal = ({ isProModalOpen, onClose, message = null, highlight = null
         <div className="bpl-content-area">
           <h2>Premium Feature</h2>
           <p>
-            {message || (
-              <>
-                Upload more than{" "}
-                <span style={{ fontWeight: "bolder" }}>5 files</span> is available
-                in pro version.
-              </>
-            )}
+            {message}
           </p>
 
           <div className="bpl-highlight-box">
             <div className="bpl-highlight-icon">✅</div>
             <div className="bpl-highlight-text">
-              <strong>{highlight?.title || "Upload Unlimited"}</strong>
-              <span>{highlight?.text || "Upload unlimited files for your library"}</span>
+              <strong>{highlight?.title}</strong>
+              <span>{highlight?.text}</span>
             </div>
           </div>
 
           <div className="bpl-benefits">
             <div className="bpl-benefit">
               <span className="bpl-check">✓</span>
-              <span>Upload from Dropbox and Google Drive</span>
+              <span>Browse your Google Drive, Dropbox and Box accounts</span>
             </div>
             <div className="bpl-benefit">
               <span className="bpl-check">✓</span>
-              <span>Set Height & Width of each document.</span>
+              <span>Insights history, daily chart and CSV export</span>
             </div>
             <div className="bpl-benefit">
               <span className="bpl-check">✓</span>
-              <span>Upload unlimited files for Document Library.</span>
+              <span>Email gate for document downloads</span>
             </div>
             <div className="bpl-benefit">
               <span className="bpl-check">✓</span>

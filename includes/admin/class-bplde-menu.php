@@ -95,18 +95,10 @@ if (!class_exists('BPLDE_Menu')) {
          */
         public function render_dashboard_page() {
             ?>
-            <style>
-                #wpcontent {
-                    padding-left: 0 !important;
-                }
-            </style>
             <div id='bpldeDashboard' data-info='<?php echo esc_attr(wp_json_encode([
                 'version' => BPLDE_VER,
-                'isPremium' => false,
-                'hasPro' => BPLDE_HAS_PRO,
                 // Lets the dashboard load bundled artwork instead of remote images.
                 'pluginUrl' => BPLDE_PLUGIN_DIR,
-                'licenseActiveNonce' => wp_create_nonce('bPlLicenseActivation'),
                 'exportLeadsNonce' => wp_create_nonce('de_export_leads_csv')
             ])); ?>'></div>
             <?php
