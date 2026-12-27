@@ -94,6 +94,7 @@ export const dashboardInfo = (info) => {
       {
         version: "2.5.4 - 27 December 2026",
         list: [
+          "**New:** Drag and drop to rearrange the documents in a Document Library. Use the handle beside each document, or the up and down arrow keys. Visitors see the documents in the same order.",
           "**Security:** Fixed a stored XSS vulnerability in the Document Embed block, where a user with Contributor access could add markup that ran scripts for visitors. All users are encouraged to update.",
           "**Security:** Sizes and colors in the Document Embed and Document Library blocks are now checked before they are added to the page, so they can no longer change the style of the rest of the page.",
           "**Security:** Library settings and live preview fields are now cleaned at the moment they are received. A library save with unreadable data no longer causes an error.",

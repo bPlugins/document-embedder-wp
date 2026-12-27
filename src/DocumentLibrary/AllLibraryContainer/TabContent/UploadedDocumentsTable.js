@@ -1,8 +1,9 @@
 import { useState } from "react";
 import "./UploadedDocumentsTable.scss";
 import SectionTitle from "../../Components/Shared/Shared/SectionTitle";
-import { Library } from "lucide-react";
+import { GripVertical, Library } from "lucide-react";
 import { Delete, Edit } from "../../Utils/icons";
+import useRowReorder, { getMovedOrder } from "../../Utils/useRowReorder";
 
 const UploadedDocumentsTable = ({ formData, onFormDataUpdate }) => {
   const [selectedDocs, setSelectedDocs] = useState([]);
@@ -13,7 +14,21 @@ const UploadedDocumentsTable = ({ formData, onFormDataUpdate }) => {
   const [deleteTarget, setDeleteTarget] = useState(null); // "single" or "bulk"
   const [deleteIndex, setDeleteIndex] = useState(null);
 
+  const [moveNotice, setMoveNotice] = useState("");
+
   const docs = formData.settings.documentLibrary?.docItems || [];
+
+  // Saved order is display order, so moving a document is only a new array.
+  // Checked and open rows are tracked by position and move with their document.
+  const handleMove = (from, to) => {
+    const order = getMovedOrder(docs.length, from, to);
+    onFormDataUpdate("settings.documentLibrary.docItems", order.map((i) => docs[i]));
+    setSelectedDocs(selectedDocs.map((i) => order.indexOf(i)));
+    if (editingIndex !== null) setEditingIndex(order.indexOf(editingIndex));
+    setMoveNotice(`${docs[from].title} moved to position ${to + 1} of ${docs.length}`);
+  };
+
+  const { bodyRef, isDragging, getHandleProps, getRowClass } = useRowReorder(docs.length, handleMove);
 
   // Toggle individual checkbox
   const handleCheckboxChange = (index) => {
@@ -88,9 +103,12 @@ const UploadedDocumentsTable = ({ formData, onFormDataUpdate }) => {
       <div className="documents-table">
         {docs.length > 0 ? (
           <>
-            <table>
+            <table className={isDragging ? "is-reordering" : ""}>
               <thead>
                 <tr>
+                  <th className="bpldl-drag-cell">
+                    <span className="screen-reader-text">Reorder</span>
+                  </th>
                   <th style={{ width: "40px" }}>
                     <input
                       type="checkbox"
@@ -102,9 +120,21 @@ const UploadedDocumentsTable = ({ formData, onFormDataUpdate }) => {
                   <th style={{ width: "140px", textAlign: "right" }}>Action</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody ref={bodyRef}>
                 {docs.map((doc, index) => (
-                  <tr key={index}>
+                  <tr key={index} className={getRowClass(index)}>
+                    <td className="bpldl-drag-cell">
+                      <button
+                        type="button"
+                        className="bpldl-drag-handle"
+                        title="Drag to reorder"
+                        aria-label={`Reorder ${doc.title}. Use the up and down arrow keys to move it.`}
+                        disabled={docs.length < 2}
+                        {...getHandleProps(index)}
+                      >
+                        <GripVertical aria-hidden="true" />
+                      </button>
+                    </td>
                     <td>
                       <input
                         type="checkbox"
@@ -196,6 +226,7 @@ const UploadedDocumentsTable = ({ formData, onFormDataUpdate }) => {
                 ))}
               </tbody>
             </table>
+            <span className="screen-reader-text" aria-live="polite">{moveNotice}</span>
 
             {selectedDocs.length > 0 && (
               <div className="bulk-actions">

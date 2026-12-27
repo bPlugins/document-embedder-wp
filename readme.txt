@@ -43,6 +43,7 @@ Upload a file, pick one from the Media Library, or paste a link. Then add it wit
 = Document library =
 
 * **Grid and List layouts**: switch at any time.
+* **Drag and drop order**: arrange the documents the way you want visitors to see them.
 * **Search, filter and sort**: by name, file type, date or size.
 * **Preview and download buttons**: with your own text and colours.
 * **Load more**: show a set number of files first.
@@ -451,6 +452,7 @@ Please report security bugs found in the source code of the Document Embedder pl
 == Changelog ==
 
 = 2.5.4 - 27 December 2026 =
+* **New:** Drag and drop to rearrange the documents in a Document Library. Use the handle beside each document, or the up and down arrow keys. Visitors see the documents in the same order.
 * **Security:** Fixed a stored XSS vulnerability in the Document Embed block, where a user with Contributor access could add markup that ran scripts for visitors. All users are encouraged to update.
 * **Security:** Sizes and colors in the Document Embed and Document Library blocks are now checked before they are added to the page, so they can no longer change the style of the rest of the page.
 * **Security:** Library settings and live preview fields are now cleaned at the moment they are received. A library save with unreadable data no longer causes an error.
