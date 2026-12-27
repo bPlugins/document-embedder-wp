@@ -263,11 +263,11 @@ This plugin includes the libraries below. All of them are stored inside the plug
 * **Purpose:** Builds the settings page and the document options, in `vendor/codestar-framework/`. This is the premium edition, and its readable source is included. Codestar states that both editions are GPL and can be included in plugins on WordPress.org.
 * **Included with it:** [flatpickr 4.6.9](https://github.com/flatpickr/flatpickr) (MIT), [Chosen](https://github.com/harvesthq/chosen) with its [AJAX add-on](https://github.com/meltingice/ajax-chosen) (MIT), [jQuery Interdependencies](https://github.com/miohtama/jquery-interdependencies) (MIT) and [jQuery serializeObject 2.5.0](https://github.com/macek/jquery-serialize-object) (BSD).
 
-= Freemius SDK 2.13.4 =
+= Freemius SDK 2.13.5 =
 
-* **Source:** [https://github.com/Freemius/wordpress-sdk/tree/2.13.4](https://github.com/Freemius/wordpress-sdk/tree/2.13.4)
+* **Source:** [https://github.com/Freemius/wordpress-sdk/tree/2.13.5](https://github.com/Freemius/wordpress-sdk/tree/2.13.5)
 * **License:** GPLv3
-* **Purpose:** Handles the optional usage data and licences described under External Services. Its CSS is compiled from the [SCSS in the SDK repository](https://github.com/Freemius/wordpress-sdk/tree/2.13.4/assets/scss). `freemius-pricing.js` is built from [Freemius pricing-page](https://github.com/Freemius/pricing-page); this plugin never loads it.
+* **Purpose:** Handles the optional usage data and licences described under External Services. Its CSS is compiled from the [SCSS in the SDK repository](https://github.com/Freemius/wordpress-sdk/tree/2.13.5/assets/scss). `freemius-pricing.js` is built from [Freemius pricing-page](https://github.com/Freemius/pricing-page); this plugin never loads it.
 
 = React Router 7.7.1 =
 
@@ -454,6 +454,7 @@ Please report security bugs found in the source code of the Document Embedder pl
 * **Security:** Fixed a stored XSS vulnerability in the Document Embed block, where a user with Contributor access could add markup that ran scripts for visitors. All users are encouraged to update.
 * **Security:** Sizes and colors in the Document Embed and Document Library blocks are now checked before they are added to the page, so they can no longer change the style of the rest of the page.
 * **Security:** Library settings and live preview fields are now cleaned at the moment they are received. A library save with unreadable data no longer causes an error.
+* **Security:** Updated the Freemius SDK to 2.13.5, which fixes three security issues, including a stored XSS vulnerability in admin notices on sites that opted in to Freemius.
 * **Security:** Downloads no longer save the visitor's IP address. A one-way hash is saved instead, and only for documents with a download limit. Existing limits keep counting.
 * **Improve:** Removed unused Pro code from the free viewer. Your documents, sizes and download settings stay the same, and download restrictions saved in blocks keep working. Pro viewer options saved in a block with Document Embedder Pro, such as a lightbox or toolbar colors, stay saved but need Pro to show.
 * **Improve:** Removed Pro labels from features that are already free: the leads list and its CSV export, the Google viewer fallback, and links from Google Drive, Dropbox and Box. Document libraries have no limit on the number of documents.
@@ -575,7 +576,7 @@ Please report security bugs found in the source code of the Document Embedder pl
 == Upgrade Notice ==
 
 = 2.5.4 =
-Security update. Fixes a stored XSS vulnerability in the Document Embed block that a user with Contributor access could use. Downloads no longer save IP addresses. Please update.
+Security update. Fixes a stored XSS vulnerability in the Document Embed block that a user with Contributor access could use. Also updates the Freemius SDK with security fixes. Please update.
 
 = 2.5.1 =
 Security update. Fixes a reflected XSS vulnerability in the Flipbook and Slider viewers. Please update.
