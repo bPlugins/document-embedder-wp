@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Document Embedder – Embed PDFs, Word, Excel, and Other Files 2.5.2\n"
+"Project-Id-Version: Document Embedder – Embed PDFs, Word, Excel, and Other Files 2.5.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/document-emberdder\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T04:47:17+00:00\n"
+"POT-Creation-Date: 2026-12-27T09:38:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: document-emberdder\n"
@@ -39,256 +39,255 @@ msgstr ""
 msgid "https://bplugins.com/"
 msgstr ""
 
-#: includes/admin/class-bplde-document-library.php:47
-#: includes/admin/class-bplde-document-library.php:48
+#: includes/admin/class-bplde-document-library.php:49
+#: includes/admin/class-bplde-document-library.php:50
 #: includes/admin/class-bplde-list-screen.php:394
-#: src/admin/insights/api.js:47
+#: src/admin/insights/api.js:20
 msgid "Document Library"
 msgstr ""
 
-#: includes/admin/class-bplde-document-library.php:49
+#: includes/admin/class-bplde-document-library.php:51
 #: includes/admin/class-bplde-list-screen.php:145
 #: includes/features/elementor/class-bplde-elementor-widget.php:136
 msgid "Add New Library"
 msgstr ""
 
-#: includes/admin/class-bplde-document-library.php:50
+#: includes/admin/class-bplde-document-library.php:52
 #: includes/features/elementor/class-bplde-elementor-widget.php:136
 msgid "Edit Library"
 msgstr ""
 
-#: includes/admin/class-bplde-document-library.php:137
-#: includes/core/class-bplde-ppt-viewer.php:132
+#: includes/admin/class-bplde-document-library.php:115
+#: includes/core/class-bplde-ppt-viewer.php:129
 #: includes/features/elementor/class-bplde-elementor-widget.php:99
 #: includes/features/elementor/class-bplde-elementor-widget.php:139
 msgid "Shortcode"
 msgstr ""
 
-#: includes/admin/class-bplde-document-library.php:138
+#: includes/admin/class-bplde-document-library.php:116
 #: includes/features/elementor/class-bplde-elementor-widget.php:124
 msgid "Layout"
 msgstr ""
 
-#: includes/admin/class-bplde-document-library.php:139
-#: includes/core/class-bplde-ppt-viewer.php:137
+#: includes/admin/class-bplde-document-library.php:117
+#: includes/core/class-bplde-ppt-viewer.php:134
 msgid "Date"
 msgstr ""
 
-#: includes/admin/class-bplde-document-library.php:152
+#: includes/admin/class-bplde-document-library.php:130
 #: includes/features/elementor/class-bplde-elementor-widget.php:129
 msgid "Grid"
 msgstr ""
 
-#: includes/admin/class-bplde-document-library.php:153
+#: includes/admin/class-bplde-document-library.php:131
 #: includes/features/elementor/class-bplde-elementor-widget.php:130
 msgid "List"
 msgstr ""
 
-#: includes/admin/class-bplde-edit-layout.php:160
+#: includes/admin/class-bplde-edit-layout.php:114
+msgid "Copied!"
+msgstr ""
+
+#: includes/admin/class-bplde-edit-layout.php:173
 #: includes/admin/class-bplde-list-screen.php:502
 msgid "Published"
 msgstr ""
 
-#: includes/admin/class-bplde-edit-layout.php:161
-#: includes/admin/class-bplde-edit-layout.php:162
+#: includes/admin/class-bplde-edit-layout.php:174
+#: includes/admin/class-bplde-edit-layout.php:175
 #: includes/admin/class-bplde-list-screen.php:504
 msgid "Draft"
 msgstr ""
 
-#: includes/admin/class-bplde-edit-layout.php:163
+#: includes/admin/class-bplde-edit-layout.php:176
 #: includes/admin/class-bplde-list-screen.php:505
 msgid "Pending"
 msgstr ""
 
-#: includes/admin/class-bplde-edit-layout.php:164
+#: includes/admin/class-bplde-edit-layout.php:177
 #: includes/admin/class-bplde-list-screen.php:506
 msgid "Private"
 msgstr ""
 
-#: includes/admin/class-bplde-edit-layout.php:170
+#: includes/admin/class-bplde-edit-layout.php:183
 #: includes/admin/class-bplde-list-screen.php:114
-#: includes/core/class-bplde-ppt-viewer.php:55
-#: includes/core/class-bplde-ppt-viewer.php:56
+#: includes/core/class-bplde-ppt-viewer.php:52
+#: includes/core/class-bplde-ppt-viewer.php:53
 #: includes/features/elementor/class-bplde-elementor-widget.php:112
 msgid "Add New Document"
 msgstr ""
 
-#: includes/admin/class-bplde-edit-layout.php:171
+#: includes/admin/class-bplde-edit-layout.php:184
 #: includes/features/elementor/class-bplde-elementor-widget.php:112
 msgid "Edit Document"
 msgstr ""
 
-#: includes/admin/class-bplde-edit-layout.php:175
-#: includes/admin/class-bplde-leads-page.php:284
+#: includes/admin/class-bplde-edit-layout.php:188
+#: includes/admin/class-bplde-leads-page.php:285
 #: includes/admin/class-bplde-list-screen.php:344
-#: includes/core/class-bplde-ppt-viewer.php:47
+#: includes/core/class-bplde-ppt-viewer.php:44
 #: includes/features/abilities/class-bplde-abilities.php:88
 #: includes/features/class-bplde-elementor.php:81
-#: includes/features/class-bplde-insights.php:511
+#: includes/features/class-bplde-insights.php:614
 #: includes/features/elementor/class-bplde-elementor-widget.php:36
-#: src/admin/insights/App.js:148
+#: src/admin/insights/App.js:93
 msgid "Document Embedder"
 msgstr ""
 
-#: includes/admin/class-bplde-edit-layout.php:181
+#: includes/admin/class-bplde-edit-layout.php:194
 msgid "Copy and paste this shortcode into your posts, pages and widgets"
 msgstr ""
 
-#: includes/admin/class-bplde-edit-layout.php:184
+#: includes/admin/class-bplde-edit-layout.php:197
 msgid "Click to copy"
 msgstr ""
 
-#: includes/admin/class-bplde-edit-layout.php:185
+#: includes/admin/class-bplde-edit-layout.php:198
 msgid "Copy shortcode"
 msgstr ""
 
-#: includes/admin/class-bplde-edit-layout.php:195
+#: includes/admin/class-bplde-edit-layout.php:208
 msgid "Add New Doc"
 msgstr ""
 
-#: includes/admin/class-bplde-edit-layout.php:230
-msgid "Copied!"
-msgstr ""
-
-#: includes/admin/class-bplde-edit-layout.php:261
-#: includes/core/class-bplde-ppt-viewer.php:133
+#: includes/admin/class-bplde-edit-layout.php:239
+#: includes/core/class-bplde-ppt-viewer.php:130
 msgid "Tags"
 msgstr ""
 
-#: includes/admin/class-bplde-edit-layout.php:271
+#: includes/admin/class-bplde-edit-layout.php:249
 msgid "Download stats"
 msgstr ""
 
 #: includes/admin/class-bplde-insights-page.php:107
 #: includes/admin/class-bplde-leads-page.php:148
-#: includes/features/class-bplde-insights.php:522
+#: includes/features/class-bplde-insights.php:625
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
 #: includes/admin/class-bplde-leads-page.php:54
-#: includes/admin/class-bplde-leads-page.php:285
+#: includes/admin/class-bplde-leads-page.php:286
 #: includes/admin/class-bplde-menu.php:61
 #: includes/admin/class-bplde-menu.php:62
-#: src/admin/insights/App.js:201
+#: src/admin/insights/App.js:140
 msgid "Download Leads"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:289
+#: includes/admin/class-bplde-leads-page.php:290
 msgid "Delete the selected leads? This cannot be undone."
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:290
+#: includes/admin/class-bplde-leads-page.php:291
 msgid "Delete selected"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:298
-#: src/admin/insights/App.js:181
+#: includes/admin/class-bplde-leads-page.php:299
 msgid "Export CSV"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:308
+#: includes/admin/class-bplde-leads-page.php:309
 msgid "Leads in this view"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:309
+#: includes/admin/class-bplde-leads-page.php:310
 msgid "Total leads"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:315
+#: includes/admin/class-bplde-leads-page.php:316
 msgid "Unique emails"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:319
+#: includes/admin/class-bplde-leads-page.php:320
 msgid "Documents with leads"
 msgstr ""
 
 #. translators: 1: leads in the filtered view, 2: leads in the whole library.
-#: includes/admin/class-bplde-leads-page.php:328
+#: includes/admin/class-bplde-leads-page.php:329
 #, php-format
 msgid "Filtered view — showing %1$s of %2$s leads in the library."
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:333
+#: includes/admin/class-bplde-leads-page.php:334
 msgid "Show all leads"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:343
-#: src/admin/insights/App.js:197
+#: includes/admin/class-bplde-leads-page.php:344
+#: src/admin/insights/App.js:136
 #: src/admin/insights/components/DocumentPicker.js:16
 msgid "All documents"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:352
+#: includes/admin/class-bplde-leads-page.php:353
 msgid "Show leads for"
 msgstr ""
 
 #. translators: %s: number of leads across every document.
-#: includes/admin/class-bplde-leads-page.php:357
+#: includes/admin/class-bplde-leads-page.php:358
 #, php-format
 msgid "All documents (%s)"
 msgstr ""
 
 #. translators: %d: document id, used when the document itself is gone.
-#: includes/admin/class-bplde-leads-page.php:366
+#: includes/admin/class-bplde-leads-page.php:367
 #, php-format
 msgid "Document #%d"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:376
+#: includes/admin/class-bplde-leads-page.php:377
 msgid "Filter by date"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:378
 #: includes/admin/class-bplde-leads-page.php:379
+#: includes/admin/class-bplde-leads-page.php:380
 msgid "Search email or name"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:380
+#: includes/admin/class-bplde-leads-page.php:381
 msgid "Filter"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:389
+#: includes/admin/class-bplde-leads-page.php:390
 msgid "Clear"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:398
+#: includes/admin/class-bplde-leads-page.php:399
 msgid "Select all leads"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:415
+#: includes/admin/class-bplde-leads-page.php:416
 msgid "No leads match those filters."
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:417
+#: includes/admin/class-bplde-leads-page.php:418
 msgid "No leads for this document yet."
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:419
+#: includes/admin/class-bplde-leads-page.php:420
 msgid "No leads captured yet. They appear here once someone downloads an email-gated document."
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:428
+#: includes/admin/class-bplde-leads-page.php:429
 msgid "Select this lead"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:447
+#: includes/admin/class-bplde-leads-page.php:448
 msgid "Untitled"
 msgstr ""
 
-#: includes/admin/class-bplde-leads-page.php:448
+#: includes/admin/class-bplde-leads-page.php:449
 msgid "deleted"
 msgstr ""
 
 #. translators: 1: first row shown, 2: last row shown, 3: total rows.
-#: includes/admin/class-bplde-leads-page.php:472
+#: includes/admin/class-bplde-leads-page.php:473
 #, php-format
 msgid "Showing %1$s–%2$s of %3$s leads"
 msgstr ""
 
 #. translators: %s: number of leads matching the current filters.
 #. translators: %s: number of download leads.
-#: includes/admin/class-bplde-leads-page.php:480
-#: includes/core/class-bplde-ppt-viewer.php:239
+#: includes/admin/class-bplde-leads-page.php:481
+#: includes/core/class-bplde-ppt-viewer.php:236
 #, php-format
 msgid "%s lead"
 msgid_plural "%s leads"
@@ -296,13 +295,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/admin/class-bplde-list-screen.php:60
-#: src/blocks/document-embed/components/Backend/Insights.js:91
+#: src/blocks/document-embed/components/Backend/Insights.js:77
 msgid "Views today"
 msgstr ""
 
 #: includes/admin/class-bplde-list-screen.php:112
 #: includes/admin/class-bplde-list-screen.php:395
-#: includes/core/class-bplde-ppt-viewer.php:54
+#: includes/core/class-bplde-ppt-viewer.php:51
 msgid "All Documents"
 msgstr ""
 
@@ -401,17 +400,16 @@ msgid "One shortcode renders the whole collection."
 msgstr ""
 
 #: includes/admin/class-bplde-list-screen.php:265
-#: src/admin/insights/components/Tables.js:106
 msgid "Documents"
 msgstr ""
 
 #: includes/admin/class-bplde-list-screen.php:266
-#: includes/core/class-bplde-document-embedder.php:212
-#: includes/core/class-bplde-document-embedder.php:240
-#: includes/core/class-bplde-ppt-viewer.php:135
+#: includes/core/class-bplde-document-embedder.php:214
+#: includes/core/class-bplde-document-embedder.php:242
+#: includes/core/class-bplde-ppt-viewer.php:132
 #: src/admin/insights/api.js:9
 #: src/admin/insights/components/Funnel.js:17
-#: src/admin/insights/components/Tables.js:10
+#: src/admin/insights/components/Tables.js:9
 #: src/admin/insights/components/Tiles.js:29
 msgid "Downloads"
 msgstr ""
@@ -456,9 +454,9 @@ msgstr ""
 
 #: includes/admin/class-bplde-menu.php:48
 #: includes/admin/class-bplde-menu.php:49
-#: includes/features/class-bplde-insights.php:572
-#: src/admin/insights/App.js:134
-#: src/blocks/document-embed/components/Backend/Insights.js:129
+#: includes/features/class-bplde-insights.php:675
+#: src/admin/insights/App.js:86
+#: src/blocks/document-embed/components/Backend/Insights.js:113
 msgid "Insights"
 msgstr ""
 
@@ -466,7 +464,7 @@ msgstr ""
 #: src/blocks/document-embed/components/Backend/DocumentSource.js:94
 #: src/blocks/document-embed/components/Backend/DocumentSource.js:104
 #: src/blocks/document-embed/components/Backend/DocumentSource.js:114
-#: src/blocks/document-embed/components/Backend/Insights.js:130
+#: src/blocks/document-embed/components/Backend/Insights.js:114
 msgid "New"
 msgstr ""
 
@@ -553,17 +551,17 @@ msgid "Viewer & Display"
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:151
-#: src/blocks/document-embed/components/Backend/Toolbar.js:55
+#: src/blocks/document-embed/components/Backend/Toolbar.js:53
 msgid "Display File Name"
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:152
-#: src/blocks/document-embed/components/Backend/Toolbar.js:58
+#: src/blocks/document-embed/components/Backend/Toolbar.js:56
 msgid "Enable to display the document name. Not available for Google Drive and Dropbox."
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:158
-#: src/blocks/document-embed/components/Backend/Toolbar.js:72
+#: src/blocks/document-embed/components/Backend/Toolbar.js:70
 msgid "Toolbar Position"
 msgstr ""
 
@@ -655,63 +653,63 @@ msgid "Flipbook hard cover, page-turn sound, auto play, page mode, turn speed an
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:221
-#: includes/admin/class-bplde-metabox-free.php:289
+#: includes/admin/class-bplde-metabox-free.php:287
 msgid "Permissions & Downloads"
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:226
-#: src/blocks/document-embed/components/Backend/Toolbar.js:63
+#: src/blocks/document-embed/components/Backend/Toolbar.js:61
 msgid "Enable Download Button"
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:227
-#: src/blocks/document-embed/components/Backend/Toolbar.js:66
+#: src/blocks/document-embed/components/Backend/Toolbar.js:64
 msgid "Enable to show a download button for the document. Not available for Google Drive and Dropbox."
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:233
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:59
+#: src/blocks/document-embed/components/Backend/DownloadManagement.js:52
 msgid "Download Button Text"
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:235
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:62
+#: src/blocks/document-embed/components/Backend/DownloadManagement.js:55
 msgid "Specify the text for the download button."
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:241
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:67
+#: src/blocks/document-embed/components/Backend/DownloadManagement.js:60
 msgid "Download Behavior"
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:252
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:78
+#: src/blocks/document-embed/components/Backend/DownloadManagement.js:71
 msgid "Custom Filename"
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:253
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:81
+#: src/blocks/document-embed/components/Backend/DownloadManagement.js:74
 msgid "Optional custom filename for the download. Note: This will not work if Download Behavior is set to \"Open in New Tab\"."
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:259
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:86
+#: src/blocks/document-embed/components/Backend/DownloadManagement.js:79
 msgid "Show Download Count"
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:260
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:89
+#: src/blocks/document-embed/components/Backend/DownloadManagement.js:82
 msgid "Display the total number of times this document has been downloaded."
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:267
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:94
+#: src/blocks/document-embed/components/Backend/DownloadManagement.js:87
 msgid "Download Limit"
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:268
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:98
-msgid "Limit the number of downloads allowed per user IP address."
+#: src/blocks/document-embed/components/Backend/DownloadManagement.js:91
+msgid "Limit how many times each visitor can download the file. While a limit is set, a one-way hash of the visitor's IP address is saved with each download."
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:280
@@ -731,62 +729,50 @@ msgid "Allowed Roles (View) — pick exactly who can open the document"
 msgstr ""
 
 #: includes/admin/class-bplde-metabox-free.php:284
-msgid "Dedicated Leads Dashboard & stats tracking"
-msgstr ""
-
-#: includes/admin/class-bplde-metabox-free.php:285
 msgid "Custom Restricted Message shown in place of the viewer"
 msgstr ""
 
-#: includes/admin/class-bplde-metabox-free.php:286
-msgid "One-click lead data export to CSV"
-msgstr ""
-
-#: includes/admin/class-bplde-metabox-free.php:287
+#: includes/admin/class-bplde-metabox-free.php:285
 msgid "Secure Document Delivery"
 msgstr ""
 
-#: includes/admin/class-bplde-metabox-free.php:287
-#: includes/admin/class-bplde-metabox-free.php:306
+#: includes/admin/class-bplde-metabox-free.php:285
+#: includes/admin/class-bplde-metabox-free.php:304
 msgid "PDF only"
 msgstr ""
 
-#: includes/admin/class-bplde-metabox-free.php:302
-#: includes/admin/class-bplde-metabox-free.php:314
+#: includes/admin/class-bplde-metabox-free.php:300
+#: includes/admin/class-bplde-metabox-free.php:311
 msgid "Advanced Settings"
 msgstr ""
 
-#: includes/admin/class-bplde-metabox-free.php:306
+#: includes/admin/class-bplde-metabox-free.php:304
 #: src/blocks/document-embed/components/Backend/Overlays.js:28
 #: src/blocks/document-embed/components/Backend/Overlays.js:36
 msgid "Interactive Overlays"
 msgstr ""
 
-#: includes/admin/class-bplde-metabox-free.php:306
+#: includes/admin/class-bplde-metabox-free.php:304
 msgid "unlimited notes, highlights, links and calls-to-action"
 msgstr ""
 
-#: includes/admin/class-bplde-metabox-free.php:307
+#: includes/admin/class-bplde-metabox-free.php:305
 msgid "Lazy Load documents to speed up page load time"
 msgstr ""
 
-#: includes/admin/class-bplde-metabox-free.php:308
+#: includes/admin/class-bplde-metabox-free.php:306
 msgid "Per-overlay Page picker to target the exact page"
 msgstr ""
 
-#: includes/admin/class-bplde-metabox-free.php:309
-msgid "Google View Fallback for failed viewer loads"
-msgstr ""
-
-#: includes/admin/class-bplde-metabox-free.php:310
+#: includes/admin/class-bplde-metabox-free.php:307
 msgid "Percentage-based Position and Size that stay aligned at any zoom"
 msgstr ""
 
-#: includes/admin/class-bplde-metabox-free.php:311
+#: includes/admin/class-bplde-metabox-free.php:308
 msgid "Link URL to turn any overlay into a clickable area"
 msgstr ""
 
-#: includes/admin/class-bplde-metabox-free.php:312
+#: includes/admin/class-bplde-metabox-free.php:309
 msgid "Rich Content box with safe HTML for notes and calls-to-action"
 msgstr ""
 
@@ -843,95 +829,41 @@ msgstr ""
 msgid "You are not allowed to preview this document."
 msgstr ""
 
-#: includes/admin/class-bplde-promo-banner.php:405
-msgid "Document Embedder's Biggest Black Friday Sale is Live!"
-msgstr ""
-
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/admin/class-bplde-promo-banner.php:408
-#, php-format
-msgid "Save %s"
-msgstr ""
-
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/admin/class-bplde-promo-banner.php:413
-#, php-format
-msgid "Get %s OFF and unlock powerful document management, protection, and customization features at our biggest sale of the year!"
-msgstr ""
-
-#: includes/admin/class-bplde-promo-banner.php:416
-msgid "Collect Email Before Download"
-msgstr ""
-
-#: includes/admin/class-bplde-promo-banner.php:417
-msgid "Document Protection"
-msgstr ""
-
-#: includes/admin/class-bplde-promo-banner.php:418
-msgid "Advanced Document Customization"
-msgstr ""
-
-#: includes/admin/class-bplde-promo-banner.php:419
-msgid "Document Library Template (Table & Folder View)"
-msgstr ""
-
-#: includes/admin/class-bplde-promo-banner.php:425
-msgid "Grab The Deal Now →"
-msgstr ""
-
-#: includes/admin/class-bplde-promo-banner.php:432
-msgid "Dismiss"
-msgstr ""
-
-#: includes/admin/class-bplde-promo-banner.php:433
-msgid "Dismiss banner"
-msgstr ""
-
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/admin/class-bplde-promo-banner.php:455
-#, php-format
-msgid "Get Pro Now and Save %s in this BFCM!"
-msgstr ""
-
-#: includes/admin/class-bplde-settings-free.php:35
-#: includes/admin/class-bplde-settings-free.php:40
+#: includes/admin/class-bplde-settings-free.php:36
+#: includes/admin/class-bplde-settings-free.php:41
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:41
+#: includes/admin/class-bplde-settings-free.php:42
 msgid "Thanks for being with bPlugins"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:95
+#: includes/admin/class-bplde-settings-free.php:96
 msgid "Insights history"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:97
+#: includes/admin/class-bplde-settings-free.php:98
 msgid "Date ranges and a daily chart"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:98
+#: includes/admin/class-bplde-settings-free.php:99
 msgid "Top documents and host pages"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:99
+#: includes/admin/class-bplde-settings-free.php:100
 msgid "Per-document view and CSV export"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:104
+#: includes/admin/class-bplde-settings-free.php:105
 msgid "Capture leads"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:106
+#: includes/admin/class-bplde-settings-free.php:107
 msgid "Email gate before download"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:107
-msgid "Leads dashboard and stats"
-msgstr ""
-
 #: includes/admin/class-bplde-settings-free.php:108
-msgid "CSV export"
+msgid "Name and email saved for every download"
 msgstr ""
 
 #: includes/admin/class-bplde-settings-free.php:113
@@ -943,7 +875,8 @@ msgid "Limit by login status and user role"
 msgstr ""
 
 #: includes/admin/class-bplde-settings-free.php:116
-msgid "Print, copy and right-click block"
+#: includes/core/class-bplde-document-embedder.php:344
+msgid "Secure delivery for local PDFs"
 msgstr ""
 
 #: includes/admin/class-bplde-settings-free.php:117
@@ -955,15 +888,15 @@ msgid "Cloud integrations"
 msgstr ""
 
 #: includes/admin/class-bplde-settings-free.php:124
-msgid "Google Drive embeds"
+msgid "Browse your Google Drive"
 msgstr ""
 
 #: includes/admin/class-bplde-settings-free.php:125
-msgid "Dropbox embeds"
+msgid "Browse your Dropbox"
 msgstr ""
 
 #: includes/admin/class-bplde-settings-free.php:126
-msgid "Box embeds"
+msgid "Browse your Box account"
 msgstr ""
 
 #: includes/admin/class-bplde-settings-free.php:131
@@ -971,12 +904,12 @@ msgid "Viewer experience"
 msgstr ""
 
 #: includes/admin/class-bplde-settings-free.php:133
-#: includes/core/class-bplde-document-embedder.php:345
-msgid "Toolbar themes, zoom and lightbox"
+#: includes/core/class-bplde-document-embedder.php:347
+msgid "Toolbar themes, starting zoom and lightbox"
 msgstr ""
 
 #: includes/admin/class-bplde-settings-free.php:134
-#: includes/core/class-bplde-document-embedder.php:339
+#: includes/core/class-bplde-document-embedder.php:341
 msgid "Flipbook hard cover, sound and auto play"
 msgstr ""
 
@@ -1001,8 +934,8 @@ msgid "Works in every viewer"
 msgstr ""
 
 #: includes/admin/class-bplde-settings-free.php:183
-#: includes/core/class-bplde-document-embedder.php:351
-#: includes/core/class-bplde-helper-functions.php:152
+#: includes/core/class-bplde-document-embedder.php:353
+#: includes/core/class-bplde-helper-functions.php:222
 #: src/blocks/document-embed/components/Backend/AccessControl.js:29
 #: src/blocks/document-embed/components/Backend/Lightbox.js:29
 #: src/blocks/document-embed/components/Backend/Overlays.js:30
@@ -1018,13 +951,12 @@ msgid "The free version ends here."
 msgstr ""
 
 #: includes/admin/class-bplde-settings-free.php:185
-msgid "Document Embedder Pro adds Insights history, lead capture, access control and cloud integrations — everything below is switched on by a licence key."
+msgid "Document Embedder Pro is a separate plugin. It adds Insights history, lead capture, access control and cloud integrations."
 msgstr ""
 
 #: includes/admin/class-bplde-settings-free.php:190
-#: includes/core/class-bplde-document-embedder.php:362
-#: includes/core/class-bplde-helper-functions.php:167
-#: src/admin/insights/components/LockedHistory.js:120
+#: includes/core/class-bplde-document-embedder.php:364
+#: includes/core/class-bplde-helper-functions.php:237
 msgid "See Pro pricing"
 msgstr ""
 
@@ -1047,19 +979,19 @@ msgid "Media Library"
 msgstr ""
 
 #: includes/admin/class-bplde-source-picker.php:73
-#: includes/admin/class-bplde-source-picker.php:170
+#: includes/admin/class-bplde-source-picker.php:206
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:108
 msgid "Google Drive"
 msgstr ""
 
 #: includes/admin/class-bplde-source-picker.php:74
-#: includes/admin/class-bplde-source-picker.php:171
+#: includes/admin/class-bplde-source-picker.php:207
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:117
 msgid "Dropbox"
 msgstr ""
 
 #: includes/admin/class-bplde-source-picker.php:75
-#: includes/admin/class-bplde-source-picker.php:172
+#: includes/admin/class-bplde-source-picker.php:208
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:126
 msgid "Box"
 msgstr ""
@@ -1072,188 +1004,151 @@ msgstr ""
 msgid "Google Drive file"
 msgstr ""
 
-#: includes/admin/class-bplde-source-picker.php:124
+#: includes/admin/class-bplde-source-picker.php:161
 msgid "PRO"
 msgstr ""
 
-#: includes/admin/class-bplde-source-picker.php:127
+#: includes/admin/class-bplde-source-picker.php:164
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:77
 msgid "Upgrade to Pro →"
 msgstr ""
 
-#: includes/admin/class-bplde-source-picker.php:138
+#: includes/admin/class-bplde-source-picker.php:175
 #: src/blocks/document-embed/components/Backend/DocumentSource.js:48
 msgid "Document File"
 msgstr ""
 
-#: includes/admin/class-bplde-source-picker.php:139
+#: includes/admin/class-bplde-source-picker.php:176
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:87
 msgid "Choose a document source"
 msgstr ""
 
-#: includes/admin/class-bplde-source-picker.php:140
+#: includes/admin/class-bplde-source-picker.php:177
 msgid "Supported Files:"
 msgstr ""
 
-#: includes/admin/class-bplde-source-picker.php:149
+#: includes/admin/class-bplde-source-picker.php:186
 msgid "Current document"
 msgstr ""
 
-#: includes/admin/class-bplde-source-picker.php:153
+#: includes/admin/class-bplde-source-picker.php:190
 msgid "Remove"
 msgstr ""
 
-#: includes/admin/class-bplde-source-picker.php:162
+#: includes/admin/class-bplde-source-picker.php:198
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:99
 msgid "Upload / Media Library"
 msgstr ""
 
-#: includes/admin/class-bplde-source-picker.php:163
+#: includes/admin/class-bplde-source-picker.php:199
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:100
 msgid "Upload a new file or pick one you have already uploaded."
 msgstr ""
 
-#: includes/admin/class-bplde-source-picker.php:164
+#: includes/admin/class-bplde-source-picker.php:200
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:101
 msgid "Choose file"
 msgstr ""
 
-#: includes/admin/class-bplde-source-picker.php:170
-msgid "Embed files straight from your Drive with Pro."
+#: includes/admin/class-bplde-source-picker.php:206
+msgid "Browse your Google Drive and pick a file with Pro."
 msgstr ""
 
-#: includes/admin/class-bplde-source-picker.php:171
-msgid "Embed shared files from your Dropbox with Pro."
+#: includes/admin/class-bplde-source-picker.php:207
+msgid "Browse your Dropbox and pick a file with Pro."
 msgstr ""
 
-#: includes/admin/class-bplde-source-picker.php:172
-msgid "Embed files from your Box account with Pro."
+#: includes/admin/class-bplde-source-picker.php:208
+msgid "Browse your Box account and pick a file with Pro."
 msgstr ""
 
-#: includes/admin/class-bplde-source-picker.php:200
+#: includes/admin/class-bplde-source-picker.php:236
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:135
 msgid "Or embed from URL"
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:96
-#, php-format
-msgid "up to %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:98
-#, php-format
-msgid "%d%%"
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:125
-#, php-format
-msgid "UP TO %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:127
-#, php-format
-msgid "%d%% OFF"
-msgstr ""
-
-#: includes/admin/Deal.php:131
-msgid "Black Friday Deal"
-msgstr ""
-
-#: includes/admin/Deal.php:132
-msgid "Black Friday"
 msgstr ""
 
 #: includes/class-bplde-init.php:52
 msgid "Get Helped"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:216
-#: includes/core/class-bplde-document-embedder.php:241
-#: includes/core/class-bplde-ppt-viewer.php:136
+#: includes/core/class-bplde-document-embedder.php:218
+#: includes/core/class-bplde-document-embedder.php:243
+#: includes/core/class-bplde-ppt-viewer.php:133
 #: src/admin/insights/api.js:10
-#: src/admin/insights/components/Tables.js:11
+#: src/admin/insights/components/Tables.js:10
 #: src/admin/insights/components/Tiles.js:32
 msgid "Leads"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:221
+#: includes/core/class-bplde-document-embedder.php:223
 msgid "View leads"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:239
+#: includes/core/class-bplde-document-embedder.php:241
 #: src/admin/insights/api.js:8
 #: src/admin/insights/components/Funnel.js:16
-#: src/admin/insights/components/Tables.js:8
-#: src/admin/insights/components/Tables.js:103
+#: src/admin/insights/components/Tables.js:7
 #: src/admin/insights/components/Tiles.js:23
 msgid "Views"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:245
-#: src/admin/insights/App.js:236
-#: src/admin/insights/App.js:260
-#: src/admin/insights/components/RangePicker.js:6
+#: includes/core/class-bplde-document-embedder.php:247
+#: src/admin/insights/App.js:169
+#: src/admin/insights/App.js:191
 msgid "Today"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:256
+#: includes/core/class-bplde-document-embedder.php:258
 msgid "View insights"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:275
+#: includes/core/class-bplde-document-embedder.php:277
 msgid "Page Builder Support"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:286
+#: includes/core/class-bplde-document-embedder.php:288
+#: src/admin/insights/components/ProHistory.js:14
 msgid "Document Embedder Pro"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:338
+#: includes/core/class-bplde-document-embedder.php:340
 msgid "Insights history, daily chart and CSV export"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:340
+#: includes/core/class-bplde-document-embedder.php:342
 msgid "Email-gated downloads"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:341
+#: includes/core/class-bplde-document-embedder.php:343
 msgid "Interactive overlays on any page"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:342
-msgid "Print, copy and right-click protection"
-msgstr ""
-
-#: includes/core/class-bplde-document-embedder.php:343
+#: includes/core/class-bplde-document-embedder.php:345
 msgid "Access limited by user role"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:344
-msgid "Google Drive, Dropbox and Box embeds"
+#: includes/core/class-bplde-document-embedder.php:346
+msgid "Browse your Google Drive, Dropbox and Box accounts"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:353
+#: includes/core/class-bplde-document-embedder.php:355
 msgid "Where the free version stops"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:366
+#: includes/core/class-bplde-document-embedder.php:368
 msgid "14-day refund policy"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:393
+#: includes/core/class-bplde-document-embedder.php:395
 msgid "Works in every builder"
 msgstr ""
 
-#: includes/core/class-bplde-document-embedder.php:396
+#: includes/core/class-bplde-document-embedder.php:398
 msgid "Drop the shortcode into any of these."
 msgstr ""
 
 #. translators: %d: number of Pro-only settings named in this block.
-#: includes/core/class-bplde-helper-functions.php:126
+#: includes/core/class-bplde-helper-functions.php:196
 #, php-format
 msgid "%d more setting in Document Embedder Pro"
 msgid_plural "%d more settings in Document Embedder Pro"
@@ -1261,60 +1156,60 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: section name, e.g. "Viewer & Display".
-#: includes/core/class-bplde-helper-functions.php:138
+#: includes/core/class-bplde-helper-functions.php:208
 #, php-format
 msgid "Everything below unlocks in %s with a licence key."
 msgstr ""
 
-#: includes/core/class-bplde-helper-functions.php:141
+#: includes/core/class-bplde-helper-functions.php:211
 msgid "Everything below unlocks with a licence key."
 msgstr ""
 
-#: includes/core/class-bplde-helper-functions.php:165
+#: includes/core/class-bplde-helper-functions.php:235
 msgid "14-day refund policy · trusted by 9,000+ WordPress sites"
 msgstr ""
 
-#: includes/core/class-bplde-ppt-viewer.php:53
+#: includes/core/class-bplde-helper-functions.php:298
+msgid "Hashed"
+msgstr ""
+
+#: includes/core/class-bplde-ppt-viewer.php:50
 msgid "Doc Embedder"
 msgstr ""
 
-#: includes/core/class-bplde-ppt-viewer.php:57
+#: includes/core/class-bplde-ppt-viewer.php:54
 msgid "Edit"
 msgstr ""
 
-#: includes/core/class-bplde-ppt-viewer.php:58
+#: includes/core/class-bplde-ppt-viewer.php:55
 msgid "New item"
 msgstr ""
 
-#: includes/core/class-bplde-ppt-viewer.php:59
+#: includes/core/class-bplde-ppt-viewer.php:56
 msgid "View item"
 msgstr ""
 
-#: includes/core/class-bplde-ppt-viewer.php:60
+#: includes/core/class-bplde-ppt-viewer.php:57
 msgid "Search"
 msgstr ""
 
-#: includes/core/class-bplde-ppt-viewer.php:61
+#: includes/core/class-bplde-ppt-viewer.php:58
 msgid "Sorry, we couldn't find the power point file you are looking for."
 msgstr ""
 
-#: includes/core/class-bplde-ppt-viewer.php:134
+#: includes/core/class-bplde-ppt-viewer.php:131
 msgid "Type"
 msgstr ""
 
-#: includes/core/class-bplde-ppt-viewer.php:154
+#: includes/core/class-bplde-ppt-viewer.php:151
 msgid "No file"
 msgstr ""
 
-#: includes/core/class-bplde-ppt-viewer.php:266
-msgid "Copy and paste this shortcode into your posts, pages and widget"
-msgstr ""
-
-#: includes/core/class-bplde-ppt-viewer.php:348
+#: includes/core/class-bplde-ppt-viewer.php:273
 msgid "Save"
 msgstr ""
 
-#: includes/core/class-bplde-ppt-viewer.php:355
+#: includes/core/class-bplde-ppt-viewer.php:280
 msgid "Updated"
 msgstr ""
 
@@ -1360,47 +1255,51 @@ msgstr ""
 msgid "Unknown doc_key."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities-reports.php:195
-msgid "The free version reports today only. Earlier days are recorded and become readable with Document Embedder Pro."
+#: includes/features/abilities/class-bplde-abilities-reports.php:196
+msgid "This plugin reports today only. Earlier days are kept in the site database for reports in Document Embedder Pro, a separate plugin."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities-reports.php:198
+#: includes/features/abilities/class-bplde-abilities-reports.php:197
+msgid "This plugin keeps and reports today only. Earlier days are cleared once a day."
+msgstr ""
+
+#: includes/features/abilities/class-bplde-abilities-reports.php:200
 msgid "No Insights data has been recorded yet for this scope."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities-reports.php:201
+#: includes/features/abilities/class-bplde-abilities-reports.php:203
 msgid "Insights tracking is switched off in settings, so no new views are being recorded."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities-reports.php:204
+#: includes/features/abilities/class-bplde-abilities-reports.php:206
 msgid "top_documents ranks every document; document_id and doc_key are ignored for this view."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities-reports.php:269
-msgid "Only today is available in the free version."
+#: includes/features/abilities/class-bplde-abilities-reports.php:271
+msgid "This plugin reports today only."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities-reports.php:270
+#: includes/features/abilities/class-bplde-abilities-reports.php:272
 msgid "One saved document. Use this or doc_key, not both."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities-reports.php:271
+#: includes/features/abilities/class-bplde-abilities-reports.php:273
 msgid "Insights document key from top_documents: p:<id> or u:<sha1>."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities-reports.php:273
+#: includes/features/abilities/class-bplde-abilities-reports.php:275
 msgid "Rows for top_documents, 1 to 50."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities-reports.php:280
+#: includes/features/abilities/class-bplde-abilities-reports.php:282
 msgid "Leads divided by views, 0 to 1. null when there are no views or the document cannot collect leads."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities-reports.php:298
+#: includes/features/abilities/class-bplde-abilities-reports.php:300
 msgid "Unique viewers today."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities-reports.php:307
+#: includes/features/abilities/class-bplde-abilities-reports.php:309
 msgid "Ranked rows for top_documents."
 msgstr ""
 
@@ -1534,148 +1433,165 @@ msgstr ""
 msgid "Requires WordPress 6.9 or newer"
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities.php:764
+#: includes/features/abilities/class-bplde-abilities.php:763
 msgid "Enable AI agent abilities"
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities.php:765
+#: includes/features/abilities/class-bplde-abilities.php:764
 msgid "Lets AI assistants you connect (through the WordPress MCP Adapter or REST API) read your documents and stats. Only logged-in users with the right permissions can use them."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities.php:772
+#: includes/features/abilities/class-bplde-abilities.php:771
 msgid "Allow AI agents to read leads"
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities.php:773
+#: includes/features/abilities/class-bplde-abilities.php:772
 msgid "Lead names and emails will be sent to the AI service you connect (for example Anthropic or OpenAI). IP addresses are never shared."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities.php:787
+#: includes/features/abilities/class-bplde-abilities.php:786
 msgid "AI Agent Access"
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities.php:809
+#: includes/features/abilities/class-bplde-abilities.php:796
 msgid "Don't know what this feature is about?"
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities.php:810
+#: includes/features/abilities/class-bplde-abilities.php:797
 msgid "Watch a 2-minute video on how AI assistants like Claude read your documents, stats and leads."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities.php:812
+#: includes/features/abilities/class-bplde-abilities.php:799
 msgid "Watch the video"
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities.php:814
+#: includes/features/abilities/class-bplde-abilities.php:801
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities.php:824
+#: includes/features/abilities/class-bplde-abilities.php:811
 msgid "Applies while AI agent abilities are enabled in Document Embedder settings."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities.php:825
-#: includes/features/class-bplde-insights.php:507
+#: includes/features/abilities/class-bplde-abilities.php:812
+#: includes/features/class-bplde-insights.php:606
+#: includes/features/class-bplde-insights.php:610
 msgid "Suggested text:"
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities.php:826
+#: includes/features/abilities/class-bplde-abilities.php:813
 msgid "Site administrators may connect AI assistants to this site. Those assistants can read document titles, settings, download counts and document view statistics. If the site owner allows it, they can also read the name and email address you gave when downloading a document, which are then processed by the AI service the site owner uses. Your IP address is never shared with these services."
 msgstr ""
 
-#: includes/features/abilities/class-bplde-abilities.php:829
+#: includes/features/abilities/class-bplde-abilities.php:816
 msgid "Document Embedder: AI Agent Access"
 msgstr ""
 
 #: includes/features/abilities/class-bplde-documents-query.php:262
-#: src/blocks/document-embed/components/Common/Viewer.js:398
+#: src/blocks/document-embed/components/Common/Viewer.js:254
 msgid "Download"
 msgstr ""
 
-#: includes/features/class-bplde-ajaxcall.php:261
+#: includes/features/class-bplde-ajaxcall.php:276
 msgid "Download limit reached."
 msgstr ""
 
-#: includes/features/class-bplde-ajaxcall.php:301
+#: includes/features/class-bplde-ajaxcall.php:321
 msgid "Invalid document ID"
 msgstr ""
 
 #. translators: %d: document id.
-#: includes/features/class-bplde-insights-reader.php:393
+#: includes/features/class-bplde-insights-reader.php:378
 #, php-format
 msgid "Document #%d (deleted)"
 msgstr ""
 
-#: includes/features/class-bplde-insights-reader.php:404
+#: includes/features/class-bplde-insights-reader.php:389
 msgid "Embedded file"
 msgstr ""
 
-#: includes/features/class-bplde-insights-reader.php:428
-#: includes/features/elementor/class-bplde-elementor-widget.php:211
+#: includes/features/class-bplde-insights-reader.php:413
+#: includes/features/elementor/class-bplde-elementor-widget.php:215
 msgid "(no title)"
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:506
+#: includes/features/class-bplde-insights.php:605
 msgid "Applies while Insights is enabled in Document Embedder settings."
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:508
+#: includes/features/class-bplde-insights.php:607
 msgid "When you view or download a document embedded on this site, we count the view, the download, the use of full-screen mode and how long the document was on your screen. These are stored as daily totals per document. To avoid counting the same visit twice, a one-way hash of your IP address and browser is kept in temporary storage for at most one day and is never saved with the totals. No cookies are set and your IP address is not stored."
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:551
+#: includes/features/class-bplde-insights.php:609
+msgid "Applies while a document has a download limit."
+msgstr ""
+
+#: includes/features/class-bplde-insights.php:611
+msgid "Some documents can only be downloaded a limited number of times. When you download one, we save a one-way hash of your IP address with the download so we can count your downloads. Your IP address itself is not saved."
+msgstr ""
+
+#: includes/features/class-bplde-insights.php:654
 msgid "Insights data has been reset."
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:566
+#: includes/features/class-bplde-insights.php:669
 msgid "Delete every recorded view, download and time-on-screen figure? Leads and download counts are not affected. This cannot be undone."
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:567
+#: includes/features/class-bplde-insights.php:670
 msgid "Reset Insights data"
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:568
-msgid "Deletes all Insights history. Download Leads and the lifetime download count on each document are kept."
+#: includes/features/class-bplde-insights.php:671
+msgid "Deletes all Insights figures. Download Leads and the lifetime download count on each document are kept."
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:577
+#: includes/features/class-bplde-insights.php:680
 msgid "Enable Insights"
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:578
-msgid "Counts views, downloads, full-screen use and time on screen for embedded documents. Anonymous: no IP addresses are stored and no cookies are set."
+#: includes/features/class-bplde-insights.php:681
+msgid "Counts views, downloads, full-screen use and time on screen for embedded documents, and shows today's figures. Anonymous: no IP addresses are stored, no cookies are set and nothing leaves your site."
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:584
+#: includes/features/class-bplde-insights.php:687
 msgid "Exclude roles"
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:585
+#: includes/features/class-bplde-insights.php:688
 msgid "Visits by logged-in users with these roles are not counted."
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:593
-msgid "Data retention"
+#: includes/features/class-bplde-insights.php:696
+msgid "Keep earlier days for Document Embedder Pro"
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:594
+#: includes/features/class-bplde-insights.php:697
+msgid "Off: only today's figures are kept, and earlier days are cleared once a day. On: earlier days stay in your own database, for reports in Document Embedder Pro, a separate plugin. Nothing is sent anywhere. Turning this off deletes the earlier days already saved."
+msgstr ""
+
+#: includes/features/class-bplde-insights.php:705
+msgid "Keep them for"
+msgstr ""
+
+#: includes/features/class-bplde-insights.php:706
 msgid "Older daily totals are deleted once a day."
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:596
+#: includes/features/class-bplde-insights.php:708
 msgid "Keep forever"
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:597
+#: includes/features/class-bplde-insights.php:709
 msgid "12 months"
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:598
+#: includes/features/class-bplde-insights.php:710
 msgid "24 months"
 msgstr ""
 
-#: includes/features/class-bplde-insights.php:604
+#: includes/features/class-bplde-insights.php:717
 msgid "Reset"
 msgstr ""
 
@@ -1697,8 +1613,8 @@ msgstr ""
 
 #: includes/features/elementor/class-bplde-elementor-widget.php:97
 #: includes/features/elementor/class-bplde-elementor-widget.php:104
-#: src/admin/insights/App.js:134
-#: src/admin/insights/components/Tables.js:7
+#: src/admin/insights/App.js:86
+#: src/admin/insights/components/Tables.js:6
 msgid "Document"
 msgstr ""
 
@@ -1725,189 +1641,189 @@ msgstr ""
 msgid "Manage all"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:224
+#: includes/features/elementor/class-bplde-elementor-widget.php:228
 msgid "Size"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:231
+#: includes/features/elementor/class-bplde-elementor-widget.php:235
 msgid "Leave empty to use the size saved with the document. Applies to documents, not libraries."
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:241
-#: src/blocks/document-embed/components/Backend/DisplayDimension.js:58
+#: includes/features/elementor/class-bplde-elementor-widget.php:245
+#: src/blocks/document-embed/components/Backend/DisplayDimension.js:64
 msgid "Width"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:256
-#: src/blocks/document-embed/components/Backend/DisplayDimension.js:74
+#: includes/features/elementor/class-bplde-elementor-widget.php:260
+#: src/blocks/document-embed/components/Backend/DisplayDimension.js:80
 msgid "Height"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:270
+#: includes/features/elementor/class-bplde-elementor-widget.php:274
 msgid "Alignment"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:273
+#: includes/features/elementor/class-bplde-elementor-widget.php:277
 msgid "Left"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:274
+#: includes/features/elementor/class-bplde-elementor-widget.php:278
 msgid "Center"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:275
+#: includes/features/elementor/class-bplde-elementor-widget.php:279
 msgid "Right"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:291
+#: includes/features/elementor/class-bplde-elementor-widget.php:295
 msgid "Container"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:304
-#: includes/features/elementor/class-bplde-elementor-widget.php:360
-#: includes/features/elementor/class-bplde-elementor-widget.php:624
+#: includes/features/elementor/class-bplde-elementor-widget.php:308
+#: includes/features/elementor/class-bplde-elementor-widget.php:364
+#: includes/features/elementor/class-bplde-elementor-widget.php:628
 msgid "Padding"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:317
-#: includes/features/elementor/class-bplde-elementor-widget.php:554
-#: includes/features/elementor/class-bplde-elementor-widget.php:631
+#: includes/features/elementor/class-bplde-elementor-widget.php:321
+#: includes/features/elementor/class-bplde-elementor-widget.php:558
+#: includes/features/elementor/class-bplde-elementor-widget.php:635
 msgid "Border Radius"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:336
+#: includes/features/elementor/class-bplde-elementor-widget.php:340
 msgid "Document Toolbar"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:342
-#: includes/features/elementor/class-bplde-elementor-widget.php:434
-#: includes/features/elementor/class-bplde-elementor-widget.php:442
-#: includes/features/elementor/class-bplde-elementor-widget.php:593
+#: includes/features/elementor/class-bplde-elementor-widget.php:346
+#: includes/features/elementor/class-bplde-elementor-widget.php:438
+#: includes/features/elementor/class-bplde-elementor-widget.php:446
+#: includes/features/elementor/class-bplde-elementor-widget.php:597
 msgid "Background"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:348
-#: includes/features/elementor/class-bplde-elementor-widget.php:495
+#: includes/features/elementor/class-bplde-elementor-widget.php:352
+#: includes/features/elementor/class-bplde-elementor-widget.php:499
 msgid "File Name Color"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:355
-#: includes/features/elementor/class-bplde-elementor-widget.php:502
+#: includes/features/elementor/class-bplde-elementor-widget.php:359
+#: includes/features/elementor/class-bplde-elementor-widget.php:506
 msgid "File Name Typography"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:370
+#: includes/features/elementor/class-bplde-elementor-widget.php:374
 msgid "Document Buttons"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:390
+#: includes/features/elementor/class-bplde-elementor-widget.php:394
 msgid "Library Grid"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:396
+#: includes/features/elementor/class-bplde-elementor-widget.php:400
 msgid "Columns"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:400
+#: includes/features/elementor/class-bplde-elementor-widget.php:404
 msgid "Grid layout only."
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:405
+#: includes/features/elementor/class-bplde-elementor-widget.php:409
 msgid "Gap"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:413
+#: includes/features/elementor/class-bplde-elementor-widget.php:417
 msgid "Library Background"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:422
+#: includes/features/elementor/class-bplde-elementor-widget.php:426
 msgid "Library Items"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:432
-#: includes/features/elementor/class-bplde-elementor-widget.php:584
+#: includes/features/elementor/class-bplde-elementor-widget.php:436
+#: includes/features/elementor/class-bplde-elementor-widget.php:588
 msgid "Normal"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:440
-#: includes/features/elementor/class-bplde-elementor-widget.php:584
+#: includes/features/elementor/class-bplde-elementor-widget.php:444
+#: includes/features/elementor/class-bplde-elementor-widget.php:588
 msgid "Hover"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:447
-#: includes/features/elementor/class-bplde-elementor-widget.php:599
+#: includes/features/elementor/class-bplde-elementor-widget.php:451
+#: includes/features/elementor/class-bplde-elementor-widget.php:603
 msgid "Border Color"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:457
+#: includes/features/elementor/class-bplde-elementor-widget.php:461
 msgid "Card Border"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:463
+#: includes/features/elementor/class-bplde-elementor-widget.php:467
 msgid "Card Border Radius"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:470
+#: includes/features/elementor/class-bplde-elementor-widget.php:474
 msgid "Card Padding"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:478
+#: includes/features/elementor/class-bplde-elementor-widget.php:482
 msgid "Card Shadow"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:486
+#: includes/features/elementor/class-bplde-elementor-widget.php:490
 msgid "Library Text"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:507
+#: includes/features/elementor/class-bplde-elementor-widget.php:511
 msgid "Meta Color"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:515
+#: includes/features/elementor/class-bplde-elementor-widget.php:519
 msgid "Meta Typography"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:523
+#: includes/features/elementor/class-bplde-elementor-widget.php:527
 msgid "Library Buttons"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:529
+#: includes/features/elementor/class-bplde-elementor-widget.php:533
 msgid "View Button"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:541
+#: includes/features/elementor/class-bplde-elementor-widget.php:545
 msgid "Download Button"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:588
+#: includes/features/elementor/class-bplde-elementor-widget.php:592
 msgid "Text Color"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:615
+#: includes/features/elementor/class-bplde-elementor-widget.php:619
 msgid "Font Size"
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:663
+#: includes/features/elementor/class-bplde-elementor-widget.php:667
 msgid "Nothing to show. Check that the document exists and is published."
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:678
+#: includes/features/elementor/class-bplde-elementor-widget.php:682
 msgid "Select a document in the widget settings."
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:687
+#: includes/features/elementor/class-bplde-elementor-widget.php:691
 msgid "Select a library in the widget settings."
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:698
+#: includes/features/elementor/class-bplde-elementor-widget.php:702
 msgid "Paste a Document Embedder shortcode in the widget settings to show a document or library here."
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:704
+#: includes/features/elementor/class-bplde-elementor-widget.php:708
 msgid "That is not a Document Embedder shortcode. Use [doc id=\"…\"] or [document_library id=\"…\"]."
 msgstr ""
 
-#: includes/features/elementor/class-bplde-elementor-widget.php:710
+#: includes/features/elementor/class-bplde-elementor-widget.php:714
 msgid "The shortcode needs a numeric id, e.g. [doc id=\"123\"]."
 msgstr ""
 
@@ -1915,158 +1831,97 @@ msgstr ""
 msgid "Loading Viewer..."
 msgstr ""
 
-#: src/admin/insights/api.js:48
+#: src/admin/insights/api.js:21
 msgid "Document Embed block"
 msgstr ""
 
-#: src/admin/insights/api.js:53
+#: src/admin/insights/api.js:26
 msgid "Saved document"
 msgstr ""
 
-#: src/admin/insights/api.js:56
+#: src/admin/insights/api.js:29
 msgid "Pasted URL or library file"
 msgstr ""
 
 #. translators: %d: seconds.
-#: src/admin/insights/api.js:67
+#: src/admin/insights/api.js:40
 #, js-format
 msgid "%ds"
 msgstr ""
 
 #. translators: 1: minutes, 2: seconds.
-#: src/admin/insights/api.js:70
+#: src/admin/insights/api.js:43
 #, js-format
 msgid "%1$dm %2$02ds"
 msgstr ""
 
-#: src/admin/insights/App.js:39
+#: src/admin/insights/App.js:24
 msgid "Loading insights"
 msgstr ""
 
-#: src/admin/insights/App.js:57
-#: src/admin/insights/App.js:216
-msgid "Nothing recorded yet"
-msgstr ""
-
-#: src/admin/insights/App.js:60
-msgid "A view is counted once an embedded document has been at least half on screen for a second."
-msgstr ""
-
-#: src/admin/insights/App.js:61
-msgid "Insights is switched off, so nothing is being counted."
-msgstr ""
-
-#. translators: %s: comma-separated role names, e.g. "Administrator".
-#: src/admin/insights/App.js:67
-#, js-format
-msgid "Visits by logged-in %s users are not counted, so your own visits will not appear. Open a page with a document in a private window to see it here."
-msgstr ""
-
-#: src/admin/insights/App.js:74
-msgid "Change excluded roles"
-msgstr ""
-
-#: src/admin/insights/App.js:74
-msgid "Open settings"
-msgstr ""
-
-#: src/admin/insights/App.js:83
+#: src/admin/insights/App.js:42
 msgid "Leads count email-gate submissions for saved documents and Document Embed blocks. Library files have no email gate, so they show no leads."
 msgstr ""
 
-#: src/admin/insights/App.js:102
-#: src/blocks/document-embed/components/Backend/Insights.js:84
+#: src/admin/insights/App.js:58
+#: src/blocks/document-embed/components/Backend/Insights.js:70
 msgid "Insights could not be loaded."
 msgstr ""
 
-#: src/admin/insights/App.js:126
+#: src/admin/insights/App.js:78
 msgid "View today's leads"
 msgstr ""
 
-#: src/admin/insights/App.js:127
+#: src/admin/insights/App.js:79
 msgid "View this day's leads"
 msgstr ""
 
-#: src/admin/insights/App.js:128
+#: src/admin/insights/App.js:80
 msgid "View all leads"
 msgstr ""
 
-#: src/admin/insights/App.js:140
-msgid "The export failed."
-msgstr ""
-
-#: src/admin/insights/App.js:163
-#: src/admin/insights/components/Tables.js:117
+#: src/admin/insights/App.js:108
 msgid "View page"
 msgstr ""
 
-#: src/admin/insights/App.js:169
+#: src/admin/insights/App.js:114
 msgid "Edit page"
 msgstr ""
 
-#: src/admin/insights/App.js:175
+#: src/admin/insights/App.js:120
 msgid "Edit document"
 msgstr ""
 
-#: src/admin/insights/App.js:181
-msgid "Exporting…"
-msgstr ""
-
-#: src/admin/insights/App.js:188
+#: src/admin/insights/App.js:127
 msgid "Insights is switched off. Nothing new is being counted."
 msgstr ""
 
-#: src/admin/insights/App.js:189
+#: src/admin/insights/App.js:128
 msgid "Turn it on"
 msgstr ""
 
-#: src/admin/insights/App.js:208
+#: src/admin/insights/App.js:146
 msgid "Today only"
 msgstr ""
 
-#. translators: %s: date tracking started.
-#: src/admin/insights/App.js:220
-#, js-format
-msgid "Tracking since %s"
+#: src/admin/insights/App.js:153
+msgid "Nothing recorded yet"
 msgstr ""
 
-#. translators: %s: date tracking started.
-#: src/admin/insights/App.js:225
+#. translators: %s: date counting began.
+#: src/admin/insights/App.js:157
+#: src/blocks/document-embed/components/Backend/Insights.js:62
 #, js-format
-msgid "Earlier days are recorded since %s and shown in Pro."
+msgid "Counting since %s. Resets at midnight, site time."
 msgstr ""
 
-#: src/admin/insights/App.js:254
-#: src/admin/insights/App.js:255
+#: src/admin/insights/App.js:160
+msgid "Resets at midnight, site time."
+msgstr ""
+
+#: src/admin/insights/App.js:185
+#: src/admin/insights/App.js:186
 msgid "Today's documents"
-msgstr ""
-
-#: src/admin/insights/App.js:269
-msgid "Views, downloads and leads"
-msgstr ""
-
-#: src/admin/insights/App.js:275
-#: src/admin/insights/App.js:277
-msgid "Top documents"
-msgstr ""
-
-#: src/admin/insights/App.js:279
-msgid "No document was viewed or downloaded in this range."
-msgstr ""
-
-#: src/admin/insights/App.js:284
-#: src/admin/insights/components/Tables.js:98
-msgid "Top host pages"
-msgstr ""
-
-#: src/admin/insights/App.js:288
-msgid "No page views in this range."
-msgstr ""
-
-#. translators: 1: first day, 2: last day.
-#: src/admin/insights/components/Chart.js:95
-#, js-format
-msgid "Daily views, downloads and leads from %1$s to %2$s."
 msgstr ""
 
 #: src/admin/insights/components/DocumentPicker.js:13
@@ -2127,113 +1982,74 @@ msgstr ""
 msgid "Nothing recorded for %s yet."
 msgstr ""
 
-#. translators: %s: number of days.
-#: src/admin/insights/components/LockedHistory.js:79
-#, js-format
-msgid "Your last %s day is already recorded."
-msgid_plural "Your last %s days are already recorded."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/admin/insights/components/LockedHistory.js:82
-msgid "Your history starts building today."
+#: src/admin/insights/components/ProHistory.js:5
+msgid "Date ranges: 7, 30 or 90 days, or your own"
 msgstr ""
 
-#. translators: %s: date counting started.
-#: src/admin/insights/components/LockedHistory.js:88
-#, js-format
-msgid "Document Embedder has been counting since %s. Today's figures are shown above; Pro reads back every day before today, straight from your own database."
+#: src/admin/insights/components/ProHistory.js:6
+msgid "Daily chart of views, downloads and leads"
 msgstr ""
 
-#: src/admin/insights/components/LockedHistory.js:91
-msgid "Every day from now on is recorded. Today's figures are shown above; Pro reads back every day before today."
+#: src/admin/insights/components/ProHistory.js:7
+msgid "Top documents and top host pages"
 msgstr ""
 
-#: src/admin/insights/components/LockedHistory.js:96
-msgid "History"
+#: src/admin/insights/components/ProHistory.js:8
+msgid "CSV export"
 msgstr ""
 
-#: src/admin/insights/components/LockedHistory.js:98
-msgid "Layout example"
+#: src/admin/insights/components/ProHistory.js:16
+msgid "See how your documents perform over time"
 msgstr ""
 
-#: src/admin/insights/components/LockedHistory.js:109
-msgid "Recorded, readable in Pro"
+#: src/admin/insights/components/ProHistory.js:20
+msgid "Earlier days are being kept in your own database. Document Embedder Pro, a separate plugin, turns them into reports."
 msgstr ""
 
-#: src/admin/insights/components/LockedHistory.js:109
-#: src/blocks/document-embed/components/Backend/Insights.js:103
-msgid "Recording now"
+#: src/admin/insights/components/ProHistory.js:21
+msgid "This plugin keeps today's figures only. Document Embedder Pro, a separate plugin, adds history from the day you install it."
 msgstr ""
 
-#. translators: %s: number of days.
-#: src/admin/insights/components/LockedHistory.js:117
-#, js-format
-msgid "Unlock my %s day"
-msgid_plural "Unlock my %s days"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/admin/insights/components/LockedHistory.js:122
-msgid "No figures for past days are sent to the free version, so nothing behind this panel is real or made up."
+#: src/admin/insights/components/ProHistory.js:35
+msgid "Keep earlier days"
 msgstr ""
 
-#: src/admin/insights/components/RangePicker.js:7
-msgid "7 days"
+#: src/admin/insights/components/ProHistory.js:36
+msgid "On: earlier days are kept"
 msgstr ""
 
-#: src/admin/insights/components/RangePicker.js:8
-msgid "30 days"
+#: src/admin/insights/components/ProHistory.js:36
+msgid "Off: today only"
 msgstr ""
 
-#: src/admin/insights/components/RangePicker.js:9
-msgid "90 days"
+#: src/admin/insights/components/ProHistory.js:37
+msgid "Change in settings"
 msgstr ""
 
-#: src/admin/insights/components/RangePicker.js:10
-#: src/blocks/document-embed/components/Backend/Toolbar.js:100
-msgid "Custom"
+#: src/admin/insights/components/ProHistory.js:40
+#: src/blocks/document-embed/components/Backend/Insights.js:93
+msgid "See what Pro adds"
 msgstr ""
 
-#: src/admin/insights/components/RangePicker.js:19
-msgid "Date range"
-msgstr ""
-
-#: src/admin/insights/components/RangePicker.js:47
-msgid "From"
-msgstr ""
-
-#: src/admin/insights/components/RangePicker.js:50
-msgid "To"
-msgstr ""
-
-#: src/admin/insights/components/RangePicker.js:52
-msgid "Apply"
-msgstr ""
-
-#: src/admin/insights/components/Tables.js:9
+#: src/admin/insights/components/Tables.js:8
 msgid "Daily unique"
 msgstr ""
 
-#: src/admin/insights/components/Tables.js:12
+#: src/admin/insights/components/Tables.js:11
 msgid "Conversion"
 msgstr ""
 
-#: src/admin/insights/components/Tables.js:13
+#: src/admin/insights/components/Tables.js:12
 msgid "Full-screens"
 msgstr ""
 
-#: src/admin/insights/components/Tables.js:14
+#: src/admin/insights/components/Tables.js:13
 #: src/admin/insights/components/Tiles.js:49
 msgid "Avg time on screen"
 msgstr ""
 
-#: src/admin/insights/components/Tables.js:79
+#: src/admin/insights/components/Tables.js:78
 msgid "View these leads"
-msgstr ""
-
-#: src/admin/insights/components/Tables.js:101
-msgid "Page"
 msgstr ""
 
 #: src/admin/insights/components/Tiles.js:19
@@ -2264,68 +2080,6 @@ msgstr ""
 msgid "Per view"
 msgstr ""
 
-#: src/admin/utils/data.js:318
-msgid "Black Friday · Cyber Monday"
-msgstr ""
-
-#: src/admin/utils/data.js:322
-msgid "You are on the free version. Upgrade at our lowest price of the year and unlock email-gated downloads, cloud embeds, document protection and more."
-msgstr ""
-
-#: src/admin/utils/data.js:329
-msgid "Collect visitor email before the download"
-msgstr ""
-
-#: src/admin/utils/data.js:329
-msgid "Turn downloads into leads, then export the list as CSV in one click."
-msgstr ""
-
-#: src/admin/utils/data.js:330
-msgid "Embed files from Google Drive and Dropbox"
-msgstr ""
-
-#: src/admin/utils/data.js:330
-msgid "Pick cloud files right from the block, with no re-uploading."
-msgstr ""
-
-#: src/admin/utils/data.js:331
-msgid "Display documents role wise for viewers"
-msgstr ""
-
-#: src/admin/utils/data.js:331
-msgid "Show a document only to logged-in users or the roles you choose."
-msgstr ""
-
-#: src/admin/utils/data.js:332
-msgid "Hide the real file link from your users"
-msgstr ""
-
-#: src/admin/utils/data.js:332
-msgid "Keep the file address out of the page so it cannot be copied."
-msgstr ""
-
-#: src/admin/utils/data.js:333
-msgid "Add notes, highlight and links to any page"
-msgstr ""
-
-#: src/admin/utils/data.js:333
-msgid "Place annotations and clickable links on top of any page."
-msgstr ""
-
-#: src/admin/utils/data.js:334
-msgid "Open your documents in a popup lightbox"
-msgstr ""
-
-#: src/admin/utils/data.js:334
-msgid "Open from a button or image without leaving the page."
-msgstr ""
-
-#. translators: %s: Last day of the sale.
-#: src/admin/utils/data.js:342
-#, js-format
-msgid "Sale ends %s. Prices are in USD."
-msgstr ""
-
 #: src/blocks/document-embed/components/Backend/AccessControl.js:27
 #: src/blocks/document-embed/components/Backend/AccessControl.js:35
 msgid "Access & Security"
@@ -2351,35 +2105,35 @@ msgstr ""
 msgid "Secure Document Delivery (PDF Only) — signed, expiring, IP-bound streaming"
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/DisplayDimension.js:52
+#: src/blocks/document-embed/components/Backend/DisplayDimension.js:58
 msgid "Display & Dimensions"
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/DisplayDimension.js:70
+#: src/blocks/document-embed/components/Backend/DisplayDimension.js:76
 msgid "Width follows the block's Wide/Full alignment. Set alignment to None to use a custom width."
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/DisplayDimension.js:70
+#: src/blocks/document-embed/components/Backend/DisplayDimension.js:76
 msgid "Set the width of the viewer for tablet."
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/DisplayDimension.js:70
+#: src/blocks/document-embed/components/Backend/DisplayDimension.js:76
 msgid "Set the width of the viewer for mobile."
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/DisplayDimension.js:70
+#: src/blocks/document-embed/components/Backend/DisplayDimension.js:76
 msgid "Set the width of the viewer for desktop."
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/DisplayDimension.js:85
+#: src/blocks/document-embed/components/Backend/DisplayDimension.js:91
 msgid "Set the height of the viewer for tablet."
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/DisplayDimension.js:85
+#: src/blocks/document-embed/components/Backend/DisplayDimension.js:91
 msgid "Set the height of the viewer for mobile."
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/DisplayDimension.js:85
+#: src/blocks/document-embed/components/Backend/DisplayDimension.js:91
 msgid "Set the height of the viewer for desktop."
 msgstr ""
 
@@ -2398,51 +2152,23 @@ msgid "PDF Only"
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/DocumentSource.js:126
-msgid "Skip the manual uploads — embed directly from Google Drive, Dropbox and Box with one click. The cloud document picker is available in Document Embedder Pro."
+msgid "Shared links from Google Drive, Dropbox and Box work here for free. Document Embedder Pro also lets you browse those accounts and pick files directly."
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:52
+#: src/blocks/document-embed/components/Backend/DownloadManagement.js:45
 msgid "Download Management"
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:70
+#: src/blocks/document-embed/components/Backend/DownloadManagement.js:63
 msgid "Force Save Dialog"
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:71
+#: src/blocks/document-embed/components/Backend/DownloadManagement.js:64
 msgid "Open in New Tab"
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:103
+#: src/blocks/document-embed/components/Backend/DownloadManagement.js:95
 msgid "Decide exactly who gets the file — restrict downloads to logged-in users or specific roles, and capture a name and email before the download starts. Download access control and the email gate are available in Document Embedder Pro."
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:112
-msgid "Download Access"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:115
-msgid "Everyone"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:116
-msgid "Logged In Users"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:117
-msgid "Specific Roles"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:125
-msgid "Select Roles"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:138
-msgid "Access Denied Message"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/DownloadManagement.js:141
-msgid "Message shown when download is restricted (e.g. \"Login to download\"). Empty message will show nothing."
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/Flipbook.js:54
@@ -2493,41 +2219,43 @@ msgstr ""
 msgid "3D Page Edge Color"
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/Insights.js:72
+#: src/blocks/document-embed/components/Backend/Insights.js:56
 msgid "Counting is switched off in Settings."
 msgstr ""
 
-#. translators: %s: date counting began.
-#: src/blocks/document-embed/components/Backend/Insights.js:76
-#, js-format
-msgid "Counting since %s. Resets at midnight, site time."
+#: src/blocks/document-embed/components/Backend/Insights.js:58
+msgid "Counting is on. Resets at midnight, site time."
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/Insights.js:79
+#: src/blocks/document-embed/components/Backend/Insights.js:65
 msgid "Counting is on. Nothing recorded for this document yet."
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/Insights.js:82
+#: src/blocks/document-embed/components/Backend/Insights.js:68
 msgid "Choose a document to see how it is read."
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/Insights.js:83
+#: src/blocks/document-embed/components/Backend/Insights.js:69
 msgid "Only administrators can see Insights."
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/Insights.js:92
+#: src/blocks/document-embed/components/Backend/Insights.js:78
 msgid "Downloads today"
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/Insights.js:105
-msgid "Example"
+#: src/blocks/document-embed/components/Backend/Insights.js:84
+msgid "Earlier days are kept in your own database. Document Embedder Pro, a separate plugin, adds reports for them: date ranges, a daily chart, top documents and CSV export."
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/Insights.js:109
-msgid "Yesterday and earlier are being recorded in your own database. Pro reads them back as 30-day totals, a daily chart, your best-performing documents and a CSV export."
+#: src/blocks/document-embed/components/Backend/Insights.js:85
+msgid "Only today's figures are kept. Document Embedder Pro, a separate plugin, adds history from the day you install it: date ranges, a daily chart, top documents and CSV export."
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/Insights.js:114
+#: src/blocks/document-embed/components/Backend/Insights.js:89
+msgid "Insights settings"
+msgstr ""
+
+#: src/blocks/document-embed/components/Backend/Insights.js:98
 msgid "Open in Insights"
 msgstr ""
 
@@ -2582,15 +2310,11 @@ msgid "Performance & Reliability"
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/Performance.js:35
-msgid "Upgrade to PRO to unlock lazy loading and automatic fallbacks to guarantee fast and reliable document rendering."
+msgid "Upgrade to PRO to load documents only when visitors scroll to them, so pages open faster."
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/Performance.js:39
 msgid "Lazy Load Documents"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/Performance.js:40
-msgid "Auto-Fallback if Google Viewer Fails"
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/SecurityRestriction.js:26
@@ -2619,15 +2343,15 @@ msgid "PDF, Word, Excel and PowerPoint files are supported."
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:109
-msgid "Embed a file straight from your Drive with one click."
+msgid "Browse your Google Drive and pick a file."
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:118
-msgid "Embed a shared file from your Dropbox with one click."
+msgid "Browse your Dropbox and pick a file."
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:127
-msgid "Browse your Box account and embed any file with one click."
+msgid "Browse your Box account and pick a file."
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:147
@@ -2638,40 +2362,20 @@ msgstr ""
 msgid "Embed"
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/Toolbar.js:48
+#: src/blocks/document-embed/components/Backend/Toolbar.js:46
 msgid "Toolbar"
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/Toolbar.js:75
+#: src/blocks/document-embed/components/Backend/Toolbar.js:73
 msgid "Toolbar (Default)"
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/Toolbar.js:76
+#: src/blocks/document-embed/components/Backend/Toolbar.js:74
 msgid "Below Embed"
 msgstr ""
 
-#: src/blocks/document-embed/components/Backend/Toolbar.js:86
+#: src/blocks/document-embed/components/Backend/Toolbar.js:82
 msgid "Make the toolbar yours — switch between Light, Dark, or fully custom colors to match your brand. Custom toolbar themes are available in Document Embedder Pro."
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/Toolbar.js:95
-msgid "Toolbar Theme"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/Toolbar.js:98
-msgid "Dark (Default)"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/Toolbar.js:99
-msgid "Light"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/Toolbar.js:109
-msgid "Toolbar Background Color"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/Toolbar.js:118
-msgid "Toolbar Text Color"
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/ViewerFeatures.js:29
@@ -2714,55 +2418,47 @@ msgstr ""
 msgid "Custom Initial Page & Zoom Level"
 msgstr ""
 
-#: src/blocks/document-embed/components/Common/PDFJSViewer.js:38
+#: src/blocks/document-embed/components/Common/PDFJSViewer.js:36
 msgid "The PDF file could not be found or the server returned an error."
 msgstr ""
 
-#: src/blocks/document-embed/components/Common/PDFJSViewer.js:43
+#: src/blocks/document-embed/components/Common/PDFJSViewer.js:41
 msgid "The PDF file is empty or corrupted (0 bytes)."
 msgstr ""
 
-#: src/blocks/document-embed/components/Common/PDFJSViewer.js:67
+#: src/blocks/document-embed/components/Common/PDFJSViewer.js:65
 msgid "An error occurred while loading the PDF."
 msgstr ""
 
-#: src/blocks/document-embed/components/Common/PDFJSViewer.js:104
+#: src/blocks/document-embed/components/Common/PDFJSViewer.js:102
 msgid "Retry"
 msgstr ""
 
-#: src/blocks/document-embed/components/Common/PDFJSViewer.js:114
-msgid "Preview is not available for dropbox"
-msgstr ""
-
-#: src/blocks/document-embed/components/Common/Viewer.js:304
-msgid "Open in new tab"
-msgstr ""
-
-#: src/blocks/document-embed/components/Common/Viewer.js:305
-msgid "Full screen"
-msgstr ""
-
-#: src/blocks/document-embed/components/Common/Viewer.js:391
+#: src/blocks/document-embed/components/Common/Viewer.js:247
 msgid "Preview temporarily unavailable."
 msgstr ""
 
-#: src/blocks/document-embed/components/Common/Viewer.js:561
+#: src/blocks/document-embed/components/Common/Viewer.js:273
+msgid "Open in Dropbox"
+msgstr ""
+
+#: src/blocks/document-embed/components/Common/Viewer.js:389
 msgid "No document added yet"
 msgstr ""
 
-#: src/blocks/document-embed/components/Common/Viewer.js:562
+#: src/blocks/document-embed/components/Common/Viewer.js:390
 msgid "Document unavailable"
 msgstr ""
 
-#: src/blocks/document-embed/components/Common/Viewer.js:567
+#: src/blocks/document-embed/components/Common/Viewer.js:395
 msgid "Upload a file from your Media Library or paste a document link in the settings, and it will appear here."
 msgstr ""
 
-#: src/blocks/document-embed/components/Common/Viewer.js:571
+#: src/blocks/document-embed/components/Common/Viewer.js:399
 msgid "No document has been added to this embed yet."
 msgstr ""
 
-#: src/blocks/document-embed/components/Common/Viewer.js:579
+#: src/blocks/document-embed/components/Common/Viewer.js:407
 msgid "Document Configuration → General → Document File"
 msgstr ""
 
