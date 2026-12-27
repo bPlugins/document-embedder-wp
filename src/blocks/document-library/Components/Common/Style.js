@@ -32,6 +32,8 @@ const Style = ({ settingsData: rawSettingsData, id, template = "grid" }) => {
   const sortType = `${toolbar} .bplDl-select-sort`;
 
   const documentGrid = `${content} .bplDl-grid`;
+  // Desktop columns; style.scss reduces them on tablets and phones.
+  const columns = Math.max(1, Math.round(cssNumber(docsViewPerRow, 3)));
   const docBox = `${documentGrid} .bplDl-card`;
   const fileNameEl = `${docBox} .bplDl-name`;
   const fileSizeEl = `${docBox} .bplDl-size`;
@@ -125,7 +127,8 @@ const Style = ({ settingsData: rawSettingsData, id, template = "grid" }) => {
             ${isDisplaySortBy ? "" : "display: none"};
           }
           ${documentGrid} {
-            grid-template-columns: repeat(${cssNumber(docsViewPerRow, 3)},  minmax(0, 1fr));
+            --bpldl-cols: ${columns};
+            --bpldl-cols-tablet: ${Math.min(columns, 2)};
             gap: ${cssNumber(documentLibrary?.rowGap, 20)}px;
           }
           ${docBox} {

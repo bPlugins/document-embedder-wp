@@ -957,7 +957,7 @@ const General = ({ formData, onFormDataUpdate, activeSettings, template = "grid"
               }
               min={1}
               max={5}
-              help="Set document columns in number"
+              help="Columns on desktop. Tablets show up to 2 and phones show 1."
               fieldIcon={<RangeControlIcon />}
             />
 
