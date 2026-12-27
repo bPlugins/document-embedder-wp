@@ -55,7 +55,7 @@ class BPLDE_Functions {
                 else :
                 ?>
                 <!-- Document Grid Skeleton -->
-                <div class="bplDl-grid" style="grid-template-columns: repeat(<?php echo esc_attr( isset( $form_data['documentLibrary']['docsViewPerRow'] ) ? $form_data['documentLibrary']['docsViewPerRow'] : 3 ); ?> , minmax(0, 1fr));">
+                <div class="bplDl-grid" style="grid-template-columns: repeat(<?php echo absint( max( 1, absint( isset( $form_data['documentLibrary']['docsViewPerRow'] ) ? $form_data['documentLibrary']['docsViewPerRow'] : 3 ) ) ); ?> , minmax(0, 1fr));">
                     <?php
                     $items_count = isset( $form_data['documentLibrary']['docItems'] ) && is_array( $form_data['documentLibrary']['docItems'] ) ? count( $form_data['documentLibrary']['docItems'] ) : 0;
                     for ( $i = 0; $i < $items_count; $i++ ) : ?>

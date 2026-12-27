@@ -5,19 +5,18 @@ import "./Choice.scss";
 
 /**
  * A titled segmented control for picking one of a few options, built from the
- * same SegmentTabs the settings tabs use. Locked like the other fields: when
- * isPremium is false a click opens the Pro modal instead of changing anything.
+ * same SegmentTabs the settings tabs use.
  */
-const Choice = ({ title, help, options = [], value, onChange, isPremium = true, openProModal = () => {}, icon = null }) => (
+const Choice = ({ title, help, options = [], value, onChange, icon = null }) => (
   <div className="bpldl-choice">
-    <SectionTitle title={title} icon={icon || <Settings />} isPremium={isPremium} />
+    <SectionTitle title={title} icon={icon || <Settings />} />
     {/* Control and help in one box, so the editor's "label | control" row keeps two columns. */}
-    <div className="bpldl-choice__control" style={{ opacity: isPremium ? 1 : 0.4 }}>
+    <div className="bpldl-choice__control">
       <SegmentTabs
         className="bpldl-choice__tabs"
         tabs={options.map((o) => ({ id: o.value, label: o.label }))}
         activeTab={value}
-        onChange={(next) => (isPremium ? onChange(next) : openProModal())}
+        onChange={(next) => onChange(next)}
       />
       {help && <p className="bpldl-choice__help">{help}</p>}
     </div>

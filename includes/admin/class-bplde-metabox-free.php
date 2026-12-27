@@ -265,7 +265,7 @@ if (!class_exists('BPLDE_Metabox_Free')) {
                         'id' => '_de_download_limit',
                         'type' => 'select',
                         'title' => esc_html__("Download Limit", 'document-emberdder'),
-                        'desc' => esc_html__('Limit the number of downloads allowed per user IP address.', 'document-emberdder'),
+                        'desc' => esc_html__("Limit how many times each visitor can download the file. While a limit is set, a one-way hash of the visitor's IP address is saved with each download.", 'document-emberdder'),
                         'options' => [
                             '0' => 'No Limit',
                             '1' => '1',
@@ -281,9 +281,7 @@ if (!class_exists('BPLDE_Metabox_Free')) {
                             __('View Access Control — gate the viewer by login status or role', 'document-emberdder'),
                             __('Download Access Control by login status or specific roles', 'document-emberdder'),
                             __('Allowed Roles (View) — pick exactly who can open the document', 'document-emberdder'),
-                            __('Dedicated Leads Dashboard & stats tracking', 'document-emberdder'),
                             __('Custom Restricted Message shown in place of the viewer', 'document-emberdder'),
-                            __('One-click lead data export to CSV', 'document-emberdder'),
                             __('Secure Document Delivery', 'document-emberdder') . ' <span class="bplde-pdf-only-badge">' . __('PDF only', 'document-emberdder') . '</span>',
                         ),
                         __('Permissions & Downloads', 'document-emberdder')
@@ -306,7 +304,6 @@ if (!class_exists('BPLDE_Metabox_Free')) {
                             __('Interactive Overlays', 'document-emberdder') . ' <span class="bplde-pdf-only-badge">' . __('PDF only', 'document-emberdder') . '</span> — ' . __('unlimited notes, highlights, links and calls-to-action', 'document-emberdder'),
                             __('Lazy Load documents to speed up page load time', 'document-emberdder'),
                             __('Per-overlay Page picker to target the exact page', 'document-emberdder'),
-                            __('Google View Fallback for failed viewer loads', 'document-emberdder'),
                             __('Percentage-based Position and Size that stay aligned at any zoom', 'document-emberdder'),
                             __('Link URL to turn any overlay into a clickable area', 'document-emberdder'),
                             __('Rich Content box with safe HTML for notes and calls-to-action', 'document-emberdder'),

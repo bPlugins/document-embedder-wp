@@ -4,10 +4,25 @@ import { createRoot } from "react-dom";
 import Viewer from "./components/Common/Viewer";
 import "./style.scss";
 
-// Actually mount a single embed container. Extracted so both the immediate and the
-// lazy (IntersectionObserver) paths run the exact same code.
+// Printed by PHP next to this script (class-bplde-blocks.php). Never read it from the block's
+// markup: anyone who can write a post can type data-* attributes, and this becomes an iframe src.
+//
+// Pages cached before 2.5.4 lack that value, so it is then taken from this script's own address.
+// Checked to be a real <script>: an element named "currentScript" in a post would shadow it.
+const ownScript = document.currentScript;
+const ownUrl =
+  ownScript instanceof HTMLScriptElement
+    ? ownScript.src.match(/^(https?:\/\/[^?#]+\/)build\/blocks\/document-embed\/view\.js(?:[?#]|$)/)?.[1]
+    : "";
+
+const getPluginUrl = () => {
+  const url = window.bpldeEmbed?.pluginUrl;
+  return typeof url === "string" ? url : ownUrl || "";
+};
+
+// Mount a single embed container.
 const mountEmbed = (block) => {
-  // Defensive: never double-mount (immediate + IO paths, or repeated init() calls).
+  // Defensive: never double-mount (repeated init() calls).
   if (block.hasAttribute('data-bplde-initialized')) {
      return;
   }
@@ -32,7 +47,6 @@ const mountEmbed = (block) => {
           userData = JSON.parse(block.dataset.user);
       }
 
-      const pluginUrl = block.dataset.pluginUrl || "";
       const postId = parseInt(block.dataset.postId || 0, 10);
 
       const root = createRoot(block);
@@ -40,7 +54,7 @@ const mountEmbed = (block) => {
         <Viewer
           attributes={attributes}
           userData={userData}
-          pluginUrl={pluginUrl}
+          pluginUrl={getPluginUrl()}
           postId={postId}
           id={block.id}
         />
@@ -58,35 +72,7 @@ const init = (container = document) => {
        return;
     }
 
-    // Peek at attributes just to decide immediate vs. lazy mount. mountEmbed re-parses;
-    // if this fails, fall back to immediate mount so nothing silently disappears.
-    let lazyLoad = false;
-    try {
-        const raw = block.dataset.attributes || (block.querySelector("[data-attributes]")?.dataset.attributes);
-        if (raw) {
-            const attrs = JSON.parse(raw);
-            lazyLoad = attrs?.performance?.lazyLoad === true;
-        }
-    } catch (e) {
-        lazyLoad = false;
-    }
-
-    if (!lazyLoad || typeof IntersectionObserver === "undefined") {
-        mountEmbed(block); // existing behavior, unchanged
-        return;
-    }
-
-    // Lazy: mount only once it scrolls near the viewport. One-shot, per-instance observer.
-    const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                mountEmbed(entry.target);
-                obs.unobserve(entry.target);
-            }
-        });
-    }, { rootMargin: "200px" });
-
-    observer.observe(block);
+    mountEmbed(block);
   });
 };
 

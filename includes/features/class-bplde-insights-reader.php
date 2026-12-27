@@ -49,7 +49,7 @@ if (!class_exists('BPLDE\Model\InsightsReader')) {
                 'trackingEnabled' => Insights::tracking_enabled(),
                 'today'           => $today,
                 'firstDay'        => self::first_day($doc),
-                'recorded'        => self::recorded_history($doc),
+                'keepHistory'     => Insights::keep_history(),
                 'summary'         => self::summary($today, $today, $doc),
                 'documents'       => $doc ? [] : self::documents($today, $today, 20),
                 'doc'             => $doc ? self::describe([$doc])[$doc] : null,
@@ -106,21 +106,6 @@ if (!class_exists('BPLDE\Model\InsightsReader')) {
             $day = $wpdb->get_var($wpdb->prepare('SELECT MIN(day) FROM %i WHERE 1=1', $table) . self::doc_clause($doc));
 
             return $day ? $day : null;
-        }
-
-        /**
-         * Days already recorded before today: what a licence would read back. Counted with
-         * COUNT(DISTINCT day), so idle weeks are not promised as history.
-         */
-        public static function recorded_history($doc = '')
-        {
-            global $wpdb;
-
-            $table = InsightsSchema::stats_table();
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- custom table, clauses prepared
-            $days = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(DISTINCT day) FROM %i WHERE day < %s', $table, self::today()) . self::doc_clause($doc));
-
-            return ['days' => $days, 'firstDay' => self::first_day($doc)];
         }
 
         /** Where a range really starts: never before counting began. */
@@ -438,14 +423,13 @@ if (!class_exists('BPLDE\Model\InsightsReader')) {
                 return [];
             }
 
-            $table        = InsightsSchema::origins_table();
-            $placeholders = implode(',', array_fill(0, count($keys), '%s'));
+            $table = InsightsSchema::origins_table();
 
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table
             $rows = $wpdb->get_results(
-                $wpdb->prepare( // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $placeholders contains only literal %s tokens; dynamic count is correct
+                $wpdb->prepare(
                     'SELECT doc_key, origin_post_id, SUM(views) AS v FROM %i
-                     WHERE doc_key IN (' . $placeholders . ') GROUP BY doc_key, origin_post_id ORDER BY v DESC',
+                     WHERE doc_key IN (' . implode(',', array_fill(0, count($keys), '%s')) . ') GROUP BY doc_key, origin_post_id ORDER BY v DESC',
                     array_merge([$table], $keys)
                 ),
                 ARRAY_A

@@ -753,8 +753,7 @@ if (!class_exists('BPLDE\Abilities\Abilities')) {
                 $fields[] = [
                     'type'    => 'notice',
                     'style'   => 'warning',
-                    'content' => esc_html__('Requires WordPress 6.9 or newer', 'document-emberdder')
-                        . '<style>.bplde-ai-unsupported{opacity:.5;pointer-events:none;}</style>',
+                    'content' => esc_html__('Requires WordPress 6.9 or newer', 'document-emberdder'),
                 ];
             }
 
@@ -792,19 +791,7 @@ if (!class_exists('BPLDE\Abilities\Abilities')) {
         /** Banner at the top of the section linking to the feature video. Insights "Deep Teal" tokens, square corners. */
         private static function intro_video()
         {
-            return '<style>'
-                . '.bplde-ai-intro{display:flex;align-items:center;gap:16px;padding:16px 18px;background:#f8fbfa;border:1px solid #d5e0dd;border-left:3px solid #0f766e}'
-                . '.bplde-ai-intro__play{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:#0f766e;color:#fff}'
-                . '.bplde-ai-intro__play .dashicons{width:26px;height:26px;font-size:26px}'
-                . '.bplde-ai-intro__text{flex:1;min-width:0}'
-                . '.bplde-ai-intro__text strong{display:block;margin-bottom:2px;font-size:14px;color:#0f1f1b}'
-                . '.bplde-ai-intro__text span{font-size:13px;color:#3f5750}'
-                . '.bplde-ai-intro__btn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;background:#0f766e;color:#fff;font-size:13px;font-weight:600;text-decoration:none}'
-                . '.bplde-ai-intro__btn:hover,.bplde-ai-intro__btn:focus{background:#0b5a54;color:#fff}'
-                . '.bplde-ai-intro__btn .dashicons{width:16px;height:16px;font-size:16px}'
-                . '@media (max-width:782px){.bplde-ai-intro{flex-wrap:wrap}}'
-                . '</style>'
-                . '<div class="bplde-ai-intro">'
+            return '<div class="bplde-ai-intro">'
                 . '<span class="bplde-ai-intro__play" aria-hidden="true"><span class="dashicons dashicons-controls-play"></span></span>'
                 . '<div class="bplde-ai-intro__text"><strong>' . esc_html__("Don't know what this feature is about?", 'document-emberdder') . '</strong>'
                 . '<span>' . esc_html__('Watch a 2-minute video on how AI assistants like Claude read your documents, stats and leads.', 'document-emberdder') . '</span></div>'

@@ -1,5 +1,6 @@
 import React from "react";
 import { X } from "lucide-react";
+import { getDropboxFileUrl } from "../../../../utils/dropboxUrl";
 
 // Strip the query string / hash before reading the extension so "file.pdf?ver=2" is still
 // detected as a PDF instead of falling through to the generic branch.
@@ -82,7 +83,9 @@ const PdfPreview = ({ doc }) => {
   );
 };
 
-const renderPreview = (doc) => {
+const renderPreview = (item) => {
+  // A Dropbox shared link is a page; preview the file behind it.
+  const doc = { ...item, url: getDropboxFileUrl(item.url) || item.url };
   const type = fileType(doc.url);
   const url = doc.url;
 

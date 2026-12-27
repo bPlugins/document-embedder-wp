@@ -33,7 +33,6 @@ if ( ! class_exists( 'DefaultArgs' ) ) {
                 'download'           => true,
                 'downloadButtonText' => 'Download File',
                 'googleDrive'        => false,
-                'disablePopout'      => false,
             ];
         }
     }

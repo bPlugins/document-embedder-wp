@@ -12,8 +12,6 @@ const Border = ({
     width: "1px",
   },
   onChange,
-  isPremium = true,
-  openProModal,
 }) => {
   const parseWidth = (val) => parseInt(val?.replace("px", "") || "1");
 
@@ -32,18 +30,15 @@ const Border = ({
 
   const handleWidthChange = (e) => {
     const val = e.target.value;
-    if (!isPremium) return openProModal?.();
     setBorderWidth(val);
   };
 
   const handleStyleChange = (e) => {
     const val = e.target.value;
-    if (!isPremium) return openProModal?.();
     setBorderStyle(val);
   };
 
   const handleColorChange = (color) => {
-    if (!isPremium) return openProModal?.();
     setBorderColor(color);
   };
 
@@ -60,9 +55,9 @@ const Border = ({
 
   return (
     <div className="border-field">
-      <SectionTitle title={title} icon={<BorderIcon />} isPremium={isPremium} />
+      <SectionTitle title={title} icon={<BorderIcon />} />
 
-      <div className="border-controls" style={{ opacity: isPremium ? 1 : 0.4 }}>
+      <div className="border-controls">
         <div className="border-width">
           <label className="field-label">Width</label>
           <input
@@ -79,8 +74,6 @@ const Border = ({
             label="Color"
             value={borderColor}
             onChange={handleColorChange}
-            isPremium={isPremium}
-            openProModal={openProModal}
           />
         </div>
 

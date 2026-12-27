@@ -124,7 +124,7 @@ const DocumentSource = ({ attributes, setAttributes }) => {
 
       <Notice status="premium" isIcon={true}>
         {__(
-          "Skip the manual uploads — embed directly from Google Drive, Dropbox and Box with one click. The cloud document picker is available in Document Embedder Pro.",
+          "Shared links from Google Drive, Dropbox and Box work here for free. Document Embedder Pro also lets you browse those accounts and pick files directly.",
           "document-emberdder"
         )}
       </Notice>

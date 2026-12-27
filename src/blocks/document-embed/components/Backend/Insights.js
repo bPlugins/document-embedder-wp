@@ -7,22 +7,6 @@ import { dayLabel, num } from "../../../../admin/insights/api";
 
 const FETCH_DELAY = 600;
 
-const Sparkline = ({ values, example = false }) => {
-  const w = 240;
-  const h = 40;
-  const top = Math.max(1, ...values);
-  const points = values.map((v, i) => `${((i / Math.max(1, values.length - 1)) * w).toFixed(1)},${(h - 4 - (v / top) * (h - 8)).toFixed(1)}`).join(" ");
-
-  return (
-    <svg className={`bplde-ins-panel__spark${example ? " is-example" : ""}`} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true">
-      <polyline points={points} fill="none" stroke="#0d9488" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-    </svg>
-  );
-};
-
-// A smooth example shape for the locked panel; no figure for a past day reaches a free build.
-const EXAMPLE = Array.from({ length: 14 }, (_, i) => 0.5 + 0.3 * Math.sin(i / 2.2) + 0.1 * Math.sin(i * 1.3));
-
 const Stat = ({ value, label, tone }) => (
   <div className={`bplde-ins-panel__stat is-${tone}`}>
     <span className="bplde-ins-panel__label">{label}</span>
@@ -70,6 +54,8 @@ const Insights = ({ attributes }) => {
 
   const provenance = !config.enabled
     ? __("Counting is switched off in Settings.", "document-emberdder")
+    : firstDay && !today?.keepHistory
+    ? __("Counting is on. Resets at midnight, site time.", "document-emberdder")
     : firstDay
     ? sprintf(
         /* translators: %s: date counting began. */
@@ -93,22 +79,20 @@ const Insights = ({ attributes }) => {
         </div>
         <Note>{provenance}</Note>
 
-        <a className="bplde-ins-panel__locked" href={config.pricingUrl} target="_blank" rel="noopener noreferrer">
-          <span className="bplde-ins-panel__locked-head">
-            <span className="bplde-ins-panel__locked-tag">
-              <svg viewBox="0 0 9 11" width="9" height="11" aria-hidden="true">
-                <path d="M2 4.5V3.2a2.5 2.5 0 0 1 5 0v1.3" fill="none" stroke="currentColor" strokeWidth="1.2" />
-                <rect x="1" y="4.5" width="7" height="5.5" fill="currentColor" />
-              </svg>
-              {__("Recording now", "document-emberdder")}
-            </span>
-            <span className="bplde-ins-panel__example">{__("Example", "document-emberdder")}</span>
-          </span>
-          <Sparkline values={EXAMPLE} example />
-          <span className="bplde-ins-panel__locked-text">
-            {__("Yesterday and earlier are being recorded in your own database. Pro reads them back as 30-day totals, a daily chart, your best-performing documents and a CSV export.", "document-emberdder")}
-          </span>
-        </a>
+        <Note>
+          {today.keepHistory
+            ? __("Earlier days are kept in your own database. Document Embedder Pro, a separate plugin, adds reports for them: date ranges, a daily chart, top documents and CSV export.", "document-emberdder")
+            : __("Only today's figures are kept. Document Embedder Pro, a separate plugin, adds history from the day you install it: date ranges, a daily chart, top documents and CSV export.", "document-emberdder")}
+        </Note>
+        <Note>
+          <a href={config.settingsUrl} target="_blank" rel="noopener noreferrer">
+            {__("Insights settings", "document-emberdder")}
+          </a>
+          {" | "}
+          <a href={config.pricingUrl} target="_blank" rel="noopener noreferrer">
+            {__("See what Pro adds", "document-emberdder")}
+          </a>
+        </Note>
 
         <a className="bplde-ins-panel__open" href={open} target="_blank" rel="noopener noreferrer">
           {__("Open in Insights", "document-emberdder")}

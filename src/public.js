@@ -2,54 +2,6 @@
 import "./public.css";
 
 document.addEventListener("DOMContentLoaded", function () {
-  const docs = document.querySelectorAll(".ppv_container");
-
-  Object.values(docs).map((doc) => {
-    const isLightbox = Boolean(doc.dataset.lightbox);
-    const ppvLightBoxEl = document.querySelector(".ppv-lightbox-overlay");
-    const lightCloseBtn = doc.querySelector(".bplde-lightbox-close");
-    if (isLightbox) {
-      const lightBtn = doc.querySelector(".ppv-lightbox-btn");
-      lightBtn &&
-        lightBtn.addEventListener("click", function () {
-          ppvLightBoxEl.classList.add("open");
-          loadFrameIfNotLoaded(doc);
-        });
-      lightCloseBtn &&
-        lightCloseBtn.addEventListener("click", function () {
-          ppvLightBoxEl.classList.remove("open");
-        });
-    } else {
-      loadFrameIfNotLoaded(doc);
-    }
-  });
-
-  function loadFrameIfNotLoaded(doc) {
-    if (!doc) return false;
-    const iframe = doc.querySelector("iframe:not(.pdfp_library)");
-    const ppvLoading = doc.querySelector(".ppv-lightbox-loading");
-    const loader = doc.querySelector(".ppv-loading");
-
-    if (iframe) {
-      iframe.addEventListener("load", function() {
-        if (ppvLoading) ppvLoading.style.display = "none";
-        if (loader) loader.style.display = "none";
-      });
-      // Fallback in case load event already fired or fails to fire
-      setTimeout(() => {
-        if (ppvLoading) ppvLoading.style.display = "none";
-        if (loader) loader.style.display = "none";
-      }, 3000);
-    } else {
-      if (ppvLoading) {
-        ppvLoading.style.display = "none";
-      }
-      if (loader) {
-        loader.style.display = "none";
-      }
-    }
-  }
-
   // Handle direct download tracking
   const directDownloads = document.querySelectorAll('.ppv-direct-download');
   directDownloads.forEach(btn => {

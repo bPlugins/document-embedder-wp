@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "bplde/document-embed",
-  "version": "2.5.1",
+  "version": "2.5.4",
   "title": "Document Embed",
   "category": "common",
   "icon": "media-document",
@@ -30,17 +30,7 @@
       "default": {
         "doc": "",
         "viewer": "default",
-        "googleDrive": false,
-        "enableFullscreen": false,
-        "onDemandRendering": false,
-        "fullscreenNewTab": false,
-        "readerMode": false,
-        "toggleThumbnails": false,
-        "sidebarOpen": false,
-        "loadLatestVersion": false,
-        "hrScrollbar": false,
-        "initialPage": 1,
-        "defaultZoom": ""
+        "googleDrive": false
       }
     },
     "toolbar": {
@@ -48,10 +38,7 @@
       "default": {
         "showName": false,
         "download": false,
-        "_de_download_position": "toolbar",
-        "theme": "dark",
-        "toolbar_bg_color": "#343434",
-        "toolbar_text_color": "#ffffff"
+        "_de_download_position": "toolbar"
       }
     },
     "displayDimensions": {
@@ -71,10 +58,7 @@
     },
     "securityRestrictions": {
       "type": "object",
-      "default": {
-        "disablePopout": false,
-        "loading_icon": false
-      }
+      "default": {}
     },
     "downloadManagement": {
       "type": "object",
@@ -83,35 +67,16 @@
         "_de_download_behavior": "download",
         "_de_download_filename": "",
         "_de_download_show_count": false,
-        "_de_download_limit": 0,
-        "_de_download_access": "everyone",
-        "_de_download_access_roles": [],
-        "_de_download_access_message": "Access Denied",
-        "_de_email_gate": false
+        "_de_download_limit": 0
       }
     },
     "lightbox": {
       "type": "object",
-      "default": {
-        "lightbox": false,
-        "lightbox_btn_text": "View Document",
-        "lightbox_btn_color": "#ffffff",
-        "lightbox_btn_background": "#333333",
-        "lightbox_btn_size": "medium",
-        "lightbox_trigger_type": "button",
-        "lightbox_trigger_selector": "",
-        "lightbox_trigger_image": "",
-        "lightbox_trigger_image_width": "300px",
-        "lightbox_trigger_image_height": "auto",
-        "lightbox_trigger_image_radius": "8px",
-        "lightbox_trigger_image_align": "left",
-        "lightbox_trigger_image_fit": "cover"
-      }
+      "default": {}
     },
     "performance": {
       "type": "object",
       "default": {
-        "lazyLoad": false,
         "gviewFallback": true
       }
     },

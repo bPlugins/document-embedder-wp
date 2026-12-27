@@ -586,18 +586,6 @@ $de-warn: #b45309;
     font-variant-numeric: tabular-nums;
   }
 
-  .bplde-ins-panel__spark {
-    display: block;
-    width: 100%;
-    height: 40px;
-    margin-top: 10px;
-
-    &.is-example {
-      filter: blur(1.5px);
-      opacity: 0.6;
-    }
-  }
-
   .bplde-ins-panel__more {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -630,59 +618,6 @@ $de-warn: #b45309;
     background: linear-gradient(90deg, #eef3f1 0%, #e2eae7 50%, #eef3f1 100%);
     background-size: 200% 100%;
     animation: bplde-ins-panel-shimmer 1.2s ease-in-out infinite;
-  }
-
-  .bplde-ins-panel__locked {
-    display: block;
-    text-decoration: none;
-    width: 100%;
-    margin-top: 12px;
-    padding: 10px 12px 12px;
-    border: 1px dashed #bfd0cc;
-    background: var(--ins-tint);
-    text-align: left;
-    cursor: pointer;
-
-    &:hover,
-    &:focus-visible {
-      border-color: var(--ins-accent-deep);
-      outline: 0;
-    }
-  }
-
-  .bplde-ins-panel__locked-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .bplde-ins-panel__locked-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 2px 7px;
-    background: #a3e635;
-    color: #1a2e05;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .bplde-ins-panel__example {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ins-ink-3);
-  }
-
-  .bplde-ins-panel__locked-text {
-    display: block;
-    margin-top: 8px;
-    font-size: 12px;
-    line-height: 1.5;
-    color: var(--ins-ink-2);
   }
 
   .bplde-ins-panel__open {

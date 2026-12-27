@@ -5,27 +5,20 @@ import SectionTitle from "../../Components/Shared/Shared/SectionTitle";
 const Text = ({
   value = "",
   onChange = () => {},
-  isPremium = true,
-  openProModal = () => {},
   title = "Text Control",
   placeholder = "Enter Title",
   help = "",
 }) => {
   const handleChange = (e) => {
-    if (!isPremium) {
-      openProModal();
-      return;
-    }
     onChange(e.target.value);
   };
 
   return (
     <div className="bpl-text-field">
-      <SectionTitle title={title} icon={<TextIcon />} isPremium={isPremium} />
+      <SectionTitle title={title} icon={<TextIcon />} />
 
       <div
         className="input-field-wrapper"
-        style={{ opacity: isPremium ? 1 : 0.4 }}
       >
         <input
           type="text"

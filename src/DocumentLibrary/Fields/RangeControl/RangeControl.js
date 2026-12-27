@@ -3,8 +3,6 @@ import { Settings } from "../../Utils/icons";
 import SectionTitle from "../../Components/Shared/Shared/SectionTitle";
 
 const RangeControl = ({
-  isPremium = true,
-  openProModal = () => {},
   value = 30,
   min = 1,
   max = 100,
@@ -15,10 +13,6 @@ const RangeControl = ({
   step = 1,
 }) => {
   const handleChange = (e) => {
-    if (!isPremium) {
-      openProModal();
-      return;
-    }
     onChange(parseFloat(e.target.value));
   };
 
@@ -27,10 +21,9 @@ const RangeControl = ({
       <SectionTitle
         title={title}
         icon={fieldIcon || <Settings />}
-        isPremium={isPremium}
       />
 
-      <div className="range-wrapper" style={{ opacity: isPremium ? 1 : 0.4 }}>
+      <div className="range-wrapper">
         <div className="range-input">
           <div className="range-container">
             <input

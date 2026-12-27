@@ -36,7 +36,7 @@ const ViewerFeatures = () => {
       <PremiumPanel
         title={__("Advanced Viewer Controls", "document-emberdder")}
         description={__("Upgrade to PRO to unlock advanced viewing capabilities for the Custom PDF, Flipbook, and Slider viewers.", "document-emberdder")}
-        pricingUrl={window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=document-emberdder-pricing") : ""}
+        pricingUrl={window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=bplde-dashboard#/pricing") : ""}
       >
         <ul style={{ paddingLeft: "20px", marginTop: "10px", marginBottom: "15px", listStyleType: "disc", fontSize: "13px", color: "#555" }}>
           <li>{__("Reader Mode (Minimalist View)", "document-emberdder")}</li>

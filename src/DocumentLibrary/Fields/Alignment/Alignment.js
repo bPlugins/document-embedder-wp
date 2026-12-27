@@ -5,18 +5,12 @@ import SectionTitle from "../../Components/Shared/Shared/SectionTitle";
 const Alignment = ({
   value = "left",
   onChange,
-  isPremium = true,
-  openProModal,
   title = "Alignment",
   positions = [],
 }) => {
   const handleClick = (posValue, e) => {
     e.stopPropagation();
-    if (!isPremium) {
-      openProModal?.();
-    } else {
-      onChange?.(posValue);
-    }
+    onChange?.(posValue);
   };
 
   return (
@@ -24,12 +18,10 @@ const Alignment = ({
       <SectionTitle
         title={title}
         icon={<AlignmentIcon />}
-        isPremium={isPremium}
       />
 
       <div
         className="positioning-wrapper"
-        style={{ opacity: isPremium ? 1 : 0.4 }}
       >
         <div className="position-options">
           {positions.map((pos) => (

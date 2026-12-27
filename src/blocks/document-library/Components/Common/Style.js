@@ -1,8 +1,8 @@
 import {
   getBorderBoxCSS,
-  getBoxCSS,
   getTypoCSS,
 } from "../../../../../../bpl-tools/utils/getCSS";
+import { cssAlign, cssBox, cssColor, cssIdent, cssNumber, safeBorder, safeTypo } from "../../../../utils/safeCss";
 import { defaultValues, normalizeKeys } from "../../../../DocumentLibrary/Utils/options";
 
 const Style = ({ settingsData: rawSettingsData, id, template = "grid" }) => {
@@ -19,7 +19,7 @@ const Style = ({ settingsData: rawSettingsData, id, template = "grid" }) => {
   const { displayIcon, displaySize, displayDate } = options;
   const { header } = styles;
 
-  const blockWrapper = `#${id}`;
+  const blockWrapper = `#${cssIdent(id)}`;
   const fullContainer = `${blockWrapper} .bplDl-container`;
   const topHeader = `${fullContainer} .bplDl-header`;
   const headerTitle = `${topHeader} .bplDl-title`;
@@ -46,42 +46,42 @@ const Style = ({ settingsData: rawSettingsData, id, template = "grid" }) => {
   const list = settingsData?.templates?.list || {};
   const rowActions = `${content} .bplDl-row-actions`;
   const listRow = `${content} .bplDl-list-row`;
-  const listRadius = Number.isFinite(Number(list.borderRadius)) && list.borderRadius !== "" ? Number(list.borderRadius) : 10;
+  const listRadius = cssNumber(list.borderRadius, 10);
 
   const listCSS = `
     ${rowActions} .bplDl-download-btn {
-      color: ${downloadButton.textColor.normal};
-      background: ${downloadButton.bgColor.normal};
+      color: ${cssColor(downloadButton.textColor.normal)};
+      background: ${cssColor(downloadButton.bgColor.normal)};
     }
     ${rowActions} .bplDl-download-btn:hover {
-      color: ${downloadButton.textColor.hover};
-      background: ${downloadButton.bgColor.hover};
+      color: ${cssColor(downloadButton.textColor.hover)};
+      background: ${cssColor(downloadButton.bgColor.hover)};
     }
     ${rowActions} .bplDl-view-btn {
-      color: ${viewButton.textColor.normal};
-      background: ${viewButton.bgColor.normal};
+      color: ${cssColor(viewButton.textColor.normal)};
+      background: ${cssColor(viewButton.bgColor.normal)};
     }
     ${rowActions} .bplDl-view-btn:hover {
-      color: ${viewButton.textColor.hover};
-      background: ${viewButton.bgColor.hover};
+      color: ${cssColor(viewButton.textColor.hover)};
+      background: ${cssColor(viewButton.bgColor.hover)};
     }
     ${content} .bplDl-list,
     ${content} .bplDl-list-row {
-      border-color: ${list.dividerColor || "#e5e7eb"};
+      border-color: ${cssColor(list.dividerColor) || "#e5e7eb"};
     }
     ${content} .bplDl-list {
       border-radius: ${listRadius}px;
     }
     ${listRow} {
-      background: ${list.rowBg?.normal || "transparent"};
+      background: ${cssColor(list.rowBg?.normal) || "transparent"};
     }
     ${listRow}:hover {
-      background: ${list.rowBg?.hover || "transparent"};
+      background: ${cssColor(list.rowBg?.hover) || "transparent"};
     }
-    ${listRow} .bplDl-list-title { color: ${documentBox.fileNameColor.normal}; }
-    ${listRow}:hover .bplDl-list-title { color: ${documentBox.fileNameColor.hover}; }
-    ${listRow} .bplDl-list-meta { color: ${documentBox.sizeColor.normal}; }
-    ${listRow}:hover .bplDl-list-meta { color: ${documentBox.sizeColor.hover}; }
+    ${listRow} .bplDl-list-title { color: ${cssColor(documentBox.fileNameColor.normal)}; }
+    ${listRow}:hover .bplDl-list-title { color: ${cssColor(documentBox.fileNameColor.hover)}; }
+    ${listRow} .bplDl-list-meta { color: ${cssColor(documentBox.sizeColor.normal)}; }
+    ${listRow}:hover .bplDl-list-meta { color: ${cssColor(documentBox.sizeColor.hover)}; }
   `;
   
 
@@ -90,30 +90,30 @@ const Style = ({ settingsData: rawSettingsData, id, template = "grid" }) => {
       <style
         dangerouslySetInnerHTML={{
           __html: `
-          ${getTypoCSS("", header?.title.typo)?.googleFontLink}
-          ${getTypoCSS("", header?.description.typo)?.googleFontLink}
-          ${getTypoCSS(`${headerTitle}`, header?.title.typo).styles}
-          ${getTypoCSS(`${headerDescription}`, header?.description.typo).styles}
+          ${getTypoCSS("", safeTypo(header?.title.typo))?.googleFontLink}
+          ${getTypoCSS("", safeTypo(header?.description.typo))?.googleFontLink}
+          ${getTypoCSS(`${headerTitle}`, safeTypo(header?.title.typo)).styles}
+          ${getTypoCSS(`${headerDescription}`, safeTypo(header?.description.typo)).styles}
 
           ${topHeader} {
             display: ${settingsHeader.isDisplayHeader ? "block" : "none"};
-            background: ${header.bgColor};
-            text-align: ${settingsHeader.textAlign};
+            background: ${cssColor(header.bgColor)};
+            text-align: ${cssAlign(settingsHeader.textAlign)};
           }
           ${headerTitle} {
-            color: ${header.title.color};  
+            color: ${cssColor(header.title.color)};  
           }
           ${headerDescription} {
-            color: ${header.description.color};  
+            color: ${cssColor(header.description.color)};  
           }
           ${content} {
-            background: ${documentLibrary.bgColor};
-            padding: ${getBoxCSS(documentLibrary?.padding)};
+            background: ${cssColor(documentLibrary.bgColor)};
+            padding: ${cssBox(documentLibrary?.padding)};
           }
           ${toolbar} {
             ${isDisplayToolbar ? "" : "display: none"};
-            padding: ${getBoxCSS(toolbarBox?.padding)};
-            background: ${toolbarBox?.bgColor};
+            padding: ${cssBox(toolbarBox?.padding)};
+            background: ${cssColor(toolbarBox?.bgColor)};
           }
           ${searchBox} {
             ${isDisplaySearchBox ? "" : "display: none"};
@@ -125,66 +125,66 @@ const Style = ({ settingsData: rawSettingsData, id, template = "grid" }) => {
             ${isDisplaySortBy ? "" : "display: none"};
           }
           ${documentGrid} {
-            grid-template-columns: repeat(${docsViewPerRow},  minmax(0, 1fr));
-            gap: ${documentLibrary?.rowGap}px;
+            grid-template-columns: repeat(${cssNumber(docsViewPerRow, 3)},  minmax(0, 1fr));
+            gap: ${cssNumber(documentLibrary?.rowGap, 20)}px;
           }
           ${docBox} {
-            background: ${documentBox.bgColor.normal};
-            padding: ${getBoxCSS(documentBox?.padding)};
-            ${getBorderBoxCSS(documentBox?.border?.normal)};
-            border-radius: ${documentBox?.borderRadius}px;
+            background: ${cssColor(documentBox.bgColor.normal)};
+            padding: ${cssBox(documentBox?.padding)};
+            ${getBorderBoxCSS(safeBorder(documentBox?.border?.normal))};
+            border-radius: ${cssNumber(documentBox?.borderRadius, 10)}px;
           }
           ${docBox}:hover  {
-            background: ${documentBox.bgColor.hover};
-            ${getBorderBoxCSS(documentBox?.border?.hover)};
+            background: ${cssColor(documentBox.bgColor.hover)};
+            ${getBorderBoxCSS(safeBorder(documentBox?.border?.hover))};
           }
           ${fileIcon} {
             ${displayIcon ? "" : "display: none"};
-            color: ${documentBox.iconColor.normal};
+            color: ${cssColor(documentBox.iconColor.normal)};
           }
           ${fileNameEl} {
-            color: ${documentBox.fileNameColor.normal};
+            color: ${cssColor(documentBox.fileNameColor.normal)};
           }
           ${fileSizeEl} {
             ${displaySize ? "" : "display: none"};
-            color: ${documentBox.sizeColor.normal};
+            color: ${cssColor(documentBox.sizeColor.normal)};
           }
           ${fileDateEl} {
             ${displayDate ? "" : "display: none"};
-            color: ${documentBox.dateColor.normal};
+            color: ${cssColor(documentBox.dateColor.normal)};
           }
           ${docBox}:hover .bplDl-card-top svg{
-            color: ${documentBox.iconColor.hover};
+            color: ${cssColor(documentBox.iconColor.hover)};
           }
           ${docBox}:hover .bplDl-name {
-            color: ${documentBox.fileNameColor.hover};
+            color: ${cssColor(documentBox.fileNameColor.hover)};
           }
           ${docBox}:hover .bplDl-size {
-            color: ${documentBox.sizeColor.hover};
+            color: ${cssColor(documentBox.sizeColor.hover)};
           }
           ${docBox}:hover .bplDl-meta {
-            color: ${documentBox.dateColor.hover};
+            color: ${cssColor(documentBox.dateColor.hover)};
           }
           ${downloadBtnEl} {
             ${downloadButton.isDisplay ? "" : "display: none"};
-            color: ${downloadButton.textColor.normal};
-            background: ${downloadButton.bgColor.normal};
+            color: ${cssColor(downloadButton.textColor.normal)};
+            background: ${cssColor(downloadButton.bgColor.normal)};
           }
           ${downloadBtnEl}:hover {
-            color: ${downloadButton.textColor.hover};
-            background: ${downloadButton.bgColor.hover};
+            color: ${cssColor(downloadButton.textColor.hover)};
+            background: ${cssColor(downloadButton.bgColor.hover)};
           }
           ${downloadBtnEl}>span {
             ${downloadButton.isText ? "" : "display: none"};
           }
           ${viewBtnEl} {
             ${viewButton.isDisplay ? "" : "display: none"};
-            color: ${viewButton.textColor.normal};
-            background: ${viewButton.bgColor.normal};
+            color: ${cssColor(viewButton.textColor.normal)};
+            background: ${cssColor(viewButton.bgColor.normal)};
           }
           ${viewBtnEl}:hover {
-            color: ${viewButton.textColor.hover};
-            background: ${viewButton.bgColor.hover};
+            color: ${cssColor(viewButton.textColor.hover)};
+            background: ${cssColor(viewButton.bgColor.hover)};
           }
           ${viewBtnEl}>span {
             ${viewButton.isText ? "" : "display: none"};

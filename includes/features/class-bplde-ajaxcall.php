@@ -70,7 +70,7 @@ if ( ! class_exists( 'AJAXCall' ) ) {
             $output = fopen( 'php://output', 'w' );
             fputcsv( $output, ['ID', 'Name', 'Email', 'Document ID', 'Document Title', 'Downloaded At', 'IP Address'] );
 
-            foreach ( $leads as $lead ) {
+            foreach ( Functions::readable_lead_ips( $leads ) as $lead ) {
                 fputcsv( $output, array_map( [Functions::class, 'escape_csv_field'], $lead ) );
             }
 
@@ -80,6 +80,52 @@ if ( ! class_exists( 'AJAXCall' ) ) {
         }
 
         // --- Document Library Handlers ---
+
+        /**
+         * Decode the library settings JSON and sanitize every key and value in it.
+         *
+         * Public because filter_var() calls it.
+         *
+         * @param string $json Unslashed JSON from the library editor.
+         * @return array Clean settings; empty when the JSON is not an object or array.
+         */
+        public static function sanitize_settings_json( $json ) {
+            $settings = json_decode( $json, true );
+
+            return is_array( $settings ) ? self::sanitize_settings( $settings ) : [];
+        }
+
+        /**
+         * Recursively sanitize library settings.
+         *
+         * Numbers and booleans keep their type, and URLs go through esc_url_raw():
+         * sanitize_text_field() would turn false into '' and strip %20 from file names.
+         */
+        private static function sanitize_settings( array $settings ) {
+            $clean = [];
+
+            foreach ( $settings as $key => $val ) {
+                $key = preg_replace( '/[^a-zA-Z0-9_\-]/', '', $key );
+
+                if ( is_array( $val ) ) {
+                    $clean[$key] = self::sanitize_settings( $val );
+                    continue;
+                }
+
+                if ( filter_var( $val, FILTER_VALIDATE_URL ) ) {
+                    $val = esc_url_raw( $val );
+                } elseif ( ! is_numeric( $val ) && ! is_bool( $val ) ) {
+                    $val = sanitize_text_field( $val );
+                }
+
+                // FILTER_VALIDATE_URL rejects `javascript:alert(1)`, which then
+                // survives sanitize_text_field() untouched.
+                $clean[$key] = 'url' === $key ? Functions::safe_doc_url( $val ) : $val;
+            }
+
+            return $clean;
+        }
+
         public function bplde_save_document_library() {
             check_ajax_referer( 'bplde_nonce', 'nonce' );
 
@@ -89,39 +135,8 @@ if ( ! class_exists( 'AJAXCall' ) ) {
         
             $id       = isset( $_POST['id'] ) ? intval( $_POST['id'] ) : 0;
             $title    = isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : 'Untitled';
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- recursive sanitization applied via $sanitize_settings() below
-            $settings = isset( $_POST['settings'] ) ? json_decode( wp_unslash( $_POST['settings'] ), true ) : [];
-
-            // Deep validation & recursive sanitization of settings array
-            $sanitize_settings = function( $array ) use ( &$sanitize_settings ) {
-                if ( ! is_array( $array ) ) {
-                    return sanitize_text_field( $array );
-                }
-                $clean = [];
-                foreach ( $array as $key => $val ) {
-                    $clean_key = preg_replace( '/[^a-zA-Z0-9_\-]/', '', $key );
-                    if ( is_array( $val ) ) {
-                        $clean[$clean_key] = $sanitize_settings( $val );
-                    } else {
-                        if ( filter_var( $val, FILTER_VALIDATE_URL ) ) {
-                            $clean[$clean_key] = esc_url_raw( $val );
-                        } elseif ( is_numeric( $val ) ) {
-                            $clean[$clean_key] = $val;
-                        } elseif ( is_bool( $val ) ) {
-                            $clean[$clean_key] = $val;
-                        } else {
-                            $clean[$clean_key] = sanitize_text_field( $val );
-                        }
-                        // FILTER_VALIDATE_URL rejects `javascript:alert(1)`, which then
-                        // survives sanitize_text_field() untouched.
-                        if ( 'url' === $clean_key ) {
-                            $clean[$clean_key] = Functions::safe_doc_url( $clean[$clean_key] );
-                        }
-                    }
-                }
-                return $clean;
-            };
-            $settings = $sanitize_settings( $settings );
+            $settings = isset( $_POST['settings'] ) ? filter_var( wp_unslash( $_POST['settings'] ), FILTER_CALLBACK, ['options' => [__CLASS__, 'sanitize_settings_json']] ) : [];
+            $settings = is_array( $settings ) ? $settings : [];
 
             // The layout is free text in the JSON; only known layouts get stored.
             // A missing key is left missing, which the renderer reads as Grid.
@@ -264,7 +279,12 @@ if ( ! class_exists( 'AJAXCall' ) ) {
                     ] );
                 }
 
-                // Record in leads table for IP tracking
+                // The address is only needed to count downloads against a limit, so without one
+                // nothing is stored. A limit set on a block or shortcode is not in the document's
+                // own settings; the viewer reports it.
+                $has_limit = Functions::download_limit( $document_id ) > 0 || ! empty( $_POST['limited'] );
+
+                // Record the download in the leads table
                 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- direct insert to custom table
                 $wpdb->insert(
                     $wpdb->prefix . 'docembedder_leads',
@@ -274,7 +294,7 @@ if ( ! class_exists( 'AJAXCall' ) ) {
                         'document_id'    => $document_id,
                         'document_title' => get_the_title( $document_id ),
                         'downloaded_at'  => current_time( 'mysql' ),
-                        'ip_address'     => $ip
+                        'ip_address'     => $has_limit ? Functions::hash_download_ip( $document_id, $ip ) : '',
                     ],
                     ['%s', '%s', '%d', '%s', '%s', '%s']
                 );
