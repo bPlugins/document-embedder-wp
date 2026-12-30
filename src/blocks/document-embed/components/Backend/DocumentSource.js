@@ -44,7 +44,7 @@ const DocumentSource = ({ attributes, setAttributes }) => {
       initialOpen={true}
     >
       <InlineMediaUpload
-        className="mt10"
+        className="bPlMT10"
         label={__("Document File", "document-emberdder")}
         value={doc}
         types={[
@@ -66,7 +66,7 @@ const DocumentSource = ({ attributes, setAttributes }) => {
         placeholder={__("Enter URL or upload file", "document-emberdder")}
       />
 
-      <div className="mt10">
+      <div className="bPlMT10">
         <BtnGroup
           label={__("Viewer", "document-emberdder")}
           labelPosition="top"
@@ -124,7 +124,7 @@ const DocumentSource = ({ attributes, setAttributes }) => {
 
       <Notice status="premium" isIcon={true}>
         {__(
-          "Skip the manual uploads — embed directly from Google Drive, Dropbox and Box with one click. The cloud document picker is available in Document Embedder Pro.",
+          "Shared links from Google Drive, Dropbox and Box work here for free. Document Embedder Pro also lets you browse those accounts and pick files directly.",
           "document-emberdder"
         )}
       </Notice>

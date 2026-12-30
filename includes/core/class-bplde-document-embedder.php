@@ -33,6 +33,8 @@ if (!class_exists('BPLDE_Document_Embedder')) {
             add_action('add_meta_boxes', [$this, 'add_sidebar_cards']);
             add_filter('get_user_option_meta-box-order_ppt_viewer', [$this, 'release_sidebar_cards']);
 
+            // The de_* option names here are kept because existing sites already store them; renaming
+            // them would repeat finished migrations. New options use the bplde_ prefix.
             $db_ver = get_option('de_db_version', '0');
             if (version_compare($db_ver, BPLDE_VER, '<')) {
                 $this->ensure_table_exists();
@@ -72,7 +74,7 @@ if (!class_exists('BPLDE_Document_Embedder')) {
             }
 
             if (!class_exists('CSF')) {
-                require_once BPLDE_PLUGIN_PATH . 'vendor/Codestar/framework.php';
+                require_once BPLDE_PLUGIN_PATH . 'vendor/codestar-framework/codestar-framework.php';
             }
 
             class_exists('\BPLDE_Settings_Free');
@@ -339,10 +341,10 @@ if (!class_exists('BPLDE_Document_Embedder')) {
                 __('Flipbook hard cover, sound and auto play', 'document-emberdder'),
                 __('Email-gated downloads', 'document-emberdder'),
                 __('Interactive overlays on any page', 'document-emberdder'),
-                __('Print, copy and right-click protection', 'document-emberdder'),
+                __('Secure delivery for local PDFs', 'document-emberdder'),
                 __('Access limited by user role', 'document-emberdder'),
-                __('Google Drive, Dropbox and Box embeds', 'document-emberdder'),
-                __('Toolbar themes, zoom and lightbox', 'document-emberdder'),
+                __('Browse your Google Drive, Dropbox and Box accounts', 'document-emberdder'),
+                __('Toolbar themes, starting zoom and lightbox', 'document-emberdder'),
             ];
 
             $pricing_url = \BPLDE\Helper\Functions::pricing_url();

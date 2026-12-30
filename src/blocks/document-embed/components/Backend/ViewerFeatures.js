@@ -1,6 +1,6 @@
 import { PanelBody } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import { PremiumPanel, PremiumBadge } from "../../../../../../bpl-tools/ProControls";
+import { PremiumPanel, PremiumBadge, getPricingUrl } from "./Premium";
 
 const ViewerFeatures = () => {
   return (
@@ -35,8 +35,8 @@ const ViewerFeatures = () => {
     >
       <PremiumPanel
         title={__("Advanced Viewer Controls", "document-emberdder")}
-        description={__("Upgrade to PRO to unlock advanced viewing capabilities for the Custom PDF, Flipbook, and Slider viewers.", "document-emberdder")}
-        pricingUrl={window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=document-emberdder-pricing") : ""}
+        description={__("Document Embedder Pro adds more viewing controls for the Custom PDF, Flipbook and Slider viewers.", "document-emberdder")}
+        pricingUrl={getPricingUrl()}
       >
         <ul style={{ paddingLeft: "20px", marginTop: "10px", marginBottom: "15px", listStyleType: "disc", fontSize: "13px", color: "#555" }}>
           <li>{__("Reader Mode (Minimalist View)", "document-emberdder")}</li>

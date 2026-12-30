@@ -67,6 +67,76 @@ if (!class_exists('Functions')) {
         }
 
         /**
+         * A width or height as it may be printed in the page's CSS, or '' when it is not one.
+         *
+         * esc_html() leaves } and ; alone, so an unchecked size could end its declaration and add others, or restyle
+         * the whole page. The scripts apply the same check (src/utils/safeCss.js), because typed
+         * markup never passes through here.
+         *
+         * @param mixed $value Stored size: `80%`, `500`, `auto`, `calc(100vh - 80px)`.
+         * @param mixed $unit  Unit for a size stored without one.
+         * @return string
+         */
+        public static function css_size($value, $unit = 'px')
+        {
+            if (!is_string($value) && !is_int($value) && !is_float($value)) {
+                return '';
+            }
+
+            $size   = rtrim(trim((string) $value), "; \t\n\r");
+            $units  = 'px|%|em|rem|vw|vh|vmin|vmax|svw|svh|lvw|lvh|dvw|dvh|ch|ex|cm|mm|in|pt|pc';
+            $number = '(?:\d+|\d*\.\d+)';
+
+            if (preg_match('/^' . $number . '$/D', $size)) {
+                return $size . (is_string($unit) && preg_match('/^(?:' . $units . ')$/iD', $unit) ? $unit : 'px');
+            }
+            if (preg_match('/^' . $number . '(?:' . $units . ')$/iD', $size)
+                || in_array(strtolower($size), ['auto', 'min-content', 'max-content', 'fit-content', 'inherit', 'initial', 'unset'], true)) {
+                return $size;
+            }
+
+            // One whole calc()/min()/max()/clamp()/var() call: plain characters, balanced
+            // parentheses, no other function inside and no comment opener.
+            if (preg_match('/^(?:calc|min|max|clamp|var)(\((?:[^()]++|(?1))*\))$/iD', $size)
+                && preg_match('~^[\w%.,()+*/\s-]+$~D', $size)
+                && strpos($size, '/*') === false
+                && !preg_match('/(?<![\w-])(?!(?:calc|min|max|clamp|var)\()[\w-]+\(/i', $size)) {
+                return $size;
+            }
+
+            return '';
+        }
+
+        /**
+         * The `displayDimensions` attribute with every size checked. A size that fails is stored
+         * as '', which both the page and the viewer read as "not set".
+         *
+         * @param mixed $raw Block attribute.
+         * @return array
+         */
+        public static function sanitize_dimensions($raw)
+        {
+            $clean = [];
+            foreach (['width', 'height'] as $key) {
+                if (!is_array($raw) || !isset($raw[$key])) {
+                    continue;
+                }
+                if (!is_array($raw[$key])) {
+                    $clean[$key] = self::css_size($raw[$key]);
+                    continue;
+                }
+                $clean[$key] = [];
+                foreach (['desktop', 'tablet', 'mobile'] as $device) {
+                    if (isset($raw[$key][$device])) {
+                        $clean[$key][$device] = self::css_size($raw[$key][$device], isset($raw[$key]['unit']) ? $raw[$key]['unit'] : 'px');
+                    }
+                }
+            }
+
+            return $clean;
+        }
+
+        /**
          * The `flipbook` block attribute for a document, from its `ppv` meta.
          *
          * @param int $id Document (ppt_viewer) post id.
@@ -196,6 +266,40 @@ if (!class_exists('Functions')) {
             }
 
             return trim($ipaddress);
+        }
+
+        /**
+         * What the download log stores in place of a visitor's IP address.
+         *
+         * A keyed one-way hash: the key is the site's own salt and the document ID is part of
+         * it, so a stored value cannot be turned back into an address or used to follow a
+         * visitor from one document to another. 45 characters, the width of the column.
+         *
+         * @param int    $document_id Document ID.
+         * @param string $ip          Client IP.
+         * @return string
+         */
+        public static function hash_download_ip($document_id, $ip)
+        {
+            return 'hash:' . substr(hash_hmac('sha256', (int) $document_id . '|' . $ip, wp_salt('auth')), 0, 40);
+        }
+
+        /**
+         * Lead rows for the leads table, exports and REST, with hashed addresses replaced by a
+         * readable label. Addresses saved by older versions or by Pro are shown as they are.
+         *
+         * @param array $leads Rows with an ip_address column.
+         * @return array
+         */
+        public static function readable_lead_ips($leads)
+        {
+            foreach ((array) $leads as $i => $lead) {
+                if (isset($lead['ip_address']) && 0 === strpos($lead['ip_address'], 'hash:')) {
+                    $leads[$i]['ip_address'] = __('Hashed', 'document-emberdder');
+                }
+            }
+
+            return (array) $leads;
         }
 
         /**
@@ -352,8 +456,10 @@ if (!class_exists('Functions')) {
 
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- querying custom table
             return (int) $wpdb->get_var($wpdb->prepare(
-                "SELECT COUNT(*) FROM {$wpdb->prefix}docembedder_leads WHERE document_id = %d AND ip_address = %s",
+                "SELECT COUNT(*) FROM {$wpdb->prefix}docembedder_leads WHERE document_id = %d AND ip_address IN (%s, %s)",
                 (int) $document_id,
+                self::hash_download_ip($document_id, $ip),
+                // Rows written before 2.5.4 hold the address itself and still count.
                 $ip
             ));
         }

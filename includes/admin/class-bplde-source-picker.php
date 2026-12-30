@@ -111,6 +111,43 @@ if (!class_exists('BPLDE_Source_Picker')) {
             }
         }
 
+        /**
+         * The tags and attributes this panel prints, and nothing else: the card
+         * spans and links, and the SVG shapes self::icon() draws. Used with
+         * wp_kses() on every echo below, so the output is escaped where it is
+         * printed (wordpress.org: escape late). Attribute names are lower case
+         * because wp_kses() compares and prints them lower-cased; the browser's
+         * HTML parser turns an inline SVG's "viewbox" back into "viewBox".
+         */
+        private static function allowed_html() {
+            $svg_paint = [
+                'fill'            => true,
+                'stroke'          => true,
+                'stroke-width'    => true,
+                'stroke-linecap'  => true,
+                'stroke-linejoin' => true,
+            ];
+
+            return [
+                'span'     => ['class' => true],
+                'a'        => ['class' => true, 'href' => true],
+                'svg'      => $svg_paint + [
+                    'xmlns'       => true,
+                    'viewbox'     => true,
+                    'width'       => true,
+                    'height'      => true,
+                    'aria-hidden' => true,
+                    'focusable'   => true,
+                ],
+                'g'        => $svg_paint,
+                'path'     => $svg_paint + ['d' => true],
+                'polyline' => $svg_paint + ['points' => true],
+                'line'     => $svg_paint + ['x1' => true, 'y1' => true, 'x2' => true, 'y2' => true],
+                'rect'     => $svg_paint + ['x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true],
+                'circle'   => $svg_paint + ['cx' => true, 'cy' => true, 'r' => true],
+            ];
+        }
+
         private static function card_body($icon, $title, $text, $action, $badge = '') {
             return '<span class="bplde-sp-card__icon">' . self::icon($icon) . '</span>'
                 . $badge
@@ -133,7 +170,7 @@ if (!class_exists('BPLDE_Source_Picker')) {
             ?>
             <div class="bplde-source-picker">
                 <div class="bplde-sp-head">
-                    <span class="bplde-sp-head__icon"><?php echo self::icon('document', 20); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+                    <span class="bplde-sp-head__icon"><?php echo wp_kses(self::icon('document', 20), self::allowed_html()); ?></span>
                     <div>
                         <span class="bplde-sp-eyebrow"><?php esc_html_e('Document File', 'document-emberdder'); ?></span>
                         <h3 class="bplde-sp-title"><?php esc_html_e('Choose a document source', 'document-emberdder'); ?></h3>
@@ -156,21 +193,20 @@ if (!class_exists('BPLDE_Source_Picker')) {
                     <div class="bplde-sp-grid">
                         <button type="button" class="bplde-sp-card is-primary" data-source="media">
                             <?php
-                            // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in card_body().
-                            echo self::card_body(
+                            $bplde_card = self::card_body(
                                 'upload',
                                 __('Upload / Media Library', 'document-emberdder'),
                                 __('Upload a new file or pick one you have already uploaded.', 'document-emberdder'),
                                 __('Choose file', 'document-emberdder')
                             );
+                            echo wp_kses($bplde_card, self::allowed_html());
                             ?>
                         </button>
                         <?php
-                        // phpcs:disable WordPress.Security.EscapeOutput -- escaped in locked_card().
-                        echo self::locked_card('google', __('Google Drive', 'document-emberdder'), __('Embed files straight from your Drive with Pro.', 'document-emberdder'));
-                        echo self::locked_card('dropbox', __('Dropbox', 'document-emberdder'), __('Embed shared files from your Dropbox with Pro.', 'document-emberdder'));
-                        echo self::locked_card('box', __('Box', 'document-emberdder'), __('Embed files from your Box account with Pro.', 'document-emberdder'));
-                        // phpcs:enable
+                        $bplde_cards = self::locked_card('google', __('Google Drive', 'document-emberdder'), __('Browse your Google Drive and pick a file with Pro.', 'document-emberdder'))
+                            . self::locked_card('dropbox', __('Dropbox', 'document-emberdder'), __('Browse your Dropbox and pick a file with Pro.', 'document-emberdder'))
+                            . self::locked_card('box', __('Box', 'document-emberdder'), __('Browse your Box account and pick a file with Pro.', 'document-emberdder'));
+                        echo wp_kses($bplde_cards, self::allowed_html());
                         ?>
                     </div>
                 </div>

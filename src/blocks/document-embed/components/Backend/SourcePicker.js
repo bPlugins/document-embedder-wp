@@ -7,7 +7,7 @@ import { GoogleDriveIcon, DropboxIcon, BoxIcon, UploadIcon, LinkIcon, DocumentIc
 // URL the sidebar's Pro panels already use.
 const pricingUrl = () =>
   window.ppvBlocks?.pricingUrl ||
-  (window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=document-emberdder-pricing") : "");
+  (window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=bplde-dashboard#/pricing") : "");
 
 /**
  * Cloud sources are Pro-only here. They still show, as links to pricing, so every way
@@ -106,7 +106,7 @@ const SourcePicker = ({ onSelect }) => {
             pro
             icon={<GoogleDriveIcon size={22} />}
             title={__("Google Drive", "document-emberdder")}
-            text={__("Embed a file straight from your Drive with one click.", "document-emberdder")}
+            text={__("Browse your Google Drive and pick a file.", "document-emberdder")}
             action={upgrade}
             href={pricingUrl()}
           />
@@ -115,7 +115,7 @@ const SourcePicker = ({ onSelect }) => {
             pro
             icon={<DropboxIcon size={22} />}
             title={__("Dropbox", "document-emberdder")}
-            text={__("Embed a shared file from your Dropbox with one click.", "document-emberdder")}
+            text={__("Browse your Dropbox and pick a file.", "document-emberdder")}
             action={upgrade}
             href={pricingUrl()}
           />
@@ -124,7 +124,7 @@ const SourcePicker = ({ onSelect }) => {
             pro
             icon={<BoxIcon size={22} />}
             title={__("Box", "document-emberdder")}
-            text={__("Browse your Box account and embed any file with one click.", "document-emberdder")}
+            text={__("Browse your Box account and pick a file.", "document-emberdder")}
             action={upgrade}
             href={pricingUrl()}
           />

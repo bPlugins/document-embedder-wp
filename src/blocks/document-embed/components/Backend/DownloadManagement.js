@@ -1,6 +1,6 @@
 import { PanelBody, ToggleControl, SelectControl, TextControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import { MultiSelectControl, Notice } from "../../../../../../bpl-tools/Components";
+import { Notice } from "../../../../../../bpl-tools/Components";
 
 const DownloadManagement = ({ attributes, setAttributes }) => {
   const { downloadManagement } = attributes;
@@ -10,9 +10,6 @@ const DownloadManagement = ({ attributes, setAttributes }) => {
     _de_download_filename,
     _de_download_show_count,
     _de_download_limit,
-    _de_download_access,
-    _de_download_access_roles = [],
-    _de_download_access_message,
   } = downloadManagement;
 
   const updateDownload = (key, value) => {
@@ -23,10 +20,6 @@ const DownloadManagement = ({ attributes, setAttributes }) => {
       },
     });
   };
-
-  const rolesOptions = window.ppvBlocks?.roles || [];
-
-  const isPremium = window.ppvBlocks?.isPremium === true || window.ppvBlocks?.isPremium === '1' || window.ppvBlocks?.isPremium === 1;
 
   return (
     <PanelBody
@@ -55,7 +48,7 @@ const DownloadManagement = ({ attributes, setAttributes }) => {
       initialOpen={false}
     >
       <TextControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Download Button Text", "document-emberdder")}
         value={downloadButtonText}
         onChange={(val) => updateDownload("downloadButtonText", val)}
@@ -63,7 +56,7 @@ const DownloadManagement = ({ attributes, setAttributes }) => {
       />
 
       <SelectControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Download Behavior", "document-emberdder")}
         value={_de_download_behavior}
         options={[
@@ -74,7 +67,7 @@ const DownloadManagement = ({ attributes, setAttributes }) => {
       />
 
       <TextControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Custom Filename", "document-emberdder")}
         value={_de_download_filename}
         onChange={(val) => updateDownload("_de_download_filename", val)}
@@ -82,7 +75,7 @@ const DownloadManagement = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Show Download Count", "document-emberdder")}
         checked={_de_download_show_count}
         onChange={(val) => updateDownload("_de_download_show_count", val)}
@@ -90,59 +83,20 @@ const DownloadManagement = ({ attributes, setAttributes }) => {
       />
 
       <TextControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Download Limit", "document-emberdder")}
         type="number"
         value={_de_download_limit}
         onChange={(val) => updateDownload("_de_download_limit", parseInt(val) || 0)}
-        help={__("Limit the number of downloads allowed per user IP address.", "document-emberdder")}
+        help={__("Limit how many times each visitor can download the file. While a limit is set, a one-way hash of the visitor's IP address is saved with each download.", "document-emberdder")}
       />
 
-      {!isPremium ? (
-        <Notice status="premium" isIcon={true}>
-          {__(
-            "Decide exactly who gets the file — restrict downloads to logged-in users or specific roles, and capture a name and email before the download starts. Download access control and the email gate are available in Document Embedder Pro.",
-            "document-emberdder"
-          )}
-        </Notice>
-      ) : (
-        <>
-          <SelectControl
-            className="mt10"
-            label={__("Download Access", "document-emberdder")}
-            value={_de_download_access}
-            options={[
-              { label: __("Everyone", "document-emberdder"), value: "everyone" },
-              { label: __("Logged In Users", "document-emberdder"), value: "loggedin" },
-              { label: __("Specific Roles", "document-emberdder"), value: "roles" },
-            ]}
-            onChange={(val) => updateDownload("_de_download_access", val)}
-          />
-
-          {_de_download_access === "roles" && (
-            <div className="mt10">
-              <label className="components-base-control__label" style={{ display: "block", marginBottom: "5px" }}>
-                {__("Select Roles", "document-emberdder")}
-              </label>
-              <MultiSelectControl
-                value={_de_download_access_roles}
-                options={rolesOptions}
-                onChange={(val) => updateDownload("_de_download_access_roles", val)}
-              />
-            </div>
-          )}
-
-          {_de_download_access !== "everyone" && (
-            <TextControl
-              className="mt10"
-              label={__("Access Denied Message", "document-emberdder")}
-              value={_de_download_access_message}
-              onChange={(val) => updateDownload("_de_download_access_message", val)}
-              help={__("Message shown when download is restricted (e.g. \"Login to download\"). Empty message will show nothing.", "document-emberdder")}
-            />
-          )}
-        </>
-      )}
+      <Notice status="premium" isIcon={true}>
+        {__(
+          "Decide exactly who gets the file — restrict downloads to logged-in users or specific roles, and capture a name and email before the download starts. Download access control and the email gate are available in Document Embedder Pro.",
+          "document-emberdder"
+        )}
+      </Notice>
     </PanelBody>
   );
 };

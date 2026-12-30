@@ -11,8 +11,6 @@ import {
 import SectionTitle from "../../Components/Shared/Shared/SectionTitle";
 
 const Typography = ({
-  isPremium = true,
-  openProModal = () => { },
   value = {},
   onChange,
   title = "Typography",
@@ -61,10 +59,6 @@ const Typography = ({
   }, [typography.fontFamily]);
 
   const updateTypography = (key, val) => {
-    if (!isPremium) {
-      openProModal();
-      return;
-    }
     const updated = { ...typography };
 
     if (key === "fontSize") {
@@ -87,12 +81,10 @@ const Typography = ({
       <SectionTitle
         title={title}
         icon={<TypographyIcon />}
-        isPremium={isPremium}
       />
 
       <div
         className="typography-controls"
-        style={{ opacity: isPremium ? 1 : 0.4 }}
       >
         <div className="typography-row">
           <div className="typography-group">

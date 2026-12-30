@@ -16,7 +16,7 @@ import TabStrip, { getLibraryTabs } from './TabStrip';
 import TitleBar from './TitleBar';
 import TemplatePicker, { getTemplateMeta } from "../Components/TemplatePicker/TemplatePicker";
 
-const AddNewLibrary = ({ isPremium }) => {
+const AddNewLibrary = () => {
   const [showToast, setShowToast] = useState(false);
   const [copiedId, setCopiedId] = useState(null);
   const postId = Number(window.bpldeSettings.postId || 0);
@@ -38,15 +38,11 @@ const AddNewLibrary = ({ isPremium }) => {
   const template = getTemplate(formData.settings);
   const templateMeta = getTemplateMeta();
 
-  // Callers without arguments (the upload limit) keep the modal's own wording.
-  const openProModal = (content) => {
-    setProModalContent(content && content.message ? content : null);
-    setIsProModalOpen(true);
-  };
-
-  // Table and Folder show in the picker but are Pro only.
+  // Table and Folder show in the picker but are Pro only: their layouts are not in
+  // this plugin, so choosing one only explains where to get it.
   const openLockedTemplate = (locked) => {
-    openProModal({
+    setIsProModalOpen(true);
+    setProModalContent({
       message: `The ${templateMeta[locked].name} layout is available in the Pro version.`,
       highlight: {
         title: "Table and Folder layouts",
@@ -203,8 +199,6 @@ const AddNewLibrary = ({ isPremium }) => {
               <SettingsPanel
                 formData={formData}
                 onFormDataUpdate={onFormDataUpdate}
-                isPremium={isPremium}
-                openProModal={openProModal}
                 activeSettings={activeSettings}
                 template={template}
               />

@@ -1,6 +1,6 @@
 import { PanelBody } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import { PremiumPanel, PremiumBadge } from "../../../../../../bpl-tools/ProControls";
+import { PremiumPanel, PremiumBadge, getPricingUrl } from "./Premium";
 
 const AccessControl = () => {
   return (
@@ -33,8 +33,8 @@ const AccessControl = () => {
     >
       <PremiumPanel
         title={__("Access & Security", "document-emberdder")}
-        description={__("Upgrade to PRO to gate the viewer itself, so the file URL is never written into the page for visitors who are not allowed to see it.", "document-emberdder")}
-        pricingUrl={window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=document-emberdder-pricing") : ""}
+        description={__("Document Embedder Pro adds access rules for the viewer itself, so the file URL is never written into the page for visitors who are not allowed to see it.", "document-emberdder")}
+        pricingUrl={getPricingUrl()}
       >
         <ul style={{ paddingLeft: "20px", marginTop: "10px", marginBottom: "15px", listStyleType: "disc", fontSize: "13px", color: "#555" }}>
           <li>{__("View Access (Everyone, Logged In Users, or Specific Roles)", "document-emberdder")}</li>

@@ -45,7 +45,7 @@ const PreviewPanel = ({ postId, formData }) => {
           </p>
         )}
 
-        <div className="bplde-preview" style={{ maxWidth: width, marginInline: device === "desktop" ? 0 : "auto" }}>
+        <div className={`bplde-preview bplde-preview--${device}`} style={{ maxWidth: width, marginInline: device === "desktop" ? 0 : "auto" }}>
           <div className="preview-content" id="live-preview-1">
             <DocumentLibrary
               postId={postId}

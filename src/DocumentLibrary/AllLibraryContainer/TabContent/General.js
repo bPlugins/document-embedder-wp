@@ -20,7 +20,7 @@ import Border from "../../Fields/Border/Border";
 import { HEADER_PRESETS, HEADER_PRESET_PATHS } from "../../Utils/headerPresets";
 import { ListRowsSettings } from "./LayoutSettings";
 
-const General = ({ formData, onFormDataUpdate, isPremium, openProModal, activeSettings, template = "grid" }) => {
+const General = ({ formData, onFormDataUpdate, activeSettings, template = "grid" }) => {
   // Cards (with borders, padding, columns and an icon) only exist in Grid.
   // List draws rows instead, styled from its own List Rows tab.
   const usesCards = template === "grid";
@@ -306,8 +306,6 @@ const General = ({ formData, onFormDataUpdate, isPremium, openProModal, activeSe
             <UploadDocuments
               formData={formData}
               onFormDataUpdate={onFormDataUpdate}
-              isPremium={isPremium}
-              openProModal={openProModal}
             />
 
             <UploadedDocumentsTable
@@ -860,8 +858,6 @@ const General = ({ formData, onFormDataUpdate, isPremium, openProModal, activeSe
                       val
                     )
                   }
-                  // isPremium={true}
-                  // openProModal={openProModal}
                   help="Border radius of Document Box in PX"
                 />
                 </>)}
@@ -961,7 +957,7 @@ const General = ({ formData, onFormDataUpdate, isPremium, openProModal, activeSe
               }
               min={1}
               max={5}
-              help="Set document columns in number"
+              help="Columns on desktop. Tablets show up to 2 and phones show 1."
               fieldIcon={<RangeControlIcon />}
             />
 

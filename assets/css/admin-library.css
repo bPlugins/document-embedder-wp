@@ -1,0 +1,23 @@
+/* Document Library edit screen: the library editor fills the page, so WordPress's own form parts are hidden. */
+#wpcontent,
+#poststuff {
+  padding: 0;
+}
+
+.wrap,
+#post-body {
+  margin: 0 !important;
+}
+
+.wp-heading-inline,
+.postbox-container,
+#screen-meta-links,
+.page-title-action {
+  display: none !important;
+}
+
+#poststuff h2 {
+  font-size: 18px;
+  padding: 0 !important;
+  margin: 0 !important;
+}

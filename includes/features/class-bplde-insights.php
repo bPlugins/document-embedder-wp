@@ -20,6 +20,9 @@ if (!class_exists('BPLDE\Model\Insights')) {
         const RESET_ACTION = 'bplde_insights_reset';
         const CACHE_GROUP  = 'bplde_insights';
 
+        /** '1' or '0': what "Keep earlier days" starts as on this site. See keep_history_default(). */
+        const KEEP_DEFAULT_OPTION = 'bplde_insights_keep_default';
+
         private static $_instance = null;
 
         public static function instance()
@@ -33,6 +36,8 @@ if (!class_exists('BPLDE\Model\Insights')) {
         private function __construct()
         {
             add_action('init', [$this, 'register_tracker']);
+            // Decided on the first load after installing or updating, before anything is cleared.
+            add_action('init', [__CLASS__, 'keep_history_default'], 5);
             add_action('init', [$this, 'schedule_prune']);
             add_action(self::PRUNE_HOOK, [__CLASS__, 'prune']);
             add_action('admin_init', [$this, 'privacy_policy']);
@@ -126,7 +131,97 @@ if (!class_exists('BPLDE\Model\Insights')) {
             return array_values(array_filter(array_map('sanitize_key', (array) $roles)));
         }
 
-        /** Months of history to keep; 0 keeps everything. */
+        /**
+         * Settings > Insights > Keep earlier days for Document Embedder Pro.
+         * Off: only today's figures are kept, and earlier days are cleared once a day.
+         * On: earlier days stay in this site's database, so the separate Pro plugin can report on them.
+         */
+        public static function keep_history()
+        {
+            $value = self::setting('bplde_insights_keep_history', '');
+
+            // Not chosen yet, or saved from settings that did not have this field.
+            if ($value === '' || $value === null) {
+                return self::keep_history_default();
+            }
+
+            return !in_array($value, ['0', 0, false], true);
+        }
+
+        /**
+         * Off on a new site. On where earlier days were already recorded when this setting
+         * arrived, so an update never deletes anything. Decided once and remembered.
+         */
+        public static function keep_history_default()
+        {
+            $default = get_option(self::KEEP_DEFAULT_OPTION, null);
+            if ($default !== null) {
+                return (string) $default === '1';
+            }
+
+            // No table yet, so there is nothing to keep. Decided on a later load.
+            if (!(int) get_option(InsightsSchema::OPTION, 0)) {
+                return false;
+            }
+
+            $days = self::earlier_days();
+            if ($days === null) {
+                return true;
+            }
+
+            update_option(self::KEEP_DEFAULT_OPTION, $days > 0 ? '1' : '0');
+
+            return $days > 0;
+        }
+
+        /** How many days before today have figures. null when the table could not be read. */
+        private static function earlier_days()
+        {
+            global $wpdb;
+
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table
+            $days = $wpdb->get_var($wpdb->prepare('SELECT COUNT(DISTINCT day) FROM %i WHERE day < %s', InsightsSchema::stats_table(), current_time('Y-m-d')));
+
+            return $days === null ? null : (int) $days;
+        }
+
+        /**
+         * On activation. With the setting off this plugin leaves at most a day or two behind, so a
+         * longer history was recorded by Document Embedder Pro while this plugin was not running.
+         * Switch the setting on, so going back to the free plugin does not delete it.
+         */
+        public static function keep_history_on_activation()
+        {
+            if (self::keep_history() || (int) self::earlier_days() <= 2) {
+                return;
+            }
+
+            update_option(self::KEEP_DEFAULT_OPTION, '1');
+
+            $options = get_option('_ppt_');
+            if (is_array($options) && isset($options['bplde_insights_keep_history'])) {
+                $options['bplde_insights_keep_history'] = '1';
+                update_option('_ppt_', $options);
+            }
+        }
+
+        /** An empty value means the saved form or imported file did not have this field. */
+        public static function sanitize_keep_history($value)
+        {
+            if ($value === '' || $value === null) {
+                return self::keep_history_default() ? '1' : '0';
+            }
+
+            return $value ? '1' : '0';
+        }
+
+        /** Settings > Insights. */
+        public static function settings_url()
+        {
+            return admin_url('edit.php?post_type=ppt_viewer&page=settings#tab=insights');
+        }
+
+        /** Months of earlier days to keep; 0 keeps everything. Applies while keep_history() is on. */
         public static function retention_months()
         {
             $value = (string) self::setting('bplde_insights_retention', 'forever');
@@ -469,12 +564,16 @@ if (!class_exists('BPLDE\Model\Insights')) {
         {
             global $wpdb;
 
-            $months = self::retention_months();
-            if (!$months) {
-                return;
-            }
+            $cutoff = current_time('Y-m-d');
 
-            $cutoff = (new \DateTime('now', wp_timezone()))->modify("-{$months} months")->format('Y-m-d');
+            if (self::keep_history()) {
+                $months = self::retention_months();
+                if (!$months) {
+                    return;
+                }
+
+                $cutoff = (new \DateTime('now', wp_timezone()))->modify("-{$months} months")->format('Y-m-d');
+            }
 
             foreach ([InsightsSchema::stats_table(), InsightsSchema::origins_table()] as $table) {
                 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table
@@ -506,6 +605,10 @@ if (!class_exists('BPLDE\Model\Insights')) {
             $text = '<p class="privacy-policy-tutorial">' . esc_html__('Applies while Insights is enabled in Document Embedder settings.', 'document-emberdder') . '</p>'
                 . '<p><strong class="privacy-policy-tutorial">' . esc_html__('Suggested text:', 'document-emberdder') . ' </strong>'
                 . esc_html__('When you view or download a document embedded on this site, we count the view, the download, the use of full-screen mode and how long the document was on your screen. These are stored as daily totals per document. To avoid counting the same visit twice, a one-way hash of your IP address and browser is kept in temporary storage for at most one day and is never saved with the totals. No cookies are set and your IP address is not stored.', 'document-emberdder')
+                . '</p>'
+                . '<p class="privacy-policy-tutorial">' . esc_html__('Applies while a document has a download limit.', 'document-emberdder') . '</p>'
+                . '<p><strong class="privacy-policy-tutorial">' . esc_html__('Suggested text:', 'document-emberdder') . ' </strong>'
+                . esc_html__('Some documents can only be downloaded a limited number of times. When you download one, we save a one-way hash of your IP address with the download so we can count your downloads. Your IP address itself is not saved.', 'document-emberdder')
                 . '</p>';
 
             wp_add_privacy_policy_content(__('Document Embedder', 'document-emberdder'), wp_kses_post($text));
@@ -561,11 +664,11 @@ if (!class_exists('BPLDE\Model\Insights')) {
             }
 
             $reset = sprintf(
-                '<a href="%1$s" class="button" onclick="return confirm(\'%2$s\');">%3$s</a><p class="description">%4$s</p>',
+                '<a href="%1$s" class="button" data-bplde-confirm="%2$s">%3$s</a><p class="description">%4$s</p>',
                 esc_url(self::reset_url()),
-                esc_js(__('Delete every recorded view, download and time-on-screen figure? Leads and download counts are not affected. This cannot be undone.', 'document-emberdder')),
+                esc_attr__('Delete every recorded view, download and time-on-screen figure? Leads and download counts are not affected. This cannot be undone.', 'document-emberdder'),
                 esc_html__('Reset Insights data', 'document-emberdder'),
-                esc_html__('Deletes all Insights history. Download Leads and the lifetime download count on each document are kept.', 'document-emberdder')
+                esc_html__('Deletes all Insights figures. Download Leads and the lifetime download count on each document are kept.', 'document-emberdder')
             );
 
             return [
@@ -575,7 +678,7 @@ if (!class_exists('BPLDE\Model\Insights')) {
                         'id'      => 'bplde_insights_enable',
                         'type'    => 'switcher',
                         'title'   => esc_html__('Enable Insights', 'document-emberdder'),
-                        'desc'    => esc_html__('Counts views, downloads, full-screen use and time on screen for embedded documents. Anonymous: no IP addresses are stored and no cookies are set.', 'document-emberdder'),
+                        'desc'    => esc_html__('Counts views, downloads, full-screen use and time on screen for embedded documents, and shows today\'s figures. Anonymous: no IP addresses are stored, no cookies are set and nothing leaves your site.', 'document-emberdder'),
                         'default' => true,
                     ],
                     [
@@ -588,16 +691,26 @@ if (!class_exists('BPLDE\Model\Insights')) {
                         'dependency' => ['bplde_insights_enable', '==', 'true'],
                     ],
                     [
-                        'id'      => 'bplde_insights_retention',
-                        'type'    => 'select',
-                        'title'   => esc_html__('Data retention', 'document-emberdder'),
-                        'desc'    => esc_html__('Older daily totals are deleted once a day.', 'document-emberdder'),
-                        'options' => [
+                        'id'         => 'bplde_insights_keep_history',
+                        'type'       => 'switcher',
+                        'title'      => esc_html__('Keep earlier days for Document Embedder Pro', 'document-emberdder'),
+                        'desc'       => esc_html__('Off: only today\'s figures are kept, and earlier days are cleared once a day. On: earlier days stay in your own database, for reports in Document Embedder Pro, a separate plugin. Nothing is sent anywhere. Turning this off deletes the earlier days already saved.', 'document-emberdder'),
+                        'default'    => self::keep_history_default() ? '1' : '0',
+                        'sanitize'   => [__CLASS__, 'sanitize_keep_history'],
+                        'dependency' => ['bplde_insights_enable', '==', 'true'],
+                    ],
+                    [
+                        'id'         => 'bplde_insights_retention',
+                        'type'       => 'select',
+                        'title'      => esc_html__('Keep them for', 'document-emberdder'),
+                        'desc'       => esc_html__('Older daily totals are deleted once a day.', 'document-emberdder'),
+                        'options'    => [
                             'forever' => esc_html__('Keep forever', 'document-emberdder'),
                             '12'      => esc_html__('12 months', 'document-emberdder'),
                             '24'      => esc_html__('24 months', 'document-emberdder'),
                         ],
-                        'default' => 'forever',
+                        'default'    => 'forever',
+                        'dependency' => ['bplde_insights_enable|bplde_insights_keep_history', '==|==', 'true|true'],
                     ],
                     [
                         'type'    => 'content',

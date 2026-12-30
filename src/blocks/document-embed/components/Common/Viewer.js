@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { __ } from "@wordpress/i18n";
 import PDFJSViewer from "./PDFJSViewer";
 import IframePreview from "./IframePreview";
@@ -7,14 +7,13 @@ import FlipbookViewer from "./FlipbookViewer";
 import Style from "./Style";
 import DocToolbar from "./DocToolbar";
 import { safeDocUrl } from "../../../../utils/safeUrl";
+import { isDropboxUrl, getDropboxFileUrl } from "../../../../utils/dropboxUrl";
 
 const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = "", isEditor = false }) => {
   const {
     documentSource = {},
     toolbar = {},
-    securityRestrictions = {},
     downloadManagement = {},
-    lightbox = {},
     performance = {},
     // Set by render.php only for the document metabox's live preview request. Never set on
     // the front end.
@@ -27,11 +26,10 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
   // Authoring context: the block editor's own preview, or the metabox live preview iframe.
   const isAuthoring = isEditor || isMetaboxPreview;
 
-  const { doc: storedDoc = "", viewer = "default", googleDrive = false, enableFullscreen = false, onDemandRendering = false, fullscreenNewTab = false, readerMode = false, toggleThumbnails = false, sidebarOpen = false, loadLatestVersion = false, hrScrollbar = false, initialPage = 1, defaultZoom = "" } = documentSource;
+  const { doc: storedDoc = "", viewer = "default", googleDrive = false } = documentSource;
   // Straight from post_content in the editor, so it is checked here as well as in render.php.
   const doc = safeDocUrl(storedDoc);
-  const { showName = false, download = false, _de_download_position = "toolbar", theme = "dark", toolbar_bg_color = "#343434", toolbar_text_color = "#ffffff" } = toolbar;
-  const { disablePopout = false, loading_icon = false } = securityRestrictions;
+  const { showName = false, download = false, _de_download_position = "toolbar" } = toolbar;
   // Reliability: auto-fallback if the Google Docs Viewer times out. Defaults on; only acts on failure.
   const { gviewFallback = true } = performance;
   const {
@@ -39,31 +37,19 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
     _de_download_behavior = "download",
     _de_download_filename = "",
     _de_download_show_count = false,
-    // _de_download_limit is deliberately not read here: the allowance is per IP and only
-    // the server can evaluate it, so it arrives as limit_reached on the tracking response.
+    // Only used to tell the server that a limit is set, so it knows to keep the hashed IP the
+    // limit is counted by. The allowance itself is per IP and only the server can evaluate it,
+    // so the verdict arrives as limit_reached on the tracking response.
+    _de_download_limit = 0,
+    // Blocks saved in 2.3.0 and 2.3.1 can hold a download restriction, set when the free editor
+    // offered one. It must keep working: ignoring it would open those files to everyone.
     _de_download_access = "everyone",
     _de_download_access_roles = [],
     _de_download_access_message = "Access Denied",
   } = downloadManagement;
 
-  const {
-    lightbox: isLightboxEnabled = false,
-    lightbox_btn_text = "View Document",
-    lightbox_btn_size = "medium",
-    lightbox_trigger_type = "button",
-    lightbox_trigger_selector = "",
-    lightbox_trigger_image = "",
-    lightbox_trigger_image_width = "300px",
-    lightbox_trigger_image_height = "auto",
-    lightbox_trigger_image_radius = "8px",
-    lightbox_trigger_image_align = "left",
-    lightbox_trigger_image_fit = "cover",
-  } = lightbox;
-
   const [downloadCount, setDownloadCount] = useState(0);
   const [limitReached, setLimitReached] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   // Google Docs Viewer downtime fallback state.
   const [gviewFailed, setGviewFailed] = useState(false);
@@ -71,19 +57,6 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
   const handleGViewError = () => {
     if (gviewFallback) {
       setGviewFailed(true);
-    }
-  };
-
-  // Ref to the element wrapping the PDF preview, used for native full-screen from the plugin toolbar.
-  const previewRef = useRef(null);
-
-  const toggleFullscreen = () => {
-    const el = previewRef.current;
-    if (!el) return;
-    if (document.fullscreenElement) {
-      (document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen)?.call(document);
-    } else {
-      (el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen)?.call(el);
     }
   };
 
@@ -95,24 +68,6 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
       setDownloadCount(userData.downloadCount);
     }
   }, [userData]);
-
-  // Lightbox "custom element" trigger: open this embed's modal when a matching element
-  // anywhere on the page is clicked. Scoped to this component instance, so multiple embeds
-  // with different selectors coexist without conflict.
-  useEffect(() => {
-    if (!isLightboxEnabled || lightbox_trigger_type !== "selector" || !lightbox_trigger_selector) {
-      return undefined;
-    }
-    const handler = (e) => {
-      const target = e.target.closest(lightbox_trigger_selector);
-      if (target) {
-        e.preventDefault();
-        setIsLightboxOpen(true);
-      }
-    };
-    document.addEventListener("click", handler);
-    return () => document.removeEventListener("click", handler);
-  }, [isLightboxEnabled, lightbox_trigger_type, lightbox_trigger_selector]);
 
   const filename = doc ? doc.substring(doc.lastIndexOf("/") + 1) : "";
 
@@ -126,7 +81,13 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
     }
   };
 
-  const ext = getFileExtension(doc);
+  // A Dropbox shared link is a page; the viewers need the file behind it.
+  const isDropbox = isDropboxUrl(doc);
+  const dropboxFile = getDropboxFileUrl(doc);
+  const fileUrl = dropboxFile || doc;
+
+  const ext = getFileExtension(fileUrl);
+  const pdfjsUrl = `${pluginUrl}assets/pdfjs-new/web/viewer.html?file=${encodeURIComponent(doc)}&toolbar_theme=dark`;
   let frameUrl = "";
 
   const isGoogleUrl = doc.includes("drive.google.com") || doc.includes("docs.google.com");
@@ -135,49 +96,22 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
 
   if (isBox) {
     frameUrl = getBoxEmbedUrl(doc);
-  } else if (doc.includes("dropbox.com")) {
-    frameUrl = doc.replace("www.dropbox.com", "dl.dropboxusercontent.com");
   } else if (isGoogleUrl) {
     frameUrl = doc.replace("/view", "/preview");
   } else if (googleDrive) {
     frameUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(doc)}`;
   } else if (ext === "pdf") {
-    if (viewer === "custom") {
-      let docUrl = doc;
-      if (loadLatestVersion) {
-        const separator = docUrl.includes("?") ? "&" : "?";
-        docUrl += `${separator}v=${Date.now()}`;
-      }
-      frameUrl = `${pluginUrl}assets/pdfjs-new/web/viewer.html?file=${encodeURIComponent(docUrl)}&toolbar_theme=${theme}&toolbar_bg_color=${encodeURIComponent(toolbar_bg_color)}&toolbar_text_color=${encodeURIComponent(toolbar_text_color)}`;
-      // Custom-PDF-viewer-only features. Appended only on this branch, so the Default/Google Drive path is untouched.
-      // Full-screen & open-in-new-tab: when the plugin toolbar is present we render one button there
-      // (its action depends on fullscreenNewTab), so only fall back to pdf.js's own buttons when there
-      // is no plugin toolbar (showName/download both off).
-      const hasPluginToolbar = showName || download;
-      if (enableFullscreen && !hasPluginToolbar) {
-        frameUrl += "&fullscreenBtn=1";
-      }
-      if (onDemandRendering) {
-        frameUrl += "&onDemandRender=1";
-      }
-      if (fullscreenNewTab && !hasPluginToolbar) {
-        frameUrl += "&newTabBtn=1";
-      }
-      if (readerMode) frameUrl += "&raw=1";
-      if (toggleThumbnails) frameUrl += "&side=true";
-      if (sidebarOpen) frameUrl += "&open=true";
-      if (hrScrollbar) frameUrl += "&hrscroll=vera";
-      if (defaultZoom) frameUrl += `&z=${encodeURIComponent(defaultZoom)}`;
-      if (initialPage > 1) frameUrl += `#page=${initialPage}`;
-
+    // The bundled PDF.js viewer refuses files from another site, so Dropbox PDFs go to Google.
+    if (viewer === "custom" && !isDropbox) {
+      frameUrl = pdfjsUrl;
     } else {
-      frameUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(doc)}`;
+      frameUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(fileUrl)}`;
     }
   } else if (["ppt", "pptx", "xls", "xlsx", "doc", "docx", "odt", "ods", "odp"].includes(ext)) {
     // Office Online also renders OpenDocument files (odt/ods/odp). rtf/csv fall through to Google.
-    frameUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(doc)}`;
+    frameUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}`;
   } else {
-    frameUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(doc)}`;
+    frameUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(fileUrl)}`;
   }
 
   const isDownloadRestricted = () => {
@@ -213,6 +147,9 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
     formData.append("action", "de_track_download");
     formData.append("nonce", window.bplde_obj.track_nonce);
     formData.append("document_id", postId);
+    if (Number(_de_download_limit) > 0) {
+      formData.append("limited", "1");
+    }
 
     fetch(window.bplde_obj.ajax_url, {
       method: "POST",
@@ -286,101 +223,20 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
   const isRestricted = isDownloadRestricted();
   const toolbarPosition = _de_download_position || "toolbar";
 
-  // Show the full-screen control on the plugin toolbar only for a Custom-PDF viewer with either feature on
-  // AND when the toolbar actually renders (DocToolbar returns null unless showName or download is set).
-  const isCustomPdf = viewer === "custom" && ext === "pdf";
-  const showFullscreenInToolbar = isCustomPdf && (enableFullscreen || fullscreenNewTab) && (showName || download);
-
-  // One toolbar button, two behaviors: open the viewer in a new tab when that option is on,
-  // otherwise go full-screen in place.
-  const handleToolbarFullscreen = () => {
-    if (fullscreenNewTab) {
-      window.open(frameUrl, "_blank", "noopener");
-    } else {
-      toggleFullscreen();
-    }
-  };
-  const fullscreenTitle = fullscreenNewTab
-    ? __("Open in new tab", "document-emberdder")
-    : __("Full screen", "document-emberdder");
-
-
-
-  const openLightbox = () => setIsLightboxOpen(true);
-
-  // Lightbox trigger: default button (unchanged), a clickable uploaded image, or an external
-  // custom element (handled by the delegated listener above — renders no visible trigger here).
-  const renderLightboxTrigger = () => {
-    if (lightbox_trigger_type === "selector" && lightbox_trigger_selector) {
-      return null;
-    }
-
-    if (lightbox_trigger_type === "image" && lightbox_trigger_image) {
-      const alignStyle =
-        lightbox_trigger_image_align === "center"
-          ? { marginLeft: "auto", marginRight: "auto" }
-          : lightbox_trigger_image_align === "right"
-          ? { marginLeft: "auto", marginRight: "0" }
-          : { marginLeft: "0", marginRight: "auto" };
-      return (
-        <img
-          src={lightbox_trigger_image}
-          alt={lightbox_btn_text || filename}
-          className="ppv-lightbox-trigger-img"
-          onClick={openLightbox}
-          style={{
-            width: lightbox_trigger_image_width || "300px",
-            height: lightbox_trigger_image_height || "auto",
-            maxWidth: "100%",
-            borderRadius: lightbox_trigger_image_radius || "0",
-            objectFit: lightbox_trigger_image_fit || "cover",
-            ...alignStyle,
-          }}
-        />
-      );
-    }
-
-    // Default button — also the automatic fallback when "image" is chosen but none uploaded.
-    return (
-      <button className={`ppv-lightbox-btn ${lightbox_btn_size}`} onClick={openLightbox}>
-        {lightbox_btn_text}
-      </button>
-    );
-  };
-
   const renderPreviewContent = () => {
     const isImage = ["jpg", "jpeg", "png", "gif", "webp"].includes(ext);
     const isVideo = ["mp4", "webm", "ogg"].includes(ext);
 
     // Google Docs Viewer downtime fallback: the gview iframe timed out / errored.
     if (gviewFailed && gviewFallback) {
-      if (ext === "pdf") {
+      if (ext === "pdf" && !isDropbox) {
         // Best UX for PDFs: retry the same file with the bundled pdf.js renderer.
-        let docUrl = doc;
-        if (loadLatestVersion) {
-          const separator = docUrl.includes("?") ? "&" : "?";
-          docUrl += `${separator}v=${Date.now()}`;
-        }
-        let customUrl = `${pluginUrl}assets/pdfjs-new/web/viewer.html?file=${encodeURIComponent(docUrl)}&toolbar_theme=${theme}&toolbar_bg_color=${encodeURIComponent(toolbar_bg_color)}&toolbar_text_color=${encodeURIComponent(toolbar_text_color)}`;
-        
-        const hasPluginToolbar = showName || download;
-        if (enableFullscreen && !hasPluginToolbar) customUrl += "&fullscreenBtn=1";
-        if (onDemandRendering) customUrl += "&onDemandRender=1";
-        if (fullscreenNewTab && !hasPluginToolbar) customUrl += "&newTabBtn=1";
-        if (readerMode) customUrl += "&raw=1";
-        if (toggleThumbnails) customUrl += "&side=true";
-        if (sidebarOpen) customUrl += "&open=true";
-        if (hrScrollbar) customUrl += "&hrscroll=vera";
-        if (defaultZoom) customUrl += `&z=${encodeURIComponent(defaultZoom)}`;
-        if (initialPage > 1) customUrl += `#page=${initialPage}`;
-
         return (
           <PDFJSViewer
             attributes={attributes}
-            source={customUrl}
+            source={pdfjsUrl}
             className=""
             isBackend={false}
-            onLoad={() => setIsLoading(false)}
             onGViewError={() => {}}
           />
         );
@@ -405,23 +261,18 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
     // a Box page, not the file, so pdf.js and dFlip have nothing to load.
     if (isBox) {
       return (
-        <IframePreview src={frameUrl} title={filename} className="bplDl-preview-iframe" onLoad={() => setIsLoading(false)}>
-          {disablePopout && (
-            <div style={{ width: "80px", height: "80px", position: "absolute", opacity: 0, right: "0px", top: "0px", zIndex: 9999 }} />
-          )}
-        </IframePreview>
+        <IframePreview src={frameUrl} title={filename} className="bplDl-preview-iframe" />
       );
     }
 
-    if (doc.includes("dropbox.com")) {
+    // A Dropbox folder, or a link that is not to one file: nothing to preview.
+    if (isDropbox && !dropboxFile) {
       return (
-        <a
-          href={doc}
-          className="dropbox-embed"
-          data-height="100%"
-          data-width="100%"
-          style={{ display: "block", width: "100%", height: "100%" }}
-        />
+        <div className="ppv-preview-unavailable" style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", padding: "20px", textAlign: "center", boxSizing: "border-box" }}>
+          <a href={doc} target="_blank" rel="noopener noreferrer">
+            {__("Open in Dropbox", "document-emberdder")}
+          </a>
+        </div>
       );
     }
 
@@ -430,13 +281,8 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
         <IframePreview
           src={frameUrl}
           title={filename}
-          onLoad={() => setIsLoading(false)}
           onError={gviewFallback ? handleGViewError : undefined}
-        >
-          {disablePopout && (
-            <div style={{ width: "80px", height: "80px", position: "absolute", opacity: 0, right: "0px", top: "0px", zIndex: 9999 }} />
-          )}
-        </IframePreview>
+        />
       );
     }
 
@@ -444,9 +290,8 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
     if (isImage) {
       return (
         <img
-          src={doc}
+          src={fileUrl}
           alt={filename}
-          onLoad={() => setIsLoading(false)}
           className="bplDl-preview-image"
           style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
         />
@@ -456,9 +301,8 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
     if (isVideo) {
       return (
         <video
-          src={doc}
+          src={fileUrl}
           controls
-          onLoadedData={() => setIsLoading(false)}
           className="bplDl-preview-video"
           style={{ width: "100%", height: "100%", display: "block" }}
         />
@@ -470,20 +314,18 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
         return (
           <FlipbookViewer
             attributes={attributes}
-            source={doc}
+            source={fileUrl}
             viewerType={viewer}
-            onLoad={() => setIsLoading(false)}
           />
         );
       }
-      if (viewer === "custom") {
+      if (viewer === "custom" && !isDropbox) {
         return (
           <PDFJSViewer
             attributes={attributes}
             source={frameUrl}
             className=""
             isBackend={false}
-            onLoad={() => setIsLoading(false)}
             onGViewError={() => {
               // no-op
             }}
@@ -495,13 +337,8 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
             src={frameUrl}
             title={filename}
             className="bplDl-preview-iframe"
-            onLoad={() => setIsLoading(false)}
             onError={gviewFallback ? handleGViewError : undefined}
-          >
-            {disablePopout && (
-              <div style={{ width: "70px", height: "70px", position: "absolute", opacity: 0, right: "5px", top: "0px", zIndex: 99999 }} />
-            )}
-          </IframePreview>
+          />
         );
       }
     }
@@ -512,22 +349,14 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
           src={frameUrl}
           title={filename}
           className="bplDl-preview-iframe"
-          onLoad={() => setIsLoading(false)}
           onError={gviewFallback ? handleGViewError : undefined}
-        >
-          {disablePopout && (
-            <div style={{ width: "70px", height: "70px", position: "absolute", opacity: 0, right: "5px", top: "0px", zIndex: 99999 }} />
-          )}
-        </IframePreview>
+        />
       );
     }
 
     return (
       <div style={{ width: "100%", height: "100%", position: "relative" }}>
         <p style={{ paddingLeft: "10px" }}>Preview not available for this file type.</p>
-        {disablePopout && (
-          <div style={{ width: "70px", height: "70px", position: "absolute", opacity: 0, right: "5px", top: "0px", zIndex: 99999 }} />
-        )}
       </div>
     );
   };
@@ -538,7 +367,6 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
 
       <div
         id={`ppv_frame_wrapper${id}`}
-        data-lightbox={isLightboxEnabled ? "1" : undefined}
         className={`ppv_container ${id}`}
       >
         {doc === "" ? (
@@ -580,54 +408,8 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
               </span>
             )}
           </div>
-        ) : isLightboxEnabled ? (
-          <>
-            {renderLightboxTrigger()}
-
-            <div
-              className={`ppv-lightbox-overlay ${isLightboxOpen ? "open" : ""}`}
-              style={{ display: isLightboxOpen ? "flex" : "none" }}
-            >
-              <div className="bplde-lightbox">
-                <span className="bplde-lightbox-close" onClick={() => setIsLightboxOpen(false)}>
-                  &times;
-                </span>
-
-                <div className="bplde-lightbox-body">
-                  {loading_icon && isLoading && <div className="ppv-lightbox-loading"></div>}
-
-                  <DocToolbar
-                    filename={filename}
-                    showName={showName}
-                    download={download}
-                    position="lightbox"
-                    limitReached={limitReached}
-                    isRestricted={isRestricted}
-                    downloadAccessMessage={_de_download_access_message}
-                    downloadButtonText={downloadButtonText}
-                    downloadShowCount={_de_download_show_count}
-                    downloadCount={downloadCount}
-                    handleDownloadClick={handleDownloadClick}
-                    doc={doc}
-                    downloadFilename={_de_download_filename}
-                    behavior={_de_download_behavior}
-                    theme={theme}
-                    showFullscreen={showFullscreenInToolbar}
-                    onFullscreenClick={handleToolbarFullscreen}
-                    fullscreenTitle={fullscreenTitle}
-                  />
-
-                  <div ref={previewRef} className="document-preview" style={{ flex: 1, position: "relative", height: "100%", width: "100%" }}>
-                    {renderPreviewContent()}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </>
         ) : (
           <>
-            {loading_icon && isLoading && <div className="ppv-lightbox-loading"></div>}
-
             {toolbarPosition === "toolbar" && (
               <DocToolbar
                 filename={filename}
@@ -644,14 +426,10 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
                 doc={doc}
                 downloadFilename={_de_download_filename}
                 behavior={_de_download_behavior}
-                theme={theme}
-                showFullscreen={showFullscreenInToolbar}
-                onFullscreenClick={handleToolbarFullscreen}
-                fullscreenTitle={fullscreenTitle}
               />
             )}
 
-            {doc.includes("dropbox.com") ? (
+            {isDropbox ? (
               <div className="dropbox-preview" style={{ width: "100%", flex: 1, minHeight: 0, position: "relative" }}>
                 {renderPreviewContent()}
               </div>
@@ -660,7 +438,7 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
                 {renderPreviewContent()}
               </div>
             ) : (
-              <div ref={previewRef} className="document-preview" style={{ flex: 1, minHeight: 0, width: "100%", position: "relative" }}>
+              <div className="document-preview" style={{ flex: 1, minHeight: 0, width: "100%", position: "relative" }}>
                 {renderPreviewContent()}
               </div>
             )}
@@ -681,10 +459,6 @@ const Viewer = ({ attributes, userData = {}, pluginUrl = "", postId = 0, id = ""
                 doc={doc}
                 downloadFilename={_de_download_filename}
                 behavior={_de_download_behavior}
-                theme={theme}
-                showFullscreen={showFullscreenInToolbar}
-                onFullscreenClick={handleToolbarFullscreen}
-                fullscreenTitle={fullscreenTitle}
               />
             )}
           </>

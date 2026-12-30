@@ -80,8 +80,8 @@ if (!class_exists('BPLDE_Admin_Assets')) {
                 wp_localize_script('bplde-preview', 'bpldePreview', \BPLDE_Preview::script_data());
             }
 
-            // 2. Enqueue Admin Dashboard Page, and the sale page (\BPLDE\Admin\Deal), which mounts from the same script
-            if ($hook === 'ppt_viewer_page_bplde-dashboard' || $hook === 'ppt_viewer_page_' . \BPLDE\Admin\Deal::SLUG) {
+            // 2. Enqueue Admin Dashboard Page
+            if ($hook === 'ppt_viewer_page_bplde-dashboard') {
                 if (file_exists(BPLDE_PLUGIN_PATH . 'build/admin-dashboard.asset.php')) {
                     $asset_file = include BPLDE_PLUGIN_PATH . 'build/admin-dashboard.asset.php';
                     $deps = array_merge($asset_file['dependencies'], ['wp-util']);
@@ -91,6 +91,7 @@ if (!class_exists('BPLDE_Admin_Assets')) {
                 wp_enqueue_script('bplde-dashboard', BPLDE_PLUGIN_DIR . 'build/admin-dashboard.js', $deps, BPLDE_VER, true);
                 wp_set_script_translations('bplde-dashboard', 'document-emberdder', BPLDE_PLUGIN_PATH . 'languages');
                 wp_enqueue_style('bplde-dashboard', BPLDE_PLUGIN_DIR . 'build/admin-dashboard.css', array(), BPLDE_VER);
+                wp_add_inline_style('bplde-dashboard', '#wpcontent{padding-left:0 !important;}');
             }
 
             // 3. Enqueue Document Library CPT Post Edit Screen
@@ -113,6 +114,13 @@ if (!class_exists('BPLDE_Admin_Assets')) {
                     BPLDE_PLUGIN_DIR . 'build/all-library.css',
                     ['wp-components'],
                     BPLDE_VER
+                );
+
+                wp_enqueue_style(
+                    'bplde-admin-library',
+                    BPLDE_PLUGIN_DIR . 'assets/css/admin-library.css',
+                    ['bplde-document-library-style'],
+                    $this->asset_version('assets/css/admin-library.css')
                 );
 
                 wp_localize_script('bplde-document-library-script', 'bpldeSettings', [

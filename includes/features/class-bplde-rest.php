@@ -99,7 +99,7 @@ if ( ! class_exists( RESTController::class ) ) {
 
             return new \WP_REST_Response( [
                 'success'   => true,
-                'data'      => $leads,
+                'data'      => \BPLDE\Helper\Functions::readable_lead_ips( $leads ),
                 'doc_title' => get_the_title( $doc_id )
             ], 200 );
         }

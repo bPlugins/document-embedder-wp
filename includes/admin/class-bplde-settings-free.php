@@ -18,6 +18,7 @@ if (!defined('ABSPATH')) {
 if (!class_exists('BPLDE_Settings_Free')) {
     class BPLDE_Settings_Free {
 
+        // Kept: existing sites store their settings under this option name. New options use bplde_.
         const PREFIX = '_ppt_';
         const MENU_SLUG = 'settings';
         const PARENT_SLUG = 'edit.php?post_type=ppt_viewer';
@@ -82,6 +83,17 @@ if (!class_exists('BPLDE_Settings_Free')) {
                 array(),
                 file_exists($path) ? (string) filemtime($path) : BPLDE_VER
             );
+
+            $script = 'assets/js/settings.js';
+            $script_path = BPLDE_PLUGIN_PATH . $script;
+
+            wp_enqueue_script(
+                'bplde-admin-settings',
+                BPLDE_PLUGIN_DIR . $script,
+                array(),
+                file_exists($script_path) ? (string) filemtime($script_path) : BPLDE_VER,
+                true
+            );
         }
 
         /**
@@ -104,8 +116,7 @@ if (!class_exists('BPLDE_Settings_Free')) {
                     'title' => __('Capture leads', 'document-emberdder'),
                     'items' => array(
                         __('Email gate before download', 'document-emberdder'),
-                        __('Leads dashboard and stats', 'document-emberdder'),
-                        __('CSV export', 'document-emberdder'),
+                        __('Name and email saved for every download', 'document-emberdder'),
                     ),
                 ),
                 array(
@@ -113,7 +124,7 @@ if (!class_exists('BPLDE_Settings_Free')) {
                     'title' => __('Control access', 'document-emberdder'),
                     'items' => array(
                         __('Limit by login status and user role', 'document-emberdder'),
-                        __('Print, copy and right-click block', 'document-emberdder'),
+                        __('Secure delivery for local PDFs', 'document-emberdder'),
                         __('Disable popout to stop direct file theft', 'document-emberdder'),
                     ),
                 ),
@@ -121,16 +132,16 @@ if (!class_exists('BPLDE_Settings_Free')) {
                     'icon' => 'cloud',
                     'title' => __('Cloud integrations', 'document-emberdder'),
                     'items' => array(
-                        __('Google Drive embeds', 'document-emberdder'),
-                        __('Dropbox embeds', 'document-emberdder'),
-                        __('Box embeds', 'document-emberdder'),
+                        __('Browse your Google Drive', 'document-emberdder'),
+                        __('Browse your Dropbox', 'document-emberdder'),
+                        __('Browse your Box account', 'document-emberdder'),
                     ),
                 ),
                 array(
                     'icon' => 'experience',
                     'title' => __('Viewer experience', 'document-emberdder'),
                     'items' => array(
-                        __('Toolbar themes, zoom and lightbox', 'document-emberdder'),
+                        __('Toolbar themes, starting zoom and lightbox', 'document-emberdder'),
                         __('Flipbook hard cover, sound and auto play', 'document-emberdder'),
                         __('Professional loading icon', 'document-emberdder'),
                     ),
@@ -182,7 +193,7 @@ if (!class_exists('BPLDE_Settings_Free')) {
                     <div class="bplde-settings-hero__copy">
                         <span class="bplde-settings-hero__badge"><?php esc_html_e('Pro', 'document-emberdder'); ?></span>
                         <h2 class="bplde-settings-hero__title"><?php esc_html_e('The free version ends here.', 'document-emberdder'); ?></h2>
-                        <p class="bplde-settings-hero__note"><?php esc_html_e('Document Embedder Pro adds Insights history, lead capture, access control and cloud integrations — everything below is switched on by a licence key.', 'document-emberdder'); ?></p>
+                        <p class="bplde-settings-hero__note"><?php esc_html_e('Document Embedder Pro is a separate plugin. It adds Insights history, lead capture, access control and cloud integrations.', 'document-emberdder'); ?></p>
                     </div>
 
                     <div class="bplde-settings-hero__actions">

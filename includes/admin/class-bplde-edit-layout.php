@@ -101,6 +101,19 @@ if (!class_exists('BPLDE_Edit_Layout')) {
                 file_exists($path) ? (string) filemtime($path) : BPLDE_VER
             );
 
+            $script = BPLDE_PLUGIN_PATH . 'assets/js/edit-layout.js';
+
+            wp_enqueue_script(
+                'bplde-edit-layout',
+                BPLDE_PLUGIN_DIR . 'assets/js/edit-layout.js',
+                [],
+                file_exists($script) ? (string) filemtime($script) : BPLDE_VER,
+                true
+            );
+            wp_localize_script('bplde-edit-layout', 'bpldeEditLayout', [
+                'copied' => '✓ ' . __('Copied!', 'document-emberdder'),
+            ]);
+
             /*
              * post.js only starts the tag box when it finds a postbox whose id begins
              * with "tagsdiv-" (wp-admin/js/post.js). Relocating the Tags box into the
@@ -200,41 +213,6 @@ if (!class_exists('BPLDE_Edit_Layout')) {
                     <?php post_submit_meta_box($post); ?>
                 </div>
             </div>
-
-            <script>
-                (function () {
-                    var el = document.querySelector('.bplde-topbar__code');
-                    if (!el) return;
-                    var text = el.getAttribute('data-clipboard-text');
-                    var timer;
-
-                    function fallbackCopy() {
-                        var input = document.createElement('textarea');
-                        input.value = text;
-                        document.body.appendChild(input);
-                        input.select();
-                        document.execCommand('copy');
-                        document.body.removeChild(input);
-                    }
-
-                    el.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        if (navigator.clipboard && window.isSecureContext) {
-                            navigator.clipboard.writeText(text).catch(fallbackCopy);
-                        } else {
-                            fallbackCopy();
-                        }
-
-                        clearTimeout(timer);
-                        el.classList.add('is-copied');
-                        el.textContent = '<?php echo esc_js('✓ ' . __('Copied!', 'document-emberdder')); ?>';
-                        timer = setTimeout(function () {
-                            el.classList.remove('is-copied');
-                            el.textContent = text;
-                        }, 2000);
-                    });
-                })();
-            </script>
             <?php
         }
 

@@ -1,6 +1,6 @@
 import { PanelBody } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import { PremiumPanel, PremiumBadge } from "../../../../../../bpl-tools/ProControls";
+import { PremiumPanel, PremiumBadge, getPricingUrl } from "./Premium";
 
 const Lightbox = () => {
   return (
@@ -33,8 +33,8 @@ const Lightbox = () => {
     >
       <PremiumPanel
         title={__("Modal Pop Up (Lightbox)", "document-emberdder")}
-        description={__("Upgrade to PRO to open documents in a beautiful lightbox popup overlay, keeping users on your page.", "document-emberdder")}
-        pricingUrl={window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=document-emberdder-pricing") : ""}
+        description={__("Document Embedder Pro adds a lightbox that opens documents in a popup, so visitors stay on your page.", "document-emberdder")}
+        pricingUrl={getPricingUrl()}
       >
         <ul style={{ paddingLeft: "20px", marginTop: "10px", marginBottom: "15px", listStyleType: "disc", fontSize: "13px", color: "#555" }}>
           <li>{__("Enable Lightbox Overlay", "document-emberdder")}</li>

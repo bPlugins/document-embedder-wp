@@ -1,6 +1,6 @@
 import { PanelBody } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import { PremiumPanel, PremiumBadge } from "../../../../../../bpl-tools/ProControls";
+import { PremiumPanel, PremiumBadge, getPricingUrl } from "./Premium";
 
 const Performance = () => {
   return (
@@ -32,12 +32,11 @@ const Performance = () => {
     >
       <PremiumPanel
         title={__("Performance & Reliability", "document-emberdder")}
-        description={__("Upgrade to PRO to unlock lazy loading and automatic fallbacks to guarantee fast and reliable document rendering.", "document-emberdder")}
-        pricingUrl={window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=document-emberdder-pricing") : ""}
+        description={__("Document Embedder Pro adds lazy loading: documents load only when visitors scroll to them, so pages open faster.", "document-emberdder")}
+        pricingUrl={getPricingUrl()}
       >
         <ul style={{ paddingLeft: "20px", marginTop: "10px", marginBottom: "15px", listStyleType: "disc", fontSize: "13px", color: "#555" }}>
           <li>{__("Lazy Load Documents", "document-emberdder")}</li>
-          <li>{__("Auto-Fallback if Google Viewer Fails", "document-emberdder")}</li>
         </ul>
       </PremiumPanel>
     </PanelBody>

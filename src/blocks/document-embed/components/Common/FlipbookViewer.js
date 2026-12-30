@@ -24,15 +24,6 @@ const FlipbookViewer = ({ attributes = {}, source = "", viewerType = "flipbook",
   const height = (typeof heightObj === "object" ? heightObj.desktop : heightObj) || "600px";
 
   const pdfUrl = source;
-  const docSource = attributes?.documentSource || {};
-  const initialPage = docSource.initialPage || 1;
-  const readerMode = docSource.readerMode || false;
-  const toggleThumbnails = docSource.toggleThumbnails || false;
-  const sidebarOpen = docSource.sidebarOpen || false;
-  const loadLatestVersion = docSource.loadLatestVersion || false;
-  const enableFullscreen = docSource.enableFullscreen || false;
-  const fullscreenNewTab = docSource.fullscreenNewTab || false;
-  const onDemandRendering = docSource.onDemandRendering || false;
   // Raw, not normalized: a flipbook without a style keeps dFlip's own 3D default untouched.
   const { style: flipStyle, mobile2D = FLIPBOOK_DEFAULTS.mobile2D } = attributes?.flipbook || {};
 
@@ -51,68 +42,31 @@ const FlipbookViewer = ({ attributes = {}, source = "", viewerType = "flipbook",
       if (cancelled || !el || !pdfUrl) return;
       if (el.dataset.dflipInitialized === "true") return;
 
-      // 1. Load Latest Version
-      let finalPdfUrl = pdfUrl;
-      if (loadLatestVersion && finalPdfUrl) {
-        const separator = finalPdfUrl.includes("?") ? "&" : "?";
-        finalPdfUrl += `${separator}v=${Date.now()}`;
-      }
-
-      // 2. Hide controls based on toggles
-      let hideControls = "";
-      if (!toggleThumbnails) {
-        hideControls += (hideControls ? "," : "") + "thumbnail";
-      }
-      if (!enableFullscreen) {
-        hideControls += (hideControls ? "," : "") + "fullScreen";
-      }
-
       // dFlip's own download control is a bare <a download> to the PDF, in its "more" menu. It
       // must never show: with downloads disabled it ignored that setting outright, and with them
       // enabled the plugin toolbar already offers Download -- through the tracker, so the download
       // limit, email gate and access rules apply, all of which dFlip's link walked straight past.
-      hideControls += (hideControls ? "," : "") + "download";
+      const hideControls = "thumbnail,fullScreen,download";
 
       const options = {
         viewerType: dflipViewerType,
         showDownloadControl: false,
-        openPage: initialPage,
+        openPage: 1,
         backgroundColor: "transparent",
         height: "100%",
-        // Reader Mode: hide controls entirely
-        controlsPosition: readerMode ? "hidden" : "bottom",
-        // Sidebar Open: auto open thumbnail on load
-        autoOpenThumbnail: sidebarOpen,
-        // On-Demand Page Rendering
-        instantTextureProcess: !onDemandRendering,
+        controlsPosition: "bottom",
+        autoOpenThumbnail: false,
+        instantTextureProcess: true,
+        hideControls,
       };
-
-      if (hideControls) {
-        options.hideControls = hideControls;
-      }
 
       if (dflipViewerType === "flipbook") {
         Object.assign(options, getFlipbookOptions({ style: flipStyle, mobile2D }, getFlipbookEnvironment()));
       }
 
-      // 3. Fullscreen in New Tab behavior
-      if (fullscreenNewTab) {
-        options.onCreateUI = function(app) {
-          if (app.ui && app.ui.controls && app.ui.controls.fullScreen) {
-            const $btn = app.ui.controls.fullScreen;
-            $btn.off("click");
-            $btn.on("click", function(e) {
-              e.preventDefault();
-              e.stopPropagation();
-              window.open(finalPdfUrl, "_blank", "noopener");
-            });
-          }
-        };
-      }
-
       el.dataset.dflipInitialized = "true";
       try {
-        flipbookRef.current = window.jQuery(el).flipBook(finalPdfUrl, options);
+        flipbookRef.current = window.jQuery(el).flipBook(pdfUrl, options);
         // dFlip lays out against the current container size; nudge it once mounted.
         window.dispatchEvent(new Event("resize"));
         if (typeof onLoad === "function") onLoad();
@@ -179,14 +133,6 @@ const FlipbookViewer = ({ attributes = {}, source = "", viewerType = "flipbook",
     pdfUrl,
     viewerType,
     height,
-    initialPage,
-    readerMode,
-    toggleThumbnails,
-    sidebarOpen,
-    loadLatestVersion,
-    enableFullscreen,
-    fullscreenNewTab,
-    onDemandRendering,
     flipStyle,
     mobile2D,
   ]);

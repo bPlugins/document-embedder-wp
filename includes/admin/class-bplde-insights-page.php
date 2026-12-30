@@ -111,14 +111,12 @@ if (!class_exists('BPLDE\Admin\InsightsPage')) {
             $doc = isset($_GET['doc']) ? sanitize_text_field(wp_unslash($_GET['doc'])) : '';
 
             $info = [
-                // The free build ships no history readers, so it always shows today's view.
-                'isPro'           => false,
                 'trackingEnabled' => \BPLDE\Model\Insights::tracking_enabled(),
                 'doc'             => \BPLDE\Model\Insights::is_doc_key($doc) ? $doc : '',
                 'today'           => current_time('Y-m-d'),
                 'pageUrl'         => self::url(),
                 'pricingUrl'      => \BPLDE\Helper\Functions::pricing_url(),
-                'settingsUrl'     => admin_url('edit.php?post_type=ppt_viewer&page=settings'),
+                'settingsUrl'     => \BPLDE\Model\Insights::settings_url(),
                 'leadsUrl'        => admin_url('edit.php?post_type=ppt_viewer&page=bplde-download-leads'),
                 'documents'       => self::document_options(),
                 'excludedRoles'   => self::excluded_role_names(),

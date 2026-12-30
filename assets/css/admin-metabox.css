@@ -761,3 +761,9 @@
     flex-wrap: wrap;
   }
 }
+
+/* A document has only Save and Move to Trash, so the rest of the Publish box is hidden. */
+#misc-publishing-actions,
+#minor-publishing-actions {
+  display: none;
+}

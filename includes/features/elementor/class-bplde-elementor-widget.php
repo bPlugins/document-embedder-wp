@@ -208,6 +208,10 @@ if (!class_exists('BPLDE_Elementor_Widget')) {
 
             $options = [];
             foreach ($posts as $post) {
+                // Unpublished titles are listed only to users who may read that post anyway.
+                if ($post->post_status !== 'publish' && !current_user_can('read_post', $post->ID)) {
+                    continue;
+                }
                 $title = $post->post_title !== '' ? $post->post_title : __('(no title)', 'document-emberdder');
                 $label = sprintf('%s (#%d)', $title, $post->ID);
                 if ($post->post_status !== 'publish' && isset($statuses[$post->post_status])) {

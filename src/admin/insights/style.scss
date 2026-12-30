@@ -24,8 +24,6 @@
   --de-danger: #a32020;
   --de-danger-soft: #fdeeee;
 
-  // Chart baseline: the one structural line that carries meaning, kept at 3:1 on white.
-  --de-axis: #7a8f88;
 
   #wpbody-content {
     padding-bottom: 40px;
@@ -486,130 +484,6 @@
     }
   }
 
-  .bplde-ins-legend {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 14px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--de-ink-2);
-
-    > span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    i {
-      display: inline-block;
-      width: 16px;
-      height: 0;
-      border-top: 2px solid var(--swatch);
-
-      &.is-dashed {
-        border-top-style: dashed;
-      }
-    }
-  }
-
-  .bplde-ins-example {
-    padding: 2px 7px;
-    background: var(--de-rule);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--de-ink-2);
-  }
-
-  /* Chart ---------------------------------------------------------------------------- */
-
-  .bplde-ins-chart {
-    position: relative;
-
-    svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      touch-action: pan-y;
-    }
-
-    &__grid {
-      stroke: #edf2f0;
-      stroke-width: 1;
-    }
-
-    &__base {
-      stroke: var(--de-axis);
-      stroke-width: 1;
-    }
-
-    &__cross {
-      stroke: var(--de-ink);
-      stroke-width: 1;
-      opacity: 0.35;
-    }
-
-    &__axis {
-      font-size: 11px;
-      fill: var(--de-ink-3);
-      font-variant-numeric: tabular-nums;
-    }
-
-    &__end {
-      font-size: 12px;
-      font-weight: 700;
-      fill: var(--de-ink);
-    }
-  }
-
-  .bplde-ins-tip {
-    position: absolute;
-    top: 8px;
-    min-width: 150px;
-    margin-left: 12px;
-    padding: 9px 11px;
-    background: var(--de-ink);
-    color: #fff;
-    font-size: 12px;
-    pointer-events: none;
-    box-shadow: 0 4px 14px rgba(15, 31, 27, 0.2);
-
-    &.is-flipped {
-      transform: translateX(calc(-100% - 24px));
-    }
-
-    &__day {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
-    &__row {
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
-
-      em {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-style: normal;
-        color: #d6e2da;
-      }
-
-      i {
-        width: 8px;
-        height: 8px;
-      }
-
-      b {
-        font-variant-numeric: tabular-nums;
-      }
-    }
-  }
-
   /* Chart beside the funnel ---------------------------------------------------------- */
 
   .bplde-ins-split {
@@ -924,76 +798,103 @@
     }
   }
 
-  /* Free: locked history ------------------------------------------------------------- */
+  /* What the separate Pro plugin adds -------------------------------------------------- */
 
-  .bplde-ins-locked__stage {
-    position: relative;
-  }
-
-  .bplde-ins-skeleton {
-    display: block;
-    width: 100%;
-    height: auto;
-
-    &__ink {
-      filter: blur(1.5px);
-    }
-
-    &__mark {
-      fill: var(--de-rule);
-    }
-  }
-
-  .bplde-ins-locked__glass {
-    position: absolute;
-    inset: 0;
+  .bplde-ins-pro {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px;
-    background: rgba(255, 255, 255, 0.3);
-  }
+    flex-direction: column;
+    align-items: flex-start;
 
-  .bplde-ins-locked__card {
-    max-width: 460px;
-    padding: 20px 22px;
-    background: var(--de-surface);
-    border: 1px solid var(--de-border);
-    box-shadow: 0 8px 28px rgba(15, 31, 27, 0.12);
-    text-align: center;
+    &__badge {
+      padding: 3px 9px;
+      background: var(--de-pop-soft);
+      color: var(--de-pop-ink);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
 
-    h3 {
-      margin: 6px 0 8px;
+    &__title {
+      margin: 10px 0 6px;
+      padding: 0;
       font-size: 17px;
       line-height: 1.3;
       color: var(--de-ink);
     }
-  }
 
-  .bplde-ins-locked__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0;
-    padding: 3px 9px;
-    background: var(--de-pop);
-    color: var(--de-on-pop);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
+    &__body {
+      max-width: 620px;
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--de-ink-2);
+    }
 
-  .bplde-ins-locked__body {
-    margin: 0 0 14px;
-    font-size: 13px;
-    color: var(--de-ink-2);
-  }
+    &__list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 9px 24px;
+      width: 100%;
+      margin: 16px 0;
+      padding: 0;
+      list-style: none;
 
-  .bplde-ins-locked__micro {
-    margin: 12px 0 0;
-    font-size: 11px;
-    color: var(--de-ink-3);
+      li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 13px;
+        color: var(--de-ink);
+      }
+
+      svg {
+        flex: none;
+        color: var(--de-accent);
+      }
+    }
+
+    &__foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--de-rule);
+    }
+
+    &__status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 10px;
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--de-ink-2);
+
+      strong {
+        color: var(--de-ink);
+      }
+
+      &::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        background: var(--de-control);
+      }
+
+      &.is-on::before {
+        background: var(--de-accent);
+      }
+
+      a {
+        color: var(--de-accent-deep);
+      }
+    }
   }
 
   /* Narrow screens ------------------------------------------------------------------- */
@@ -1033,12 +934,6 @@
 
     .bplde-ins-tiles {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .bplde-ins-locked__glass {
-      position: static;
-      background: none;
-      padding: 12px 0 0;
     }
   }
 }

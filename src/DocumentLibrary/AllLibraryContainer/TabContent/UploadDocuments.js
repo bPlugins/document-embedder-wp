@@ -7,8 +7,6 @@ import { LinkIcon, MediaIcon, UploadIcon } from "../../Utils/icons";
 const UploadDocuments = ({
   formData,
   onFormDataUpdate,
-  isPremium,
-  openProModal,
 }) => {
   const settings = formData?.settings || {};
   const documentLibrary = settings?.documentLibrary || settings?.documentlibrary || {};
@@ -65,11 +63,6 @@ const UploadDocuments = ({
     });
   };
 
-  const hasReachedLimit = (extra = 1) => {
-    if (isPremium) return false;
-    return docItems.length + extra > 5;
-  };
-
   const formatDate = (date) => {
     try {
       return new Date(date).toLocaleDateString(undefined, {
@@ -84,11 +77,6 @@ const UploadDocuments = ({
 
   const saveDoc = () => {
     if (!pendingDoc) return;
-
-    if (hasReachedLimit()) {
-      openProModal();
-      return;
-    }
 
     const enrichedDoc = {
       id: pendingDoc.id || Date.now(),
@@ -175,11 +163,6 @@ const UploadDocuments = ({
   const handleUrlUpload = async () => {
     if (!url) return;
 
-    if (hasReachedLimit()) {
-      openProModal();
-      return;
-    }
-
     const size = await getFileSizeFromUrl(url);
     const title = getFileNameFromUrl(url);
 
@@ -207,11 +190,6 @@ const UploadDocuments = ({
     frame.on("select", () => {
       const selection = frame.state().get("selection");
       const files = selection.map((file) => file.toJSON());
-
-      if (hasReachedLimit(files.length)) {
-        openProModal();
-        return;
-      }
 
       const mapped = files.map((f) => ({
         id: f.id,

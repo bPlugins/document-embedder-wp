@@ -10,8 +10,8 @@ name: WordPress.org compliance
 #
 # A push to a feature branch checks the new code only: the source rules and lint on the lines it added or edited.
 # A full run checks the whole plugin: a pull request, a push to the default branch, a release/* or hotfix/*
-# branch, a release tag (v*), a manual run, and every Monday (a new WordPress version, library releases or dead
-# links show up without a commit):
+# branch, a release tag (v*), or a manual run (Actions > Run workflow). There is no scheduled run: start one by
+# hand to catch a new WordPress version, library releases or dead links between commits:
 #   source         source-check.sh on every file (guards, handlers, REST, option keys, trialware, remote files...)
 #   lint           php -l on the lowest and latest PHP, PHPCompatibilityWP, WordPress standards and ESLint (PR_LINT)
 #   build          the plugin's own build command, unzipped as wp.org sees it
@@ -28,8 +28,6 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
-  schedule:
-    - cron: '17 3 * * 1'               # Mondays 03:17 UTC, on the default branch
 
 permissions:
   contents: read
@@ -43,7 +41,7 @@ env:
   INSTALL_COMMAND: npm ci              # run in the plugin folder before the build
   BUILD_COMMAND: npm run zip           # package.json "zip": wp-scripts build, then a fresh document-emberdder.zip (composer install runs before it)
   ZIP_FILE: ''                         # relative to the plugin folder; default <slug>.zip
-  BPL_TOOLS_REF: 'd50071e4b306ee2ae7deacc85674fed62599daea'   # bpl-tools "Release 2.0.0"; src/ imports ../bpl-tools
+  BPL_TOOLS_REF: '35b497d28efe4dc308693da48592803bc8f5cde9'   # bpl-tools v3.2.1; src/ imports ../bpl-tools
   PLUGIN_CHECK_STRICT: 'true'          # warnings fail Plugin Check too
   CHECK_LINKS: 'true'                  # readme links that return 404 fail
   PR_LINT: changed                     # ~17,800 old formatting errors: new and edited lines must meet the standard; switch to all once cleaned

@@ -10,36 +10,9 @@ export const SERIES = {
   leads: { color: "#6d28d9", label: () => __("Leads", "document-emberdder"), dashed: true },
 };
 
-export const rangeQuery = ({ range, from, to }) => (range === "custom" ? { range, from, to } : { range });
-
 export const get = (route, query = {}) => apiFetch({ path: addQueryArgs(`${BASE}${route}`, query) });
 
 export const loadToday = (doc) => get("/today", doc ? { doc } : {});
-
-export const loadOverview = (range) =>
-  Promise.all([get("/summary", rangeQuery(range)), get("/series", rangeQuery(range)), get("/documents", rangeQuery(range)), get("/origins", rangeQuery(range))]).then(
-    ([summary, series, documents, origins]) => ({
-      ...summary,
-      series: series.points,
-      documents: documents.rows,
-      origins: origins.rows,
-    })
-  );
-
-export const loadDocument = (doc, range) => get(`/document/${doc}`, rangeQuery(range));
-
-export const downloadCsv = async (range, doc) => {
-  const response = await apiFetch({ path: addQueryArgs(`${BASE}/export`, { ...rangeQuery(range), ...(doc ? { doc } : {}) }), parse: false });
-  const blob = await response.blob();
-  const match = /filename="([^"]+)"/.exec(response.headers.get("Content-Disposition") || "");
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = match ? match[1] : "document-insights.csv";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(link.href);
-};
 
 /* Formatting --------------------------------------------------------------------------- */
 
@@ -73,10 +46,4 @@ export const duration = (ms) => {
 export const dayLabel = (day, options = { day: "numeric", month: "short", year: "numeric" }) => {
   const date = new Date(`${day}T00:00:00`);
   return isNaN(date) ? day : date.toLocaleDateString(undefined, options);
-};
-
-export const shiftDay = (day, days) => {
-  const date = new Date(`${day}T00:00:00Z`);
-  date.setUTCDate(date.getUTCDate() + days);
-  return date.toISOString().slice(0, 10);
 };

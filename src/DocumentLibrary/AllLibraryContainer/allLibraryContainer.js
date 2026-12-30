@@ -6,6 +6,6 @@ document.addEventListener("DOMContentLoaded", () => {
     "bpldeDocumentLibraryWrapper"
   );
   createRoot(allLibraryPageEl).render(
-    <AddNewLibrary isPremium={allLibraryPageEl.dataset.isPremium} />
+    <AddNewLibrary />
   );
 });

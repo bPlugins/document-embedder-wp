@@ -192,7 +192,9 @@ if (!class_exists('BPLDE\Abilities\AbilitiesReports')) {
 
         private static function insights_notes($since, $view, $doc)
         {
-            $notes = [__('The free version reports today only. Earlier days are recorded and become readable with Document Embedder Pro.', 'document-emberdder')];
+            $notes = [Insights::keep_history()
+                ? __('This plugin reports today only. Earlier days are kept in the site database for reports in Document Embedder Pro, a separate plugin.', 'document-emberdder')
+                : __('This plugin keeps and reports today only. Earlier days are cleared once a day.', 'document-emberdder')];
 
             if (!$since) {
                 $notes[] = __('No Insights data has been recorded yet for this scope.', 'document-emberdder');
@@ -266,7 +268,7 @@ if (!class_exists('BPLDE\Abilities\AbilitiesReports')) {
         private static function insights_input()
         {
             return Abilities::object_input([
-                'range'       => ['type' => 'string', 'enum' => ['today'], 'default' => 'today', 'description' => __('Only today is available in the free version.', 'document-emberdder')],
+                'range'       => ['type' => 'string', 'enum' => ['today'], 'default' => 'today', 'description' => __('This plugin reports today only.', 'document-emberdder')],
                 'document_id' => Abilities::document_id_input(__('One saved document. Use this or doc_key, not both.', 'document-emberdder')),
                 'doc_key'     => ['type' => 'string', 'pattern' => '^(p:[1-9][0-9]{0,18}|u:[0-9a-f]{40})$', 'description' => __('Insights document key from top_documents: p:<id> or u:<sha1>.', 'document-emberdder')],
                 'view'        => ['type' => 'string', 'enum' => ['summary', 'top_documents'], 'default' => 'summary'],
