@@ -13,7 +13,7 @@
     "office viewer",
     "document"
   ],
-  "textdomain": "eov",
+  "textdomain": "document-emberdder",
   "attributes": {
     "selectedPostId": {
       "type": "number",

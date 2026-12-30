@@ -48,7 +48,7 @@ const DownloadManagement = ({ attributes, setAttributes }) => {
       initialOpen={false}
     >
       <TextControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Download Button Text", "document-emberdder")}
         value={downloadButtonText}
         onChange={(val) => updateDownload("downloadButtonText", val)}
@@ -56,7 +56,7 @@ const DownloadManagement = ({ attributes, setAttributes }) => {
       />
 
       <SelectControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Download Behavior", "document-emberdder")}
         value={_de_download_behavior}
         options={[
@@ -67,7 +67,7 @@ const DownloadManagement = ({ attributes, setAttributes }) => {
       />
 
       <TextControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Custom Filename", "document-emberdder")}
         value={_de_download_filename}
         onChange={(val) => updateDownload("_de_download_filename", val)}
@@ -75,7 +75,7 @@ const DownloadManagement = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Show Download Count", "document-emberdder")}
         checked={_de_download_show_count}
         onChange={(val) => updateDownload("_de_download_show_count", val)}
@@ -83,7 +83,7 @@ const DownloadManagement = ({ attributes, setAttributes }) => {
       />
 
       <TextControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Download Limit", "document-emberdder")}
         type="number"
         value={_de_download_limit}

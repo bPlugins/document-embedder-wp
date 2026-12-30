@@ -1,6 +1,6 @@
 import { PanelBody } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import { PremiumPanel, PremiumBadge } from "../../../../../../bpl-tools/ProControls";
+import { PremiumPanel, PremiumBadge, getPricingUrl } from "./Premium";
 
 const SecurityRestriction = () => {
   return (
@@ -32,8 +32,8 @@ const SecurityRestriction = () => {
     >
       <PremiumPanel
         title={__("Security & Restrictions", "document-emberdder")}
-        description={__("Upgrade to PRO to protect your documents by disabling external popouts and customizing loading screens.", "document-emberdder")}
-        pricingUrl={window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=bplde-dashboard#/pricing") : ""}
+        description={__("Document Embedder Pro adds options to turn off the Google Drive popout button and use your own loading icon.", "document-emberdder")}
+        pricingUrl={getPricingUrl()}
       >
         <ul style={{ paddingLeft: "20px", marginTop: "10px", marginBottom: "15px", listStyleType: "disc", fontSize: "13px", color: "#555" }}>
           <li>{__("Disable Popout (Google Drive Viewer)", "document-emberdder")}</li>

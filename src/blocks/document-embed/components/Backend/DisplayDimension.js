@@ -61,9 +61,9 @@ const DisplayDimension = ({ attributes, setAttributes }) => {
       initialOpen={false}
     >
       <UnitControl
-        label={<Label className="gap5">{__("Width", "document-emberdder")}  <Device {...deviceProps} /></Label>}
+        label={<Label className="bPlGap5">{__("Width", "document-emberdder")}  <Device {...deviceProps} /></Label>}
         labelPosition="top"
-        className="mt10"
+        className="bPlMT10"
         onChange={(value) => updateDimension("width", device, value)}
         value={getDimensionValue(width, device, "100%")}
         units={[
@@ -77,9 +77,9 @@ const DisplayDimension = ({ attributes, setAttributes }) => {
       />
 
       <UnitControl
-        label={<Label className="gap5">{__("Height", "document-emberdder")}  <Device {...deviceProps} /></Label>}
+        label={<Label className="bPlGap5">{__("Height", "document-emberdder")}  <Device {...deviceProps} /></Label>}
         labelPosition="top"
-        className="mt10"
+        className="bPlMT10"
         onChange={(value) => updateDimension("height", device, value)}
         value={getDimensionValue(height, device, device === 'tablet' ? '700px' : device === 'mobile' ? '400px' : '840px')}
         units={[

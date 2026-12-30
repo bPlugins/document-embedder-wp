@@ -49,7 +49,7 @@ const Toolbar = ({ attributes, setAttributes }) => {
       initialOpen={false}
     >
       <ToggleControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Display File Name", "document-emberdder")}
         checked={showName}
         onChange={(val) => updateToolbar("showName", val)}
@@ -57,7 +57,7 @@ const Toolbar = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Enable Download Button", "document-emberdder")}
         checked={download}
         onChange={(val) => updateToolbar("download", val)}
@@ -66,7 +66,7 @@ const Toolbar = ({ attributes, setAttributes }) => {
 
       {(download || showName) && (
         <SelectControl
-          className="mt10"
+          className="bPlMT10"
           label={__("Toolbar Position", "document-emberdder")}
           value={_de_download_position}
           options={[

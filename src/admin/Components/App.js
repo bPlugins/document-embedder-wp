@@ -7,7 +7,7 @@ import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 
 import Layout from './Layout';
 import Welcome from './Welcome';
-import { demoInfo, pricingInfo, welcomeInfo } from '../utils/data';
+import { demoInfo, pricingInfo, productInfo, welcomeInfo } from '../utils/data';
 
 const App = (props) => {
   const { adminUrl } = props;
@@ -21,9 +21,9 @@ const App = (props) => {
 
         <Route path='demos' element={<Demos demoInfo={demoInfo} {...props} />} />
 
-        <Route path='pricing' element={<Pricing pricingInfo={pricingInfo} options={{}} {...props} />} />
+        <Route path='pricing' element={<Pricing product={productInfo} pricingInfo={pricingInfo} options={{}} {...props} />} />
 
-        <Route path='feature-comparison' element={<FeatureCompare plans={['free', 'pro']} {...props} />} />
+        <Route path='feature-comparison' element={<FeatureCompare product={productInfo} plans={['free', 'pro']} {...props} />} />
 
         <Route path='our-plugins' element={<OurPlugins slugs={[  '3d-viewer', 'html5-video-player', 'html5-audio-player', 'pdf-poster', 'document-emberdder', 'advanced-post-block', 'advance-custom-html', 'b-carousel-block', 'b-blocks', 'html5-video-player', 'document-embedder-addons-for-elementor', 'b-slider']} {...props} />} />
 

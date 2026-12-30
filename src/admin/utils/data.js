@@ -92,13 +92,14 @@ export const dashboardInfo = (info) => {
     ],
     changelogs: [
       {
-        version: "2.5.4 - 27 December 2026",
+        version: "2.5.4 - 30 December 2026",
         list: [
           "**New:** Drag and drop to rearrange the documents in a Document Library. Use the handle beside each document, or the up and down arrow keys. Visitors see the documents in the same order.",
           "**Security:** Fixed a stored XSS vulnerability in the Document Embed block, where a user with Contributor access could add markup that ran scripts for visitors. All users are encouraged to update.",
           "**Security:** Sizes and colors in the Document Embed and Document Library blocks are now checked before they are added to the page, so they can no longer change the style of the rest of the page.",
           "**Security:** Library settings and live preview fields are now cleaned at the moment they are received. A library save with unreadable data no longer causes an error.",
           "**Security:** Updated the Freemius SDK to 2.13.5, which fixes three security issues, including a stored XSS vulnerability in admin notices on sites that opted in to Freemius.",
+          "**Security:** Updated the Codestar settings framework to 2.3.1. Settings and document options are now cleaned as they are received, and saving checks that the user is allowed to change them.",
           "**Security:** Downloads no longer save the visitor's IP address. A one-way hash is saved instead, and only for documents with a download limit. Existing limits keep counting.",
           "**Improve:** The Grid layout of a Document Library now adjusts to the screen. The number of columns you set is for desktop; tablets show up to 2 columns and phones show 1.",
           "**Improve:** Removed unused Pro code from the free viewer. Your documents, sizes and download settings stay the same, and download restrictions saved in blocks keep working. Pro viewer options saved in a block with Document Embedder Pro, such as a lightbox or toolbar colors, stay saved but need Pro to show.",
@@ -106,11 +107,14 @@ export const dashboardInfo = (info) => {
           "**Improve:** Removed the Contact Us menu link, which sent your site address to Freemius when opened. To get help, use Contact Support under Document Embedder > Help & Demos.",
           "**Improve:** Insights now keeps today's figures only, unless you turn on the new \"Keep earlier days for Document Embedder Pro\" setting (off by default). Sites that already recorded earlier days keep them, and the setting starts on.",
           "**Improve:** Styles and scripts that were printed inside pages now load as normal WordPress styles and scripts. Document sizes stay the same. In block themes, an extra gap above a document at the very top of a page is gone.",
+          "**Improve:** The plugin's admin screens no longer load Font Awesome from jsDelivr. Icons now come from WordPress. The unused Chosen and flatpickr libraries are removed.",
           "**Improve:** Removed unused demo files of the settings framework from the plugin package.",
           "**Improve:** The hidden Freemius pricing page, which could load Google Analytics, no longer opens. Its old address and all upgrade links go to the Pricing tab under Document Embedder > Help & Demos.",
+          "**Improve:** The Pricing and Feature Comparison pages no longer contact bplugins.com when you open them. Plans and prices are now part of the plugin.",
           "**Improve:** Document libraries no longer load fonts from Google Fonts. A library title or description with a Google font now uses a similar standard font, unless your theme provides that font.",
           "**Fix:** Files from Dropbox shared links now show on the page. Before, visitors saw an empty area. Links to a Dropbox folder show an \"Open in Dropbox\" link.",
           "**Fix:** Removed a WordPress warning on the Appearance > Widgets screen, caused by the plugin loading a script meant for the post editor. Posts made with the plugin's first document block keep working.",
+          "**Fix:** The names and descriptions of the Document Embed and Document Library blocks can now be translated.",
           "**Update:** Tested with WordPress 7.2.",
           "**Update:** The readme now lists every outside service the plugin can contact, with when it is used and what is sent, and every library it includes, with its license.",
           "**Update:** Rewrote the readme. It now names the right viewer for Office files, lists only the file types that work, and answers more questions, such as use on intranets, printing, and Free compared with Pro."
@@ -416,6 +420,53 @@ export const demoInfo = {
       type: "iframe",
       url: "https://documentembedder.com/demo/document-library/",
     }
+  ]
+}
+
+// Plan data for the Pricing and Feature Comparison pages, bundled so they request nothing.
+// Copied from https://api.bplugins.com/wp-json/bpl/v1/products/19862 on 30 December 2026: update it when prices or plans change.
+// The Pro list differs from the API on purpose: it must not name features that are free (Drive and Dropbox links, CSV export).
+export const productInfo = {
+  id: 19862,
+  plans: [
+    {
+      id: 32955,
+      name: "free",
+      title: "Free",
+      features: [
+        { title: "Responsive Viewer (Adjust Size)" },
+        { title: "Display Filename" },
+        { title: "Download Button" },
+        { title: "Gutenberg Block Support" },
+        { title: "Powered by Google Drive Viewer" },
+      ]
+    },
+    {
+      id: 32956,
+      name: "pro",
+      title: "Pro",
+      pricing: [
+        { licenses: 1, monthly: 4.99, annual: 47, lifetime: 119 },
+        { licenses: 3, monthly: 8.99, annual: 83.88, lifetime: 199 },
+        { licenses: null, monthly: 29, annual: 299, lifetime: 399 },
+      ],
+      features: [
+        { title: "Responsive Viewer (Adjust Size)" },
+        { title: "Display Filename" },
+        { title: "Download Button" },
+        { title: "Gutenberg Block Support" },
+        { title: "Powered by Google Drive Viewer" },
+        { title: "Collect visitor email before the download" },
+        { title: "Hide documents from the public visitors" },
+        { title: "Add notes, highlight and links to any page" },
+        { title: "Hide the real file link from your users" },
+        { title: "Open your documents in a popup lightbox" },
+        { title: "Browse your Google Drive, Dropbox and Box accounts" },
+        { title: "Customize toolbar: dark, light, own colors" },
+        { title: "Clean reader mode with no distractions" },
+        { title: "Priority support from the developers" },
+      ]
+    },
   ]
 }
 
