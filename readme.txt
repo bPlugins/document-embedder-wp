@@ -180,15 +180,6 @@ Document Embedder can show documents through the outside services listed below. 
 
 If you paste a link to a file on any other website, the visitor's browser loads the file from that website, which receives the visitor's IP address and browser details. That website's own terms and privacy policy apply.
 
-= bPlugins product API =
-
-* **Service:** bPlugins – `https://api.bplugins.com`
-* **What it does:** Provides the current plans, prices and feature list.
-* **When:** Only when an administrator opens the Pricing or Feature Comparison tab under Document Embedder > Help & Demos.
-* **What data is sent:** The plugin's product ID (`https://api.bplugins.com/wp-json/bpl/v1/products/19862`). No cookies, site address, or site or user data are added. As with any web request, the server sees the administrator's IP address and browser details.
-* **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
-* **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
-
 = Freemius =
 
 * **Service:** Freemius – `https://freemius.com`
@@ -199,15 +190,6 @@ If you paste a link to a file on any other website, the visitor's browser loads 
 * **If you have opted in or have a licence:** Freemius can show a contact link in its notices or deactivation form. Opening it sends your site address, login page address and plugin version.
 * **Terms of Service:** [https://freemius.com/terms/](https://freemius.com/terms/)
 * **Privacy Policy:** [https://freemius.com/privacy/](https://freemius.com/privacy/)
-
-= Font Awesome icons (jsDelivr) =
-
-* **Service:** jsDelivr – `https://cdn.jsdelivr.net`
-* **What it does:** Delivers the Font Awesome Free 5.15.4 icon font used on the plugin's admin screens.
-* **When:** Only when a logged-in user opens one of the plugin's own admin screens. Never for your site's visitors.
-* **What data is sent:** The user's browser downloads the font, so jsDelivr receives the IP address and browser details.
-* **Terms of Use:** [https://www.jsdelivr.com/terms](https://www.jsdelivr.com/terms)
-* **Privacy Policy:** [https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net)
 
 = WordPress.org =
 
@@ -231,7 +213,7 @@ The JavaScript and CSS in the `build/` folder are compiled from the `src/` folde
 The build uses `@wordpress/scripts` (webpack). You need Node.js and npm.
 
 1. Clone the Document Embedder repository into `wp-content/plugins/document-emberdder` and check out tag v2.5.4.
-2. Clone bpl-tools so it sits next to it, at `wp-content/plugins/bpl-tools`. Check out tag v3.0.1, then run `npm install --legacy-peer-deps` inside it.
+2. Clone bpl-tools so it sits next to it, at `wp-content/plugins/bpl-tools`. Check out tag v3.2.1, then run `npm install --legacy-peer-deps` inside it.
 3. In the Document Embedder folder, run `npm ci`, then `npm run build`. The compiled files are written to `build/`.
 
 == Third-Party Libraries ==
@@ -257,12 +239,13 @@ This plugin includes the libraries below. All of them are stored inside the plug
 * **License:** MIT
 * **Purpose:** Draws the FlipBook in 3D.
 
-= Codestar Framework 2.3.0 =
+= Codestar Framework 2.3.1 =
 
-* **Source:** [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework)
-* **License:** GPL
-* **Purpose:** Builds the settings page and the document options, in `vendor/codestar-framework/`. This is the premium edition, and its readable source is included. Codestar states that both editions are GPL and can be included in plugins on WordPress.org.
-* **Included with it:** [flatpickr 4.6.9](https://github.com/flatpickr/flatpickr) (MIT), [Chosen](https://github.com/harvesthq/chosen) with its [AJAX add-on](https://github.com/meltingice/ajax-chosen) (MIT), [jQuery Interdependencies](https://github.com/miohtama/jquery-interdependencies) (MIT) and [jQuery serializeObject 2.5.0](https://github.com/macek/jquery-serialize-object) (BSD).
+* **Source:** [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework) (free edition). This plugin includes the premium edition, bought by bPlugins, because the document options need its Metabox class. Its readable source is included.
+* **License:** GPLv2, in `vendor/codestar-framework/LICENSE.txt`. Codestar [states](https://github.com/Codestar/codestar-framework#license) that both editions are GPL and can be included in plugins on WordPress.org.
+* **Purpose:** Builds the settings page and the document options, in `vendor/codestar-framework/`.
+* **Changed by bPlugins:** Form values are sanitized as they are read, and saving checks the user's permission. The parts this plugin does not need were removed, including Chosen, flatpickr and Font Awesome. Icons use WordPress's own Dashicons.
+* **Included with it:** [jQuery Interdependencies](https://github.com/miohtama/jquery-interdependencies) (MIT) and [jQuery serializeObject 2.5.0](https://github.com/macek/jquery-serialize-object) (BSD).
 
 = Freemius SDK 2.13.5 =
 
@@ -288,9 +271,9 @@ This plugin includes the libraries below. All of them are stored inside the plug
 * **License:** MIT
 * **Purpose:** Helper functions on the Document Library edit screen.
 
-= bpl-tools 3.0.1 =
+= bpl-tools 3.2.1 =
 
-* **Source:** [https://github.com/bPlugins/bpl-tools/tree/v3.0.1](https://github.com/bPlugins/bpl-tools/tree/v3.0.1)
+* **Source:** [https://github.com/bPlugins/bpl-tools/tree/v3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1)
 * **License:** GPLv2 or later
 * **Purpose:** bPlugins' own shared admin components and block controls. The outside requests they make in this plugin are listed under External Services.
 
@@ -451,12 +434,13 @@ Please report security bugs found in the source code of the Document Embedder pl
 
 == Changelog ==
 
-= 2.5.4 - 27 December 2026 =
+= 2.5.4 - 30 December 2026 =
 * **New:** Drag and drop to rearrange the documents in a Document Library. Use the handle beside each document, or the up and down arrow keys. Visitors see the documents in the same order.
 * **Security:** Fixed a stored XSS vulnerability in the Document Embed block, where a user with Contributor access could add markup that ran scripts for visitors. All users are encouraged to update.
 * **Security:** Sizes and colors in the Document Embed and Document Library blocks are now checked before they are added to the page, so they can no longer change the style of the rest of the page.
 * **Security:** Library settings and live preview fields are now cleaned at the moment they are received. A library save with unreadable data no longer causes an error.
 * **Security:** Updated the Freemius SDK to 2.13.5, which fixes three security issues, including a stored XSS vulnerability in admin notices on sites that opted in to Freemius.
+* **Security:** Updated the Codestar settings framework to 2.3.1. Settings and document options are now cleaned as they are received, and saving checks that the user is allowed to change them.
 * **Security:** Downloads no longer save the visitor's IP address. A one-way hash is saved instead, and only for documents with a download limit. Existing limits keep counting.
 * **Improve:** The Grid layout of a Document Library now adjusts to the screen. The number of columns you set is for desktop; tablets show up to 2 columns and phones show 1.
 * **Improve:** Removed unused Pro code from the free viewer. Your documents, sizes and download settings stay the same, and download restrictions saved in blocks keep working. Pro viewer options saved in a block with Document Embedder Pro, such as a lightbox or toolbar colors, stay saved but need Pro to show.
@@ -464,11 +448,14 @@ Please report security bugs found in the source code of the Document Embedder pl
 * **Improve:** Removed the Contact Us menu link, which sent your site address to Freemius when opened. To get help, use Contact Support under Document Embedder > Help & Demos.
 * **Improve:** Insights now keeps today's figures only, unless you turn on the new "Keep earlier days for Document Embedder Pro" setting (off by default). Sites that already recorded earlier days keep them, and the setting starts on.
 * **Improve:** Styles and scripts that were printed inside pages now load as normal WordPress styles and scripts. Document sizes stay the same. In block themes, an extra gap above a document at the very top of a page is gone.
+* **Improve:** The plugin's admin screens no longer load Font Awesome from jsDelivr. Icons now come from WordPress. The unused Chosen and flatpickr libraries are removed.
 * **Improve:** Removed unused demo files of the settings framework from the plugin package.
 * **Improve:** The hidden Freemius pricing page, which could load Google Analytics, no longer opens. Its old address and all upgrade links go to the Pricing tab under Document Embedder > Help & Demos.
+* **Improve:** The Pricing and Feature Comparison pages no longer contact bplugins.com when you open them. Plans and prices are now part of the plugin.
 * **Improve:** Document libraries no longer load fonts from Google Fonts. A library title or description with a Google font now uses a similar standard font, unless your theme provides that font.
 * **Fix:** Files from Dropbox shared links now show on the page. Before, visitors saw an empty area. Links to a Dropbox folder show an "Open in Dropbox" link.
 * **Fix:** Removed a WordPress warning on the Appearance > Widgets screen, caused by the plugin loading a script meant for the post editor. Posts made with the plugin's first document block keep working.
+* **Fix:** The names and descriptions of the Document Embed and Document Library blocks can now be translated.
 * **Update:** Tested with WordPress 7.2.
 * **Update:** The readme now lists every outside service the plugin can contact, with when it is used and what is sent, and every library it includes, with its license.
 * **Update:** Rewrote the readme. It now names the right viewer for Office files, lists only the file types that work, and answers more questions, such as use on intranets, printing, and Free compared with Pro.
@@ -482,98 +469,7 @@ Please report security bugs found in the source code of the Document Embedder pl
 = 2.5.1 - 8 November 2026 =
 * **Security:** Fixed a reflected XSS vulnerability in the Flipbook and Slider viewer, where a crafted pdf-source link could run scripts. Document links, downloads and printing now accept only safe web addresses. All users are encouraged to update. Reported by daroo (Patchstack).
 
-= 2.5.0 - 18 October 2026 =
-* **New:** 3D Flipbook with realistic 3D, soft curl or flat page turns. Hard cover, page flip sound, auto play and page mode are available in Pro.
-* **New:** Document Insights tracks views, unique views, downloads, full-screen opens and time on screen, with today's figures free. Pro adds date range reports, top documents and pages, and CSV export.
-* **New:** Box integration. Embed Box files from a shared link, or connect your Box account (Pro) to browse and embed files from the block.
-* **New:** AI Agent Access lets AI assistants read your documents, stats, leads and Insights through the WordPress Abilities API and MCP.
-* **New:** Document Library layouts: Grid and List (Table and Folder in Pro), and you can switch between them at any time.
-* **New:** Elementor widget for embedding documents and libraries.
-
-= 2.4.1 - 17 October 2026 =
-* **Security:** Fixed a stored XSS vulnerability by blocking script URLs in document links and library files. All users are encouraged to update.
-
-= 2.4.0 - 7 October 2026 =
-* **Improvement:** Redesigned the admin experience to be much cleaner and easier to understand.
-
-= 2.3.1 - 22 August 2026 =
-* **Security:** Strengthened permission checks for document downloads. All users are encouraged to update. Reported by Vaibhav Narkhede.
-* **Security:** Download links are now time-limited.
-* **Security:** Additional hardening across file delivery and data export.
-
-= 2.3.0 - 19 August 2026 =
-* **New:** Complete overhaul of the Access and Security settings module, delivering advanced protection controls with an intuitive interface for all users.
-* **New:** Interactive Overlays settings introduced to seamlessly place annotations, links, and actionable elements directly on your documents.
-* **New:** Real-time Live Preview capability integrated into the Classic Editor, allowing instant visualization of document embeds before publishing.
-* **Update:** Enhanced clarity across all settings by revising and optimizing informative note fields throughout the plugin.
-* **Update:** Added two new dedicated utility metaboxes to the Classic Editor sidebox for streamlined document configuration.
-* **Update:** Refreshed the Pro feature list modal to accurately reflect the latest premium capabilities and enhancements.
-* **Fix:** Integrated a high-performance Custom PDF viewer into the Document Library module, completely resolving intermittent loading failures caused by the default Google Viewer.
-
-= 2.2.1 - 22 July 2026 =
-* **New:** View PDFs in Full-Screen Mode for a more comfortable reading experience.
-* **New:** Pages now load only when needed, making large documents open faster.
-* **New:** Added a backup viewer that automatically works if the Google Viewer is unavailable.
-* **New:** Open documents in a Lightbox Popup without leaving the current page.
-* **New:** Lazy Loading support improves page speed by loading documents only when they come into view.
-* **New:** Enjoy an interactive 3D FlipBook reading experience.
-* **New:** Added a 2D FlipBook mode for browsers that don't support 3D effects.
-* **New:** Display documents in a SlideShow-style viewer for easy page navigation.
-* **New:** Faster document loading with partial page loading, so readers don't have to wait for the entire document to load.
-* **New:** Refactored the plugin for improved stability, better performance, enhanced security, and a smoother overall experience.
-
-= 2.2.0 - 21 June 2026 =
-* **New:** Added brand new Custom PDF.js Viewer option, enabling high-performance local rendering for PDF files.
-* **New:** Fully redesigned responsive document block architecture, engineered with modular layout blocks and premium modern aesthetics.
-* **Update:** Unified shortcode rendering engine under the block's reactive component system, optimizing memory usage and ensuring 100% style and behavior alignment.
-* **Update:** Restructured admin dashboard and metadata options into intuitive, clean functional categories for a seamless management experience.
-* **Improved:** Automated cloud integration workflows with adaptive viewer modes (Default vs Custom PDF) based on document file types and origin.
-* **Improved:** Cleaned up deprecated PHP functions and decoupled legacy controller layers for cleaner, safer, and faster processing.
-
-= 2.1.2 - 1 June 2026 =
-* **Improved:** Removed legacy and unused DocumentEmbedder files to optimize codebase and performance.
-* **Improved:** Regenerated Composer autoloader files to remove obsolete class definitions.
-
-= 2.1.1 - 23 May 2026 =
-* **Improved:** Refactored the entire plugin codebase for better organization and maintainability.
-* **Improved:** Removed unused code and optimized plugin structure for cleaner performance.
-* **Fix:** Resolved existing bugs and stability issues across the plugin.
-* **Security:** Enhanced overall security and improved code quality for a safer document embedding experience.
-
-= 2.1.0 - 16 April 2026 =
-* **New:** Complete download feature with a lot of options like access, email gate etc.
-* **New:** Email Gate – require visitors to submit Name and Email before downloading; all leads saved to a searchable Leads Dashboard with CSV export and bulk delete.
-* **New:** Download Tracking – record total download count per document.
-* **New:** Per-IP Download Limits – restrict how many times a single IP address can download a file.
-* **New:** Access Restrictions – limit downloads to logged-in users or specific user roles.
-* **Update:** Update filename in a toolbar for standard view.
-* **Update:** Update Shortcode generated UI for Easy to use.
-
-= 2.0.6 - 2 March 2026 =
-* **Update:** Improved overall user experience with a cleaner, more intuitive interface.
-* **Update:** Refactored internal codebase for better readability, maintainability, and performance.
-* **Fix:** Resolved all known UI and functionality issues across the plugin.
-* **Fix:** Removed unused and legacy code to reduce clutter and improve stability.
-
-= 2.0.5 - 25 January 2026 =
-* Updated the Document Library scripts.
-
-= 2.0.4 - 24 January 2026 =
-* Fixed Issues - download button and view button styles issue, Vulnerability issue.
-
-= 2.0.3 - 18 January 2026 =
-* Maintenance release. The viewers and libraries did not change.
-
-= 2.0.2 - 23 November 2025 =
-* Update dashboard and freemius sdk
-
-= 2.0.1 - 4 November 2025 =
-* Fixed Vulnerability Issues
-
-= 2.0.0 - 21 September 2025 =
-* Add Document Library
-* Fixed Document Embedder Issues
-* Move Document Embedder to Freemius
+Older versions are listed in the [full changelog](https://github.com/bPlugins/document-embedder-wp/blob/main/changelog.txt).
 
 
 == Upgrade Notice ==

@@ -22,7 +22,7 @@
     "i18n-mo": "wp i18n make-mo languages/",
     "i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
     "bundle": "npm run i18n-pot && npm run zip",
-    "zip": "rm -f document-emberdder.zip && wp-scripts build && cd .. && zip -rq document-emberdder/document-emberdder.zip document-emberdder/document-embedder.php document-emberdder/readme.txt document-emberdder/composer.json document-emberdder/assets document-emberdder/build document-emberdder/includes document-emberdder/languages document-emberdder/vendor -x '*.DS_Store' '*__MACOSX*'"
+    "zip": "wp-scripts build && rm -f document-emberdder.zip && cd .. && zip -rq document-emberdder/document-emberdder.zip document-emberdder/document-embedder.php document-emberdder/readme.txt document-emberdder/changelog.txt document-emberdder/composer.json document-emberdder/assets document-emberdder/build document-emberdder/includes document-emberdder/languages document-emberdder/vendor -x '*.DS_Store' '*__MACOSX*' '*.map'"
   },
   "license": "GPL-2.0-or-later",
   "devDependencies": {
