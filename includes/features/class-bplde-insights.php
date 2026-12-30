@@ -664,9 +664,9 @@ if (!class_exists('BPLDE\Model\Insights')) {
             }
 
             $reset = sprintf(
-                '<a href="%1$s" class="button" onclick="return confirm(\'%2$s\');">%3$s</a><p class="description">%4$s</p>',
+                '<a href="%1$s" class="button" data-bplde-confirm="%2$s">%3$s</a><p class="description">%4$s</p>',
                 esc_url(self::reset_url()),
-                esc_js(__('Delete every recorded view, download and time-on-screen figure? Leads and download counts are not affected. This cannot be undone.', 'document-emberdder')),
+                esc_attr__('Delete every recorded view, download and time-on-screen figure? Leads and download counts are not affected. This cannot be undone.', 'document-emberdder'),
                 esc_html__('Reset Insights data', 'document-emberdder'),
                 esc_html__('Deletes all Insights figures. Download Leads and the lifetime download count on each document are kept.', 'document-emberdder')
             );

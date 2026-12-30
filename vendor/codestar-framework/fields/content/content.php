@@ -18,7 +18,7 @@ if ( ! class_exists( 'CSF_Field_content' ) ) {
 
       if ( ! empty( $this->field['content'] ) ) {
 
-        echo $this->field['content'];
+        echo csf_bpl_kses_html( $this->field['content'] );
 
       }
 

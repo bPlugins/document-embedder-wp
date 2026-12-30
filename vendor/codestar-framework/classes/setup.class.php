@@ -12,7 +12,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
     // Default constants
     public static $premium  = true;
-    public static $version  = '2.3.0';
+    public static $version  = '2.3.1';
     public static $dir      = '';
     public static $url      = '';
     public static $css      = '';
@@ -306,20 +306,10 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
     // Set directory constants
     public static function constants() {
 
-      // We need this path-finder code for set URL of framework
-      $dirname        = str_replace( '//', '/', wp_normalize_path( dirname( dirname( self::$file ) ) ) );
-      $theme_dir      = str_replace( '//', '/', wp_normalize_path( get_parent_theme_file_path() ) );
-      $plugin_dir     = str_replace( '//', '/', wp_normalize_path( WP_PLUGIN_DIR ) );
-      $plugin_dir     = str_replace( '/opt/bitnami', '/bitnami', $plugin_dir );
-      $located_plugin = ( preg_match( '#'. self::sanitize_dirname( $plugin_dir ) .'#', self::sanitize_dirname( $dirname ) ) ) ? true : false;
-      $directory      = ( $located_plugin ) ? $plugin_dir : $theme_dir;
-      $directory_uri  = ( $located_plugin ) ? WP_PLUGIN_URL : get_parent_theme_file_uri();
-      $foldername     = str_replace( $directory, '', $dirname );
-      $protocol_uri   = ( is_ssl() ) ? 'https' : 'http';
-      $directory_uri  = set_url_scheme( $directory_uri, $protocol_uri );
-
-      self::$dir = $dirname;
-      self::$url = $directory_uri . $foldername;
+      // bPlugins: build the URL with plugins_url() instead of guessing it from WP_PLUGIN_DIR and hardcoded host paths.
+      // This copy of the framework always lives inside the plugin (vendor/codestar-framework).
+      self::$dir = str_replace( '//', '/', wp_normalize_path( dirname( dirname( self::$file ) ) ) );
+      self::$url = untrailingslashit( plugins_url( '', dirname( self::$file ) ) );
 
     }
 
@@ -391,16 +381,9 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       self::include_plugin_file( 'classes/fields.class.php'        );
       self::include_plugin_file( 'classes/admin-options.class.php' );
 
-      // Include premium version classes
+      // bPlugins: only the Metabox class of the Premium edition is used by this plugin (the others were removed).
       if ( self::$premium ) {
-        self::include_plugin_file( 'classes/customize-options.class.php' );
         self::include_plugin_file( 'classes/metabox-options.class.php'   );
-        self::include_plugin_file( 'classes/nav-menu-options.class.php'  );
-        self::include_plugin_file( 'classes/profile-options.class.php'   );
-        self::include_plugin_file( 'classes/shortcode-options.class.php' );
-        self::include_plugin_file( 'classes/taxonomy-options.class.php'  );
-        self::include_plugin_file( 'classes/widget-options.class.php'    );
-        self::include_plugin_file( 'classes/comment-options.class.php'   );
       }
 
       // Include all framework fields
@@ -417,13 +400,12 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         'color_group',
         'content',
         'date',
-        'datetime',
+        // bPlugins change: 'datetime' (flatpickr) removed; no field in this plugin uses it.
         'dimensions',
         'fieldset',
         'gallery',
         'group',
         'heading',
-        'icon',
         'image_select',
         'link',
         'link_color',
@@ -446,7 +428,6 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         'tabbed',
         'text',
         'textarea',
-        'typography',
         'upload',
         'wp_editor',
       ) );
@@ -463,7 +444,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
     // Setup textdomain
     public static function textdomain() {
-      load_textdomain( 'csf', self::$dir .'/languages/'. get_locale() .'.mo' );
+      // bPlugins: the framework's old translation files were removed; its texts are translated with the plugin.
     }
 
     // Set all of used fields
@@ -576,19 +557,18 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       wp_enqueue_style( 'wp-color-picker' );
       wp_enqueue_script( 'wp-color-picker' );
 
-      // Font awesome 4 and 5 loader
-      if ( apply_filters( 'csf_fa4', false ) ) {
-        wp_enqueue_style( 'csf-fa', 'https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css', array(), '4.7.0', 'all' );
-      } else {
-        wp_enqueue_style( 'csf-fa5', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css', array(), '5.15.5', 'all' );
-        wp_enqueue_style( 'csf-fa5-v4-shims', 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/v4-shims.min.css', array(), '5.15.5', 'all' );
-      }
+      // bPlugins change: Font Awesome is not loaded or bundled. The few icons the framework shows here use WordPress's
+      // Dashicons font (assets/css/icons.css, enqueued after the main style below).
+      wp_enqueue_style( 'dashicons' );
 
       // Check for developer mode
       $min = ( self::$premium && SCRIPT_DEBUG ) ? '' : '.min';
 
       // Main style
       wp_enqueue_style( 'csf', self::include_plugin_url( 'assets/css/style'. $min .'.css' ), array(), self::$version, 'all' );
+
+      // bPlugins: Dashicons for the framework's icons (built from this file's folder, like the main style's own copy).
+      wp_enqueue_style( 'csf-icons', plugins_url( 'assets/css/icons.css', __DIR__ ), array( 'csf', 'dashicons' ), self::$version, 'all' );
 
       // Main RTL styles
       if ( is_rtl() ) {
@@ -603,10 +583,10 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       wp_localize_script( 'csf', 'csf_vars', array(
         'color_palette'     => apply_filters( 'csf_color_palette', array() ),
         'i18n'              => array(
-          'confirm'         => esc_html__( 'Are you sure?', 'csf' ),
-          'typing_text'     => esc_html__( 'Please enter %s or more characters', 'csf' ),
-          'searching_text'  => esc_html__( 'Searching...', 'csf' ),
-          'no_results_text' => esc_html__( 'No results found.', 'csf' ),
+          'confirm'         => esc_html__( 'Are you sure?', 'document-emberdder' ),
+          'typing_text'     => esc_html__( 'Please enter %s or more characters', 'document-emberdder' ),
+          'searching_text'  => esc_html__( 'Searching...', 'document-emberdder' ),
+          'no_results_text' => esc_html__( 'No results found.', 'document-emberdder' ),
         ),
       ) );
 
@@ -632,50 +612,11 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
     }
 
-    // Add typography enqueue styles to front page
+    // Add typography enqueue styles to front page.
+    // bPlugins: disabled. It loaded fonts from fonts.googleapis.com / ajax.googleapis.com without the visitor's consent,
+    // and this plugin has no typography fields.
     public static function add_typography_enqueue_styles() {
-
-      if ( ! empty( self::$webfonts ) ) {
-
-        if ( ! empty( self::$webfonts['enqueue'] ) ) {
-
-          $query = array();
-          $fonts = array();
-
-          foreach ( self::$webfonts['enqueue'] as $family => $styles ) {
-            $fonts[] = $family . ( ( ! empty( $styles ) ) ? ':'. implode( ',', $styles ) : '' );
-          }
-
-          if ( ! empty( $fonts ) ) {
-            $query['family'] = implode( '%7C', $fonts );
-          }
-
-          if ( ! empty( self::$subsets ) ) {
-            $query['subset'] = implode( ',', self::$subsets );
-          }
-
-          $query['display'] = 'swap';
-
-          wp_enqueue_style( 'csf-google-web-fonts', esc_url( add_query_arg( $query, '//fonts.googleapis.com/css' ) ), array(), null );
-
-        }
-
-        if ( ! empty( self::$webfonts['async'] ) ) {
-
-          $fonts = array();
-
-          foreach ( self::$webfonts['async'] as $family => $styles ) {
-            $fonts[] = $family . ( ( ! empty( $styles ) ) ? ':'. implode( ',', $styles ) : '' );
-          }
-
-          wp_enqueue_script( 'csf-google-web-fonts', esc_url( '//ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js' ), array(), null );
-
-          wp_localize_script( 'csf-google-web-fonts', 'WebFontConfig', array( 'google' => array( 'families' => $fonts ) ) );
-
-        }
-
-      }
-
+      return;
     }
 
     // Add admin body class
@@ -707,7 +648,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         $field_type = $field['type'];
 
         $field            = array();
-        $field['content'] = esc_html__( 'Oops! Not allowed.', 'csf' ) .' <strong>('. $field_type .')</strong>';
+        $field['content'] = esc_html__( 'Oops! Not allowed.', 'document-emberdder' ) .' <strong>('. $field_type .')</strong>';
         $field['type']    = 'notice';
         $field['style']   = 'danger';
 
@@ -759,8 +700,8 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
         if ( ! empty( $field['title'] ) ) {
           echo '<div class="csf-title">';
-          echo '<h4>'. $field['title'] .'</h4>';
-          echo ( ! empty( $field['subtitle'] ) ) ? '<div class="csf-subtitle-text">'. $field['subtitle'] .'</div>' : '';
+          echo '<h4>'. ( function_exists( 'csf_bpl_kses_html' ) ? csf_bpl_kses_html( $field['title'] ) : wp_kses_post( $field['title'] ) ) .'</h4>';
+          echo ( ! empty( $field['subtitle'] ) ) ? '<div class="csf-subtitle-text">'. wp_kses_post( $field['subtitle'] ) .'</div>' : '';
           echo '</div>';
         }
 
@@ -775,11 +716,11 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
           $instance = new $classname( $field, $value, $unique, $where, $parent );
           $instance->render();
         } else {
-          echo '<p>'. esc_html__( 'Field not found!', 'csf' ) .'</p>';
+          echo '<p>'. esc_html__( 'Field not found!', 'document-emberdder' ) .'</p>';
         }
 
       } else {
-        echo '<p>'. esc_html__( 'Field not found!', 'csf' ) .'</p>';
+        echo '<p>'. esc_html__( 'Field not found!', 'document-emberdder' ) .'</p>';
       }
 
       echo ( ! empty( $field['title'] ) ) ? '</div>' : '';
