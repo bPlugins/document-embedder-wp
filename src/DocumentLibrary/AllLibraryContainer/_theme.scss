@@ -1045,3 +1045,13 @@ $bpldl-control-h: 34px;
   font-family: "JetBrains Mono", Menlo, Consolas, monospace;
   font-size: 12px;
 }
+
+/* The preview's Tablet and Mobile buttons narrow a box, not the window, so the
+   library's own media queries do not see them. Same columns as style.scss. */
+.bplde-preview--tablet .bplDl-container .bplDl-content .bplDl-grid {
+  grid-template-columns: repeat(var(--bpldl-cols-tablet, 2), minmax(0, 1fr));
+}
+
+.bplde-preview--mobile .bplDl-container .bplDl-content .bplDl-grid {
+  grid-template-columns: minmax(0, 1fr);
+}

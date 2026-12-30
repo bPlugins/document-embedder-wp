@@ -173,8 +173,20 @@ $primaryColor: #4527a4;
 
     .bplDl-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      // The Document Columns setting is for desktop. Tablets show at most two of
+      // those columns and phones one. Style.js and the PHP skeleton set the
+      // variables; the breakpoints match the library's font sizes.
+      grid-template-columns: repeat(var(--bpldl-cols, 3), minmax(0, 1fr));
       gap: 1.5rem;
+
+      @media (max-width: 1024px) {
+        grid-template-columns: repeat(var(--bpldl-cols-tablet, 2), minmax(0, 1fr));
+      }
+
+      @media (max-width: 640px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
       box-sizing: border-box;
       overflow: hidden;
       width: inherit;

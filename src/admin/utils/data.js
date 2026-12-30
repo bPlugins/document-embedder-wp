@@ -94,11 +94,13 @@ export const dashboardInfo = (info) => {
       {
         version: "2.5.4 - 27 December 2026",
         list: [
+          "**New:** Drag and drop to rearrange the documents in a Document Library. Use the handle beside each document, or the up and down arrow keys. Visitors see the documents in the same order.",
           "**Security:** Fixed a stored XSS vulnerability in the Document Embed block, where a user with Contributor access could add markup that ran scripts for visitors. All users are encouraged to update.",
           "**Security:** Sizes and colors in the Document Embed and Document Library blocks are now checked before they are added to the page, so they can no longer change the style of the rest of the page.",
           "**Security:** Library settings and live preview fields are now cleaned at the moment they are received. A library save with unreadable data no longer causes an error.",
           "**Security:** Updated the Freemius SDK to 2.13.5, which fixes three security issues, including a stored XSS vulnerability in admin notices on sites that opted in to Freemius.",
           "**Security:** Downloads no longer save the visitor's IP address. A one-way hash is saved instead, and only for documents with a download limit. Existing limits keep counting.",
+          "**Improve:** The Grid layout of a Document Library now adjusts to the screen. The number of columns you set is for desktop; tablets show up to 2 columns and phones show 1.",
           "**Improve:** Removed unused Pro code from the free viewer. Your documents, sizes and download settings stay the same, and download restrictions saved in blocks keep working. Pro viewer options saved in a block with Document Embedder Pro, such as a lightbox or toolbar colors, stay saved but need Pro to show.",
           "**Improve:** Removed Pro labels from features that are already free: the leads list and its CSV export, the Google viewer fallback, and links from Google Drive, Dropbox and Box. Document libraries have no limit on the number of documents.",
           "**Improve:** Removed the Contact Us menu link, which sent your site address to Freemius when opened. To get help, use Contact Support under Document Embedder > Help & Demos.",

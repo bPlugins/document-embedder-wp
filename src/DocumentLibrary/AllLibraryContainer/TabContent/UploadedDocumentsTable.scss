@@ -56,6 +56,70 @@
     }
   }
 
+  // Reordering: a grip on each row, and a line where the row will land.
+  thead th.bpldl-drag-cell,
+  tbody tr td.bpldl-drag-cell {
+    width: 24px;
+    padding-left: 8px;
+    padding-right: 0;
+  }
+
+  .bpldl-drag-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: #6b7280;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:hover {
+      background: #e5e7eb;
+      color: #0f766e;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #0f766e;
+      outline-offset: 1px;
+    }
+
+    &:disabled {
+      visibility: hidden;
+    }
+  }
+
+  table.is-reordering {
+    user-select: none;
+
+    .bpldl-drag-handle {
+      cursor: grabbing;
+    }
+
+    tr.is-dragging td {
+      background: #f0fdfa;
+      opacity: 0.6;
+    }
+
+    tr.is-drop-before td {
+      box-shadow: inset 0 2px 0 #0f766e;
+    }
+
+    tr.is-drop-after td {
+      box-shadow: inset 0 -2px 0 #0f766e;
+    }
+  }
+
   .row-actions {
     display: flex;
     justify-content: flex-end;
