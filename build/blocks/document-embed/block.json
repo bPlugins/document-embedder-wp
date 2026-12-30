@@ -13,6 +13,7 @@
     "Embed",
     "Viewer"
   ],
+  "textdomain": "document-emberdder",
   "supports": {
     "html": false,
     "align": [

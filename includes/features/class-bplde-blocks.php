@@ -58,7 +58,7 @@ if (!class_exists('BPLDE_Block')) {
 
             // Document library block registration
             register_block_type(BPLDE_PLUGIN_PATH . 'build/blocks/document-library');
-            wp_set_script_translations('document-emberdder', 'document-library', plugin_dir_path(BPLDE__FILE__) . 'languages');
+            wp_set_script_translations('bpldl-document-library-editor-script', 'document-emberdder', BPLDE_PLUGIN_PATH . 'languages');
         }
 
         public function bplde_block_assets() {

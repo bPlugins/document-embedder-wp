@@ -75,9 +75,9 @@ if (!class_exists('BPLDE_Metabox_Free')) {
                         'type' => 'button_set',
                         'title' => esc_html__('Set Height & Width For', 'document-emberdder'),
                         'options' => [
-                            'desktop' => '<i class="fas fa-desktop"></i> Desktop',
-                            'tablet' => '<i class="fas fa-tablet-alt"></i> Tablet',
-                            'mobile' => '<i class="fas fa-mobile-alt"></i> Mobile',
+                            'desktop' => '<i class="dashicons dashicons-desktop"></i> Desktop',
+                            'tablet' => '<i class="dashicons dashicons-tablet"></i> Tablet',
+                            'mobile' => '<i class="dashicons dashicons-smartphone"></i> Mobile',
                         ],
                         'default' => 'desktop',
                     ],

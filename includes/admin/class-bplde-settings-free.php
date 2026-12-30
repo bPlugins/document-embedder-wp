@@ -83,6 +83,17 @@ if (!class_exists('BPLDE_Settings_Free')) {
                 array(),
                 file_exists($path) ? (string) filemtime($path) : BPLDE_VER
             );
+
+            $script = 'assets/js/settings.js';
+            $script_path = BPLDE_PLUGIN_PATH . $script;
+
+            wp_enqueue_script(
+                'bplde-admin-settings',
+                BPLDE_PLUGIN_DIR . $script,
+                array(),
+                file_exists($script_path) ? (string) filemtime($script_path) : BPLDE_VER,
+                true
+            );
         }
 
         /**

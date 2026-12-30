@@ -12,6 +12,7 @@ import DownloadManagement from "./DownloadManagement";
 import Lightbox from "./Lightbox";
 import Performance from "./Performance";
 import Insights from "./Insights";
+import { ProCard } from "./Premium";
 
 const Settings = ({ attributes, setAttributes }) => {
   
@@ -32,6 +33,7 @@ const Settings = ({ attributes, setAttributes }) => {
           <DownloadManagement attributes={attributes} setAttributes={setAttributes}/>
           <Performance attributes={attributes} setAttributes={setAttributes}/>
         </Panel>
+        <ProCard />
 
       </InspectorControls>
       

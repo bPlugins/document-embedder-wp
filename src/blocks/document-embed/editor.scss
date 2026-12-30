@@ -511,7 +511,7 @@ $de-warn: #b45309;
   gap: 5px;
 }
 
-/* PRO badge drawn by the shared bpl-tools PremiumBadge on locked panels. The
+/* PRO badge drawn by PremiumBadge (components/Backend/Premium) on locked panels. The
    library writes its orange as inline styles, so the lime has to win with
    !important; the class is passed in from this plugin's panels, so no other
    bPlugins product is affected. */

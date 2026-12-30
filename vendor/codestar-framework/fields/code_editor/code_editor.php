@@ -11,7 +11,7 @@ if ( ! class_exists( 'CSF_Field_code_editor' ) ) {
   class CSF_Field_code_editor extends CSF_Fields {
 
     public $version = '6.65.7';
-    public $cdn_url = 'https://cdn.jsdelivr.net/npm/codemirror@';
+    public $cdn_url = ''; // bPlugins: this plugin does not use this field and must not load files from a CDN.
 
     public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
       parent::__construct( $field, $value, $unique, $where, $parent );
@@ -37,6 +37,8 @@ if ( ! class_exists( 'CSF_Field_code_editor' ) ) {
     }
 
     public function enqueue() {
+
+      if ( empty( $this->cdn_url ) ) { return; }
 
       $page = ( ! empty( $_GET[ 'page' ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ 'page' ] ) ) : '';
 

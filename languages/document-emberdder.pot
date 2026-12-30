@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T09:38:36+00:00\n"
+"POT-Creation-Date: 2026-12-30T10:38:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: document-emberdder\n"
@@ -838,129 +838,130 @@ msgstr ""
 msgid "Thanks for being with bPlugins"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:96
+#: includes/admin/class-bplde-settings-free.php:107
 msgid "Insights history"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:98
+#: includes/admin/class-bplde-settings-free.php:109
 msgid "Date ranges and a daily chart"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:99
+#: includes/admin/class-bplde-settings-free.php:110
 msgid "Top documents and host pages"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:100
+#: includes/admin/class-bplde-settings-free.php:111
 msgid "Per-document view and CSV export"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:105
+#: includes/admin/class-bplde-settings-free.php:116
 msgid "Capture leads"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:107
+#: includes/admin/class-bplde-settings-free.php:118
 msgid "Email gate before download"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:108
+#: includes/admin/class-bplde-settings-free.php:119
 msgid "Name and email saved for every download"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:113
+#: includes/admin/class-bplde-settings-free.php:124
 msgid "Control access"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:115
+#: includes/admin/class-bplde-settings-free.php:126
 msgid "Limit by login status and user role"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:116
+#: includes/admin/class-bplde-settings-free.php:127
 #: includes/core/class-bplde-document-embedder.php:344
 msgid "Secure delivery for local PDFs"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:117
+#: includes/admin/class-bplde-settings-free.php:128
 msgid "Disable popout to stop direct file theft"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:122
+#: includes/admin/class-bplde-settings-free.php:133
 msgid "Cloud integrations"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:124
+#: includes/admin/class-bplde-settings-free.php:135
 msgid "Browse your Google Drive"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:125
+#: includes/admin/class-bplde-settings-free.php:136
 msgid "Browse your Dropbox"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:126
+#: includes/admin/class-bplde-settings-free.php:137
 msgid "Browse your Box account"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:131
+#: includes/admin/class-bplde-settings-free.php:142
 msgid "Viewer experience"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:133
+#: includes/admin/class-bplde-settings-free.php:144
 #: includes/core/class-bplde-document-embedder.php:347
 msgid "Toolbar themes, starting zoom and lightbox"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:134
+#: includes/admin/class-bplde-settings-free.php:145
 #: includes/core/class-bplde-document-embedder.php:341
 msgid "Flipbook hard cover, sound and auto play"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:135
+#: includes/admin/class-bplde-settings-free.php:146
 msgid "Professional loading icon"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:140
+#: includes/admin/class-bplde-settings-free.php:151
 msgid "Interactive overlays"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:143
+#: includes/admin/class-bplde-settings-free.php:154
 msgid "Hotspots on any page"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:144
+#: includes/admin/class-bplde-settings-free.php:155
 msgid "Links, notes and buttons"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:145
+#: includes/admin/class-bplde-settings-free.php:156
 msgid "Works in every viewer"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:183
+#: includes/admin/class-bplde-settings-free.php:194
 #: includes/core/class-bplde-document-embedder.php:353
 #: includes/core/class-bplde-helper-functions.php:222
 #: src/blocks/document-embed/components/Backend/AccessControl.js:29
 #: src/blocks/document-embed/components/Backend/Lightbox.js:29
 #: src/blocks/document-embed/components/Backend/Overlays.js:30
 #: src/blocks/document-embed/components/Backend/Performance.js:28
+#: src/blocks/document-embed/components/Backend/Premium/PremiumBadge.js:5
 #: src/blocks/document-embed/components/Backend/SecurityRestriction.js:28
 #: src/blocks/document-embed/components/Backend/SourcePicker.js:20
 #: src/blocks/document-embed/components/Backend/ViewerFeatures.js:31
 msgid "Pro"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:184
+#: includes/admin/class-bplde-settings-free.php:195
 msgid "The free version ends here."
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:185
+#: includes/admin/class-bplde-settings-free.php:196
 msgid "Document Embedder Pro is a separate plugin. It adds Insights history, lead capture, access control and cloud integrations."
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:190
+#: includes/admin/class-bplde-settings-free.php:201
 #: includes/core/class-bplde-document-embedder.php:364
 #: includes/core/class-bplde-helper-functions.php:237
 msgid "See Pro pricing"
 msgstr ""
 
-#: includes/admin/class-bplde-settings-free.php:197
+#: includes/admin/class-bplde-settings-free.php:208
 msgid "14-day refund policy · trusted by 9,000+ sites"
 msgstr ""
 
@@ -1108,6 +1109,7 @@ msgstr ""
 
 #: includes/core/class-bplde-document-embedder.php:288
 #: src/admin/insights/components/ProHistory.js:14
+#: src/blocks/document-embed/components/Backend/Premium/ProCard.js:9
 msgid "Document Embedder Pro"
 msgstr ""
 
@@ -2086,7 +2088,7 @@ msgid "Access & Security"
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/AccessControl.js:36
-msgid "Upgrade to PRO to gate the viewer itself, so the file URL is never written into the page for visitors who are not allowed to see it."
+msgid "Document Embedder Pro adds access rules for the viewer itself, so the file URL is never written into the page for visitors who are not allowed to see it."
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/AccessControl.js:40
@@ -2188,35 +2190,7 @@ msgid "Browsers without WebGL show 3D as soft. Visitors who prefer reduced motio
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/Flipbook.js:73
-msgid "More Flipbook Controls"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/Flipbook.js:74
-msgid "Upgrade to PRO to fine-tune how the flipbook turns its pages."
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/Flipbook.js:78
-msgid "Hard Cover"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/Flipbook.js:79
-msgid "Page Turn Sound"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/Flipbook.js:80
-msgid "Auto Play with Custom Interval"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/Flipbook.js:81
-msgid "Single or Double Page Mode"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/Flipbook.js:82
-msgid "Page Turn Speed"
-msgstr ""
-
-#: src/blocks/document-embed/components/Backend/Flipbook.js:83
-msgid "3D Page Edge Color"
+msgid "Document Embedder Pro adds hard covers, a page turn sound, auto play, single or double page mode, page turn speed and a 3D page edge color."
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/Insights.js:56
@@ -2265,7 +2239,7 @@ msgid "Modal Pop Up (Lightbox)"
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/Lightbox.js:36
-msgid "Upgrade to PRO to open documents in a beautiful lightbox popup overlay, keeping users on your page."
+msgid "Document Embedder Pro adds a lightbox that opens documents in a popup, so visitors stay on your page."
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/Lightbox.js:40
@@ -2281,7 +2255,7 @@ msgid "Custom Button Colors & Sizes"
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/Overlays.js:37
-msgid "Upgrade to PRO to place notes, highlights, links and calls-to-action on individual pages of your document."
+msgid "Document Embedder Pro adds notes, highlights, links and calls to action on individual pages of your document."
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/Overlays.js:41
@@ -2310,11 +2284,23 @@ msgid "Performance & Reliability"
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/Performance.js:35
-msgid "Upgrade to PRO to load documents only when visitors scroll to them, so pages open faster."
+msgid "Document Embedder Pro adds lazy loading: documents load only when visitors scroll to them, so pages open faster."
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/Performance.js:39
 msgid "Lazy Load Documents"
+msgstr ""
+
+#: src/blocks/document-embed/components/Backend/Premium/PremiumPanel.js:6
+msgid "Get Pro"
+msgstr ""
+
+#: src/blocks/document-embed/components/Backend/Premium/ProCard.js:10
+msgid "Document Embedder Pro adds viewer controls, view access rules, page overlays, a lightbox, more flipbook options and Insights history."
+msgstr ""
+
+#: src/blocks/document-embed/components/Backend/Premium/ProCard.js:13
+msgid "See what Document Embedder Pro adds"
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/SecurityRestriction.js:26
@@ -2323,7 +2309,7 @@ msgid "Security & Restrictions"
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/SecurityRestriction.js:35
-msgid "Upgrade to PRO to protect your documents by disabling external popouts and customizing loading screens."
+msgid "Document Embedder Pro adds options to turn off the Google Drive popout button and use your own loading icon."
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/SecurityRestriction.js:39
@@ -2387,7 +2373,7 @@ msgid "Advanced Viewer Controls"
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/ViewerFeatures.js:38
-msgid "Upgrade to PRO to unlock advanced viewing capabilities for the Custom PDF, Flipbook, and Slider viewers."
+msgid "Document Embedder Pro adds more viewing controls for the Custom PDF, Flipbook and Slider viewers."
 msgstr ""
 
 #: src/blocks/document-embed/components/Backend/ViewerFeatures.js:42
@@ -2490,4 +2476,39 @@ msgstr ""
 #: src/blocks/document-embed/block.json
 msgctxt "block keyword"
 msgid "Viewer"
+msgstr ""
+
+#: src/blocks/document-library/block.json
+msgctxt "block title"
+msgid "Document Library"
+msgstr ""
+
+#: src/blocks/document-library/block.json
+msgctxt "block description"
+msgid "You can Embed Microsoft Word, Excel And Powerpodint File in wordpress Using 'Document Viewer for Office' Plugin."
+msgstr ""
+
+#: src/blocks/document-library/block.json
+msgctxt "block keyword"
+msgid "block"
+msgstr ""
+
+#: src/blocks/document-library/block.json
+msgctxt "block keyword"
+msgid "document viewer"
+msgstr ""
+
+#: src/blocks/document-library/block.json
+msgctxt "block keyword"
+msgid "embed document"
+msgstr ""
+
+#: src/blocks/document-library/block.json
+msgctxt "block keyword"
+msgid "office viewer"
+msgstr ""
+
+#: src/blocks/document-library/block.json
+msgctxt "block keyword"
+msgid "document"
 msgstr ""

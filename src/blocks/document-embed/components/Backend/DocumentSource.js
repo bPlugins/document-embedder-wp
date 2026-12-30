@@ -44,7 +44,7 @@ const DocumentSource = ({ attributes, setAttributes }) => {
       initialOpen={true}
     >
       <InlineMediaUpload
-        className="mt10"
+        className="bPlMT10"
         label={__("Document File", "document-emberdder")}
         value={doc}
         types={[
@@ -66,7 +66,7 @@ const DocumentSource = ({ attributes, setAttributes }) => {
         placeholder={__("Enter URL or upload file", "document-emberdder")}
       />
 
-      <div className="mt10">
+      <div className="bPlMT10">
         <BtnGroup
           label={__("Viewer", "document-emberdder")}
           labelPosition="top"

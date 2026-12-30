@@ -41,7 +41,7 @@ env:
   INSTALL_COMMAND: npm ci              # run in the plugin folder before the build
   BUILD_COMMAND: npm run zip           # package.json "zip": wp-scripts build, then a fresh document-emberdder.zip (composer install runs before it)
   ZIP_FILE: ''                         # relative to the plugin folder; default <slug>.zip
-  BPL_TOOLS_REF: 'd50071e4b306ee2ae7deacc85674fed62599daea'   # bpl-tools "Release 2.0.0"; src/ imports ../bpl-tools
+  BPL_TOOLS_REF: '35b497d28efe4dc308693da48592803bc8f5cde9'   # bpl-tools v3.2.1; src/ imports ../bpl-tools
   PLUGIN_CHECK_STRICT: 'true'          # warnings fail Plugin Check too
   CHECK_LINKS: 'true'                  # readme links that return 404 fail
   PR_LINT: changed                     # ~17,800 old formatting errors: new and edited lines must meet the standard; switch to all once cleaned

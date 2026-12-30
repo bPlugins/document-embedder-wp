@@ -1,6 +1,6 @@
 import { PanelBody, ToggleControl, SelectControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import { PremiumPanel } from "../../../../../../bpl-tools/ProControls";
+import { Notice } from "../../../../../../bpl-tools/Components";
 import { normalizeFlipbook } from "../Common/flipbookOptions";
 
 const Flipbook = ({ attributes, setAttributes }) => {
@@ -47,7 +47,7 @@ const Flipbook = ({ attributes, setAttributes }) => {
       initialOpen={false}
     >
       <SelectControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Flip Style", "document-emberdder")}
         value={style}
         options={[
@@ -61,7 +61,7 @@ const Flipbook = ({ attributes, setAttributes }) => {
 
       {style === "3d" && (
         <ToggleControl
-          className="mt10"
+          className="bPlMT10"
           label={__("Use Soft Style on Phones", "document-emberdder")}
           checked={mobile2D}
           onChange={(val) => updateFlipbook("mobile2D", val)}
@@ -69,20 +69,9 @@ const Flipbook = ({ attributes, setAttributes }) => {
         />
       )}
 
-      <PremiumPanel
-        title={__("More Flipbook Controls", "document-emberdder")}
-        description={__("Upgrade to PRO to fine-tune how the flipbook turns its pages.", "document-emberdder")}
-        pricingUrl={window.ppvBlocks?.settingsUrl ? window.ppvBlocks.settingsUrl.replace("page=settings", "page=bplde-dashboard#/pricing") : ""}
-      >
-        <ul style={{ paddingLeft: "20px", marginTop: "10px", marginBottom: "15px", listStyleType: "disc", fontSize: "13px", color: "#555" }}>
-          <li>{__("Hard Cover", "document-emberdder")}</li>
-          <li>{__("Page Turn Sound", "document-emberdder")}</li>
-          <li>{__("Auto Play with Custom Interval", "document-emberdder")}</li>
-          <li>{__("Single or Double Page Mode", "document-emberdder")}</li>
-          <li>{__("Page Turn Speed", "document-emberdder")}</li>
-          <li>{__("3D Page Edge Color", "document-emberdder")}</li>
-        </ul>
-      </PremiumPanel>
+      <Notice status="premium" isIcon={true}>
+        {__("Document Embedder Pro adds hard covers, a page turn sound, auto play, single or double page mode, page turn speed and a 3D page edge color.", "document-emberdder")}
+      </Notice>
     </PanelBody>
   );
 };
